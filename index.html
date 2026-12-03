@@ -272,24 +272,32 @@ html[data-t=clear] .book{position:fixed;left:calc(max(0px,50% - 230px) + var(--p
 .chips li{font-size:13px;padding:8px 13px;border:1px solid currentColor;border-radius:99px;opacity:.9}
 .chips b{font-family:Etude,sans-serif;font-weight:400;margin-left:4px}
 
-.s-about{background:var(--navy);color:var(--cream)}
-.s-about h2{font-size:38px;line-height:1}
-.nums{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 18px;margin-top:46px}
-.nums b{display:flex;align-items:baseline;gap:6px;font-size:66px;line-height:.9;color:var(--a)}
-.nums small{font-size:15px;color:var(--cream)}
-.nums span{display:block;margin-top:10px;font-size:13px;line-height:1.45;opacity:.78}
+.s-about{background:var(--g);color:var(--deep);--a:var(--cream)}
+.s-about h2{font-size:46px;line-height:.95;color:var(--cream)}
+.s-about h2 em{color:var(--deep)}
+.s-about h2+p{margin-top:26px}.s-about p+p{margin-top:14px}
+.q{margin-top:44px}
+.q p{font-family:Etude,sans-serif;font-size:34px!important;line-height:1.05!important;color:var(--cream)}
+.q cite{display:block;margin-top:12px;font-style:normal;font-size:12px;opacity:.8}
+.nums{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;margin-top:48px}
+.nums b{display:flex;align-items:baseline;gap:6px;font-size:58px;line-height:.9;color:var(--cream)}
+.nums small{font-size:15px}
+.nums span{display:block;margin-top:8px;font-size:13px;line-height:1.45}
 
-.s-houses .ph{margin-top:30px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.pair>div{display:flex;flex-direction:column}.pair ul{flex:1}.pair h3{font-size:24px}
-.pair ul{list-style:none;margin-top:12px;font-size:14px;line-height:1.45}
-.pair li{padding:7px 0;border-top:1px solid rgba(29,57,120,.15)}
-.have .pick{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;height:46px;padding:0 13px;border-radius:12px;background:var(--navy);color:var(--cream);font-size:13px}
-.have .pick svg,.have .from svg{width:28px;height:12px;fill:none;stroke:var(--a);stroke-width:1.4}
-.both{margin-top:26px;font-size:14px!important;opacity:.85}
-.from{display:flex;justify-content:space-between;align-items:baseline;margin-top:28px;padding-top:18px;border-top:1px solid rgba(29,57,120,.2);font-size:15px}
+.s-houses h2+p{max-width:34ch}
+.house{margin-top:48px}
+.house .ph{margin-top:0}
+.house h3{margin-top:24px;font-size:28px;line-height:1}
+.house h3 em{font-style:normal;color:var(--g)}
+.house h3+p{margin-top:14px}
+.rooms{margin-top:64px;padding:34px var(--pad) 8px;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));background:#ECE6D8}
+.rooms>div{margin-bottom:26px}
+.rooms h3{font-size:21px;color:var(--g)}
+.rooms h3+p{margin-top:6px;font-size:14px}
+.have .from svg{width:28px;height:12px;fill:none;stroke:var(--a);stroke-width:1.4}
+.from{display:flex;flex-direction:column;gap:10px;margin-top:30px;font-size:15px}
 .from b{font-weight:400;font-size:28px}
-.from .u{font-size:13px;padding-bottom:4px;border-bottom:2px solid var(--a)}
+.from>span:first-child{white-space:nowrap}.from .u{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:13px}
 
 .s-water{padding:0!important;background:var(--deep);color:var(--cream)}
 .s-water .full{position:relative;height:100svh;min-height:560px;overflow:hidden}
@@ -408,63 +416,71 @@ html.js .nums .rv:nth-child(2){transition-delay:.12s}html.js .nums .rv:nth-child
 <main class="have" id="have">
   <section class="s-about" id="about">
     <p class="lbl rv">знакомство</p>
-    <h2 class="rv">два дома <em>в берёзовой роще</em> на&nbsp;берегу вори</h2>
+    <h2 class="rv">слышно реку, <em>а&nbsp;не соседей</em></h2>
+    <p class="rv">RiverBank — это два барнхауса в берёзовой роще на берегу Вори, в 35 км от МКАД. До воды около 30 метров. Между домами высокий забор, так что терраса, чан и мангал только ваши.</p>
+    <p class="rv">Встретим, покажем дом и расскажем, как всё устроено. Чай, кофе, специи и пять литров воды уже ждут, остальное привезёте сами или закажете: сюда возят СберМаркет, Додо и Яндекс Еда.</p>
+    <blockquote class="q rv"><p>«Ощущение, что вы&nbsp;одни»</p><cite>из отзыва гостя на Яндекс Картах</cite></blockquote>
     <ul class="nums">
-      <li class="rv"><b>35<small>км</small></b><span>от МКАД, Щёлковский округ</span></li>
-      <li class="rv"><b>2<small>дома</small></b><span>между ними забор: мимо вашей террасы никто не ходит</span></li>
-      <li class="rv"><b>50<small>м²</small></b><span>в каждом доме, панорамные окна на реку</span></li>
-      <li class="rv"><b>4<small>гостя</small></b><span>в доме; дети без отдельного спального места бесплатно</span></li>
+      <li class="rv"><b>30<small>м</small></b><span>до реки</span></li>
+      <li class="rv"><b>50<small>м²</small></b><span>в каждом доме</span></li>
+      <li class="rv"><b>4<small>гостя</small></b><span>в доме, дети без отдельного места бесплатно</span></li>
+      <li class="rv"><b>5,0</b><span>на Яндекс Картах, 79 оценок</span></li>
     </ul>
   </section>
 
   <section class="s-houses" id="houses">
     <p class="lbl rv">домики</p>
-    <h2 class="rv">дом 1 <em>и</em> дом 2</h2>
-    <figure class="ph rv"><img src="web/b-house.jpg" width="900" height="1125" alt="Барнхаус зимой у ели" loading="lazy"></figure>
-    <div class="pair rv">
-      <div><h3>дом 1</h3><ul><li>чан у дома</li><li>баня с комнатой отдыха</li><li>зимой горка прямо с террасы</li></ul><button class="pick" type="button" data-house="0">даты дома 1<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></button></div>
-      <div><h3>дом 2</h3><ul><li>чан у дома</li><li>без бани</li></ul><button class="pick" type="button" data-house="1">даты дома 2<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></button></div>
+    <h2 class="rv">два дома, <em>два характера</em></h2>
+    <p class="rv">Планировка у них одна: гостиная-кухня с панорамными окнами, спальня, ванная и большая терраса. А настроение разное.</p>
+
+    <article class="house">
+      <figure class="ph rv"><img src="web/b-a-out.jpg" width="900" height="1125" alt="Дом из тёплого дерева вечером, гирлянда по контуру крыши" loading="lazy"></figure>
+      <h3 class="rv">тёплое дерево <em>и кресло-кокон</em></h3>
+      <p class="rv">Медовые стены, плетёные кресла и подвесной кокон на террасе, в котором легко пропасть с книгой на час. Между берёзами висит гамак, а вечером дом светится гирляндой по контуру крыши.</p>
+      <div class="strip rv" tabindex="0" aria-label="Фото дома, листаются пальцем"><img src="web/b-a-1.jpg" width="900" height="1200" alt="Гостиная с диваном и окном на реку" loading="lazy"><img src="web/b-a-2.jpg" width="900" height="1200" alt="Обеденный стол у панорамного окна" loading="lazy"><img src="web/b-a-3.jpg" width="900" height="1200" alt="Подвесное кресло-кокон на террасе" loading="lazy"></div>
+    </article>
+
+    <article class="house">
+      <figure class="ph rv"><img src="web/b-b-out.jpg" width="900" height="1125" alt="Дом из светлого дерева днём, терраса с сеткой-гамаком" loading="lazy"></figure>
+      <h3 class="rv">светлое дерево <em>и качели-макраме</em></h3>
+      <p class="rv">Стены светлее, мебель серая и спокойная. На террасе качели-макраме, а в настил встроена сетка-гамак с подушками: на ней лежат над травой и смотрят на небо.</p>
+      <div class="strip rv" tabindex="0" aria-label="Фото дома, листаются пальцем"><img src="web/b-b-1.jpg" width="900" height="1200" alt="Кухня-гостиная с круглым столом" loading="lazy"><img src="web/b-b-2.jpg" width="900" height="1200" alt="Гостиная с диваном и окнами на террасу" loading="lazy"><img src="web/b-b-3.jpg" width="900" height="1200" alt="Качели-макраме на террасе" loading="lazy"></div>
+    </article>
+
+    <div class="rooms">
+      <p class="lbl rv">в каждом доме</p>
+      <div class="rv"><h3>гостиная-кухня</h3><p>Окна в пол на реку, круглый стол на четверых, диван раскладывается во второе спальное место. Плита, микроволновка, посуда и большой холодильник: гости отдельно пишут, что в глэмпингах это редкость.</p></div>
+      <div class="rv"><h3>спальня</h3><p>Двуспальная кровать с ортопедическим матрасом, свежее бельё, комод. На окнах москитные сетки, летом есть вентилятор.</p></div>
+      <div class="rv"><h3>ванная</h3><p>Просторная, с душевой кабиной. Полотенца, фен, тапочки, шампунь, гель и зубные наборы уже здесь.</p></div>
+      <div class="rv"><h3>мангальная зона</h3><p>Своя, под навесом: большой стол, две лавки, раковина, мангал, решётка, шампуры и казан. Уголь и розжиг можно купить на месте.</p></div>
+      <div class="rv"><h3>для вечера</h3><p>Смарт-ТВ, колонка, настольные игры и Wi-Fi по всей территории.</p></div>
     </div>
-    <p class="both rv">В обоих: терраса с подвесными качелями и пол-гамаком, своя костровая зона, кухня, душ, Wi-Fi.</p>
-    <a class="from rv" href="#prices"><span>от <b>9 000 ₽</b> за двоих</span><span class="u">все цены</span></a>
+    <a class="from rv" href="#prices"><span>от <b>9 000 ₽</b> за двоих</span><span class="u">все цены<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg></span></a>
   </section>
 
   <section class="s-water" id="water">
-    <div class="full"><img src="web/b-water.jpg" width="720" height="1280" alt="Русская баня на дровах зимним вечером" loading="lazy">
+    <div class="full"><img src="web/b-water.jpg" width="960" height="1707" alt="Поднос с чаем и фруктами на воде горячего чана, за ним река" loading="lazy">
       <h2 class="rv">вода<br><em>и пар</em></h2></div>
     <div class="body">
-      <p class="rv">Чан стоит у самой реки и топится дровами: жарко даже в минус. Можем оформить его лепестками роз, свечами, цитрусом или пихтой.</p>
-      <figure class="inset rv"><img src="web/b-chan.jpg" width="900" height="900" alt="Горячий чан с паром на снегу" loading="lazy"></figure>
-      <p class="rv">Русская баня на дровах с комнатой отдыха и окном на Ворю. Стоит у дома 1.</p>
+      <p class="rv">Чан стоит у дома и топится дровами. Держим около 38°: гости заходят в семь вечера и в одиннадцать, а вода всё такая же. Если захотите ещё, принесём дров.</p>
+      <figure class="inset rv"><img src="web/b-chan.jpg" width="900" height="900" alt="Деревянные шезлонги на террасе, чан у реки" loading="lazy"></figure>
+      <p class="rv">Можем оформить его розами, свечами, цитрусом или пихтой. А у первого дома ещё и русская баня на дровах, с комнатой отдыха и душем.</p>
       <ul class="chips rv"><li>топка чана <b>5 000 ₽</b></li><li>баня <b>2 000 ₽/час</b>, от 3 часов</li></ul>
     </div>
   </section>
 
   <section class="s-fire" id="fire">
     <h2 class="rv">огонь</h2>
-    <figure class="ph rv"><img src="web/b-fire.jpg" width="900" height="1125" alt="Костровая зона между домами" loading="lazy"></figure>
-    <p class="rv">У каждого дома своя костровая зона, в беседке мангал. Вечером маршмеллоу над огнём и чай из дровяного самовара.</p>
+    <figure class="ph rv"><img src="web/b-fire.jpg" width="900" height="1125" alt="Два дома вечером, над ними гирлянда между берёз" loading="lazy"></figure>
+    <p class="rv">У реки своя костровая зона, у каждого дома мангал под навесом. Вечером чай из дровяного самовара. Боитесь, что пальто пропахнет дымом? Дадим куртку.</p>
     <ul class="chips rv"><li>самовар <b>700 ₽</b></li></ul>
   </section>
 
   <section class="s-river" id="river">
     <h2 class="rv">река</h2>
-    <p class="rv">Дома стоят на берегу Вори, вокруг берёзовая роща. Летом можно взять байдарку, а зимой река застывает и становится совсем тихо.</p>
-    <figure class="ph rv"><img src="web/b-river.jpg" width="900" height="1200" alt="Река Воря зимой" loading="lazy"></figure>
+    <p class="rv">Воря здесь быстрая: на байдарке вниз по течению — отдых, обратно — тренировка. Ловится щука, по утрам поют соловьи, к берегу прилетают утки, а иногда в гости заходит рыжий кот.</p>
+    <figure class="ph rv"><img src="web/b-river.jpg" width="900" height="1200" alt="Терраса над рекой: сетка-гамак, клубника и два бокала" loading="lazy"></figure>
     <ul class="chips rv"><li>байдарка <b>2 000 ₽</b></li></ul>
-  </section>
-
-  <section class="s-home" id="home">
-    <h2 class="rv">дом</h2>
-    <figure class="ph rv"><img src="web/b-sunrise.jpg" width="900" height="1125" alt="Закат в панорамных окнах барнхауса" loading="lazy"></figure>
-    <p class="big rv">Панорамные окна на реку: закат за ужином, а рассвет можно встречать прямо в пижаме.</p>
-    <div class="strip rv" tabindex="0" aria-label="Фото домика, листаются пальцем"><img src="web/b-table.jpg" width="900" height="1200" alt="Обеденный стол и ёлка" loading="lazy"><img src="web/b-bed.jpg" width="900" height="1200" alt="Спальня с двуспальной кроватью" loading="lazy"><img src="web/b-sofa.jpg" width="900" height="1200" alt="Гостиная с диваном" loading="lazy"><img src="web/b-swing.jpg" width="900" height="1200" alt="Подвесное кресло на террасе" loading="lazy"></div>
-    <div class="more rv">
-      <details><summary>кухня</summary><p>Посуда, холодильник, микроволновая печь, плита. Чай, кофе, сахар, соль уже на месте.</p></details>
-      <details><summary>спальня</summary><p>Двуспальная кровать с ортопедическим матрасом, комод, постельное бельё.</p></details>
-      <details><summary>ванная</summary><p>Душевая кабина, полотенца, фен, гигиенические принадлежности.</p></details>
-      <details><summary>чем заняться</summary><p>Телевизор, музыкальная колонка, настольные игры, Wi-Fi. Еду привозят СберМаркет, Додо Пицца, Delivery и Яндекс Еда.</p></details>
-    </div>
   </section>
 
   <section class="s-prices" id="prices">
