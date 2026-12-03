@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RiverBank — домики у реки</title>
+<style>
+@font-face{font-family:Bookman;src:url(fonts/urw-bookman/URWBookman-Light.ttf);font-weight:300;font-display:block}
+@font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Light.otf");font-weight:300;font-display:block}
+@font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Regular.otf");font-weight:400;font-display:block}
+@font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Medium.otf");font-weight:500;font-display:block}
+:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--ink:#0C1630;--pad:20px;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink)}
+body{font-family:Stetica,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.hero{position:relative;height:100svh;min-height:560px;max-width:460px;margin:0 auto;overflow:hidden;background:#cfd8ea}
+.bg{position:absolute;inset:0}
+.bg img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:42% 100%;transform:scale(1.05);transform-origin:50% 100%;transition:transform 6s var(--ease)}
+.in .bg img{transform:scale(1)}
+@media (min-aspect-ratio:10/19){.bg img{height:120%}}
+.bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(12,22,48,.35) 0,rgba(12,22,48,0) 14%),
+  linear-gradient(0deg,rgba(232,237,247,.6) 0,rgba(232,237,247,.38) 16%,rgba(232,237,247,0) 30%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* headline on the cleared sky: lowercase Etude Noir, both lines one size; real river photo explains "у реки" */
+@font-face{font-family:Etude;src:url(fonts/etude-noir/Etude-Noire-Regular.ttf);font-weight:400;font-display:block}
+.sky{position:absolute;z-index:3;right:var(--pad);left:30%;top:calc(max(16px,env(safe-area-inset-top)) + 80px)}
+[data-t=clear] .bg img{height:100%}
+[data-t=clear] .sky h1{font-family:Etude,sans-serif;font-weight:400;letter-spacing:0;color:#fff;line-height:1.02;text-align:right;text-shadow:0 2px 24px rgba(20,40,90,.28)}
+[data-t=clear] .sky h1 span{display:block;width:max-content;margin-left:auto;white-space:nowrap}
+[data-t=clear][data-c=warm] .sky h1{color:#FFDDA8}
+[data-t=clear][data-c=coral] .sky h1{color:#FFB096}
+.river{display:flex;align-items:flex-end;gap:14px}
+.river img{display:block;width:44%;aspect-ratio:600/468;object-fit:cover;border-radius:14px;box-shadow:0 6px 14px -4px rgba(10,20,50,.35),0 18px 40px -10px rgba(10,20,50,.5)}
+.river figcaption{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;line-height:1.9;color:var(--navy);padding-bottom:2px}
+.river figcaption span{display:block}
+@media (min-aspect-ratio:10/19){.river img{width:32%}}
+
+.top{position:absolute;z-index:3;left:var(--pad);right:12px;top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between}
+.logo img{width:32px;height:auto;display:block}
+.icons{display:flex}
+.icons a{width:44px;height:44px;display:grid;place-items:center}
+.icons svg{width:21px;height:21px;fill:none;stroke:var(--cream);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.icons .tg svg{fill:var(--cream);stroke:none}
+
+/* bottom block: one-line headline + small line + button; lifted off the bottom edge */
+.copy{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:max(9svh,calc(env(safe-area-inset-bottom) + 40px))}
+h1{font-family:Bookman,serif;font-weight:300;line-height:.86;white-space:nowrap;letter-spacing:-.02em}
+.meta{display:flex;justify-content:space-between;margin-top:14px;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+
+/* button: coral gradient pill, arrow in its own circle inside the same button */
+.go{display:inline-flex;align-items:center;gap:18px;margin-top:22px;height:56px;padding:0 7px 0 26px;border-radius:28px;
+  background:linear-gradient(120deg,#FFA27A 0%,#FF8360 45%,#F0613F 100%);color:#fff;font-weight:500;font-size:17px;letter-spacing:.01em;
+  box-shadow:0 10px 26px -8px rgba(240,97,63,.65),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .3s var(--ease),box-shadow .3s}
+.go .disc{width:42px;height:42px;border-radius:50%;background:var(--cream);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.go .disc svg{width:18px;height:18px;fill:none;stroke:#F0613F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
+.go:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(240,97,63,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.go:hover .disc svg{transform:translateX(3px)}
+.go:active{transform:scale(.98)}
+
+/* ===== variant ?v=frame: no frame; two thin long 3D buttons 60/40 (coral + green) at the bottom ===== */
+.bar{display:none}
+[data-v=frame] .copy{bottom:calc(22px + 44px + 22px + env(safe-area-inset-bottom))}
+[data-v=frame] .copy .go{display:none}
+[data-v=frame] .bar{display:flex;position:absolute;z-index:6;left:var(--pad);right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));height:44px;gap:10px}
+/* soft buttons: rounded, gentle gradient, layered diffuse shadows tinted with the button colour */
+.bar a,.bar button{position:relative;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 14px 0 18px;border-radius:14px;
+  font-weight:400;font-size:14px;letter-spacing:.02em;color:#fff;isolation:isolate;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.bar .main{flex:0 0 calc(60% - 5px);background:linear-gradient(160deg,#FF9A74 0%,#FF8360 50%,#F7724F 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(201,74,47,.18),0 6px 14px -4px rgba(201,74,47,.28),0 18px 40px -10px rgba(201,74,47,.45)}
+.bar .alt{flex:1;color:var(--navy);background:linear-gradient(160deg,#FBF8F1 0%,#F5F1E8 55%,#ECE5D6 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(29,57,120,.14),0 6px 14px -4px rgba(29,57,120,.18),0 18px 40px -10px rgba(29,57,120,.3)}
+.bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* hover: lifts, shadow spreads softer and wider; press: settles down, shadow tightens */
+.bar a:hover,.bar button:hover{transform:translateY(-2px)}
+.bar .main:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 4px rgba(201,74,47,.16),0 10px 20px -4px rgba(201,74,47,.3),0 26px 50px -10px rgba(201,74,47,.5)}
+.bar .alt:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(29,57,120,.12),0 10px 20px -4px rgba(29,57,120,.2),0 26px 50px -10px rgba(29,57,120,.34)}
+.bar a:active,.bar button:active{transform:translateY(1px) scale(.985);transition-duration:.12s}
+.bar .main:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(201,74,47,.2),0 4px 10px -4px rgba(201,74,47,.35)}
+.bar .alt:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(29,57,120,.16),0 4px 10px -4px rgba(29,57,120,.24)}
+.bar .main:hover svg{animation:run .5s var(--ease)}
+.bar .alt:hover svg{animation:hop .5s var(--ease)}
+@keyframes run{45%{transform:translateX(22px);opacity:0}46%{transform:translateX(-16px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes hop{40%{transform:translateY(-6px)}70%{transform:translateY(1px)}}
+/* on load: buttons drop in one after another, the coral one shines once */
+[data-v=frame] .in .bar .main{animation:drop .7s var(--ease) .6s backwards}
+[data-v=frame] .in .bar .alt{animation:drop .7s var(--ease) .75s backwards}
+@keyframes drop{from{transform:translateY(10px);opacity:0}}
+.bar .main{overflow:hidden}
+.bar .main::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg)}
+.in .bar .main::after{animation:shine 1.2s ease 1.5s}
+@keyframes shine{to{left:130%}}
+
+.up{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1.2s var(--ease)}
+.in .up{opacity:1;transform:none}
+.d1{transition-delay:.3s}.d2{transition-delay:.5s}.d3{transition-delay:.65s}.d4{transition-delay:1s}
+/* header: solid beige rectangle, blue logo with name, bare icons. No glass effect anywhere. */
+.acts,.brand{display:none}
+[data-t=clear] .acts{display:flex;gap:4px}
+[data-t=clear] .top{left:0;right:0;top:0;z-index:9;height:calc(50px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0 var(--pad);background:#F5F1E8;box-shadow:0 1px 2px rgba(29,57,120,.1),0 10px 30px -10px rgba(10,20,50,.35)}
+[data-t=clear] .top .icons,[data-t=clear] .top .logo{display:none}
+[data-t=clear] .brand{display:flex;align-items:center;gap:9px}
+.brand .mark{display:block;width:26px;height:auto}
+.brand b{font-family:Etude,sans-serif;font-weight:400;font-size:14px;line-height:1;color:var(--navy)}
+/* the first screen is all Etude Noir; Stetica is the second font, for the calendar and running text below */
+[data-t=clear] .bar a,[data-t=clear] .bar button,[data-t=clear] .river figcaption,[data-t=clear] .menu .soc a{font-family:Etude,sans-serif;font-weight:400;letter-spacing:0}
+[data-t=clear] .bar a,[data-t=clear] .bar button{font-size:13px}
+[data-t=clear] .river figcaption{font-size:13px;text-transform:none;line-height:1.7}
+.acts a,.acts button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;transition:transform .3s var(--ease),opacity .3s}
+.acts a:active,.acts button:active{transform:scale(.9);opacity:.7}
+.acts svg{width:21px;height:21px;fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acts .burger path{transition:transform .35s var(--ease);transform-origin:12px 12px}
+.menu-open .acts .burger .l1{transform:translateY(3.5px) rotate(45deg)}
+.menu-open .acts .burger .l2{transform:translateY(-3.5px) rotate(-45deg)}
+.shade{position:absolute;inset:0;z-index:7;background:rgba(10,18,42,.5);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.menu{position:absolute;z-index:8;left:0;right:0;top:calc(50px + env(safe-area-inset-top));padding:0 var(--pad) 12px;color:var(--navy);background:#F5F1E8;border-top:1px solid rgba(29,57,120,.14);box-shadow:0 24px 50px -16px rgba(5,12,32,.55);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease,visibility .35s,transform .45s var(--ease)}
+.menu-open .shade{opacity:1;visibility:visible}
+.menu-open .menu{opacity:1;visibility:visible;transform:none}
+.menu .nav>*{display:block;width:100%;padding:15px 0;text-align:left;font-family:Etude,sans-serif;font-size:23px;line-height:1.2;color:var(--navy);border-bottom:1px solid rgba(29,57,120,.14)}
+.menu .soc{display:flex;gap:28px;margin-top:6px}
+.menu .soc a{height:44px;display:flex;align-items:center;font-size:14px;letter-spacing:.02em;color:var(--navy)}
+/* booking bar: dates, guests, go. Replaces the two buttons (route lives in the menu) */
+.book{display:none}
+[data-t=clear] .bar{display:none}
+[data-t=clear] .copy{bottom:calc(22px + 64px + 18px + env(safe-area-inset-bottom))}
+[data-t=clear] .book{display:flex;align-items:center;position:absolute;z-index:6;left:12px;right:12px;bottom:calc(22px + env(safe-area-inset-bottom));height:64px;padding:7px;border-radius:18px;background:#F5F1E8;color:var(--navy);font-family:Etude,sans-serif;box-shadow:0 1px 2px rgba(29,57,120,.16),0 8px 18px -6px rgba(15,28,66,.28),0 22px 46px -12px rgba(15,28,66,.5)}
+.book .f{position:relative;min-width:0;height:50px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:0 6px 0 13px;text-align:left;font-family:inherit;color:inherit}
+.book .when{flex:1.3}
+.book .who{flex:1;border-left:1px solid rgba(29,57,120,.18)}
+.book small{font-size:10px;line-height:1;opacity:.62}
+.book .val{font-size:13px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.book select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.book .who:focus-within,.book .when:focus-visible{outline:2px solid var(--navy);outline-offset:-2px;border-radius:12px}
+.book .go2{flex:0 0 50px;height:50px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(160deg,#FF9A74 0%,#FF8360 50%,#F7724F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -4px rgba(201,74,47,.45);transition:transform .3s var(--ease)}
+.book .go2:active{transform:scale(.94)}
+.book .go2 svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* one right edge for headline, menu icon, river photo and booking bar; one left edge for logo and bar */
+[data-t=clear] .sky{right:calc(var(--pad) - 3px)}
+[data-t=clear] .top{padding-right:calc(var(--pad) - 15px)}
+[data-t=clear] .river{flex-direction:row-reverse;justify-content:flex-start}
+[data-t=clear] .river figcaption{text-align:right}
+[data-t=clear] .book{left:var(--pad);right:var(--pad)}
+/* river photo options, &p=1 frame · &p=2 sunny colours · &p=3 both */
+[data-p="1"] .river img,[data-p="3"] .river img{box-sizing:border-box;border:5px solid #F5F1E8;box-shadow:0 2px 4px rgba(10,20,50,.3),0 14px 30px -6px rgba(10,20,50,.6)}
+/* bolder river options: &r=a one big print · &r=b stack of prints, tap to flip · &r=c wide panorama */
+[data-r=a] .copy,[data-r=b] .copy{bottom:calc(22px + 64px - 14px + env(safe-area-inset-bottom))}
+.prints{position:relative;width:52%;max-width:204px;margin:0 4px 0 auto;aspect-ratio:204/228;font-family:Etude,sans-serif;color:var(--navy)}
+.print{position:absolute;inset:0;display:flex;flex-direction:column;padding:7px 7px 0;background:#F5F1E8;border-radius:6px;box-shadow:0 2px 4px rgba(10,20,50,.3),0 16px 34px -8px rgba(10,20,50,.65);transition:transform .55s var(--ease)}
+.print img{display:block;width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:2px}
+.print p{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding-bottom:12px}
+.print b{font-weight:400;font-size:15px;line-height:1}
+.print i{font-style:normal;font-size:10px;line-height:1;opacity:.7}
+.print[data-i="0"]{z-index:3;transform:rotate(-4deg)}
+[data-r=b] .print[data-i="1"]{z-index:2;transform:translate(-20px,-8px) rotate(-13deg)}
+[data-r=b] .print[data-i="2"]{z-index:1;transform:translate(6px,-14px) rotate(7deg)}
+[data-r=b] .prints{cursor:pointer}
+.in .prints{animation:drop .8s var(--ease) .45s backwards}
+[data-r=c] .copy{bottom:calc(22px + 64px + 12px + env(safe-area-inset-bottom))}
+.wide{position:relative;border-radius:18px;overflow:hidden;font-family:Etude,sans-serif;color:#fff;box-shadow:0 2px 4px rgba(10,20,50,.3),0 18px 40px -10px rgba(10,20,50,.65)}
+.wide img{display:block;width:100%;height:min(138px,18svh);object-fit:cover;object-position:50% 55%}
+.wide p{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:30px 14px 12px;background:linear-gradient(0deg,rgba(8,18,44,.75),rgba(8,18,44,0))}
+.wide b{font-weight:400;font-size:21px;line-height:1}
+.wide i{font-style:normal;font-size:11px;line-height:1.2}
+/* thinner booking bar */
+[data-t=clear] .book{height:52px;padding:5px;border-radius:15px}
+.book .f{height:42px;gap:3px}
+.book small{font-size:9px}
+.book .val{font-size:12px}
+.book .go2{flex-basis:42px;height:42px;border-radius:11px}
+.book .go2 svg{width:20px;height:20px}
+/* panorama: plain rectangle in a thin beige frame */
+[data-r=c] .copy{bottom:calc(22px + 52px + 14px + env(safe-area-inset-bottom))}
+.wide{padding:3px;background:#F5F1E8;overflow:visible;border-radius:15px}
+.wide img{border-radius:12px}
+.wide p{left:3px;right:3px;bottom:3px;border-radius:0 0 12px 12px}
+/* trial designs of the same 52px booking bar: &k=1 navy · &k=2 flat coral edge · &k=3 type only */
+html[data-k="1"] .book{background:#1D3978;color:#F5F1E8}
+html[data-k="1"] .book .who{border-color:rgba(245,241,232,.22)}
+html[data-k="1"] .book .go2{background:#F5F1E8;box-shadow:none}
+html[data-k="1"] .book .go2 svg{stroke:#1D3978}
+html[data-k="1"] .book .who:focus-within,html[data-k="1"] .book .when:focus-visible{outline-color:#F5F1E8}
+html[data-k="2"][data-t=clear] .book{padding:0 0 0 5px;overflow:hidden}
+html[data-k="2"] .book .who{border:0}
+html[data-k="2"] .book .go2{flex-basis:76px;height:52px;border-radius:0;background:#FF8360;box-shadow:none}
+html[data-k="2"] .book .go2:active{transform:none;background:#F0704C}
+html[data-k="3"] .book small{display:none}
+html[data-k="3"] .book .f{align-items:center;padding:0 6px}
+html[data-k="3"] .book .val{font-size:14px}
+html[data-k="3"] .book .who{border:0;position:relative}
+html[data-k="3"] .book .who::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:rgba(29,57,120,.2)}
+html[data-k="3"] .book .go2{flex-basis:66px;background:none;box-shadow:none}
+html[data-k] .book .go2 svg.long{width:34px;height:12px;fill:none;stroke-width:1.3;transition:transform .35s var(--ease)}
+html[data-k="2"] .book .go2 svg.long{stroke:#fff}
+html[data-k="3"] .book .go2 svg.long{stroke:#F0613F}
+html[data-k] .book .go2:active svg.long{transform:translateX(5px)}
+
+/* title block: subtitle under the headline, Yandex rating in a navy strip under the header.
+   The photo sits 44px lower so the text stays off the roof; the gap is hidden behind header + strip. */
+html[data-l] .bg{top:44px;bottom:-44px}
+html[data-l] .sky{left:var(--pad);right:calc(var(--pad) - 3px);top:calc(max(16px,env(safe-area-inset-top)) + 76px);font-family:Etude,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:flex-end;text-align:right;text-shadow:0 1px 14px rgba(16,34,80,.55)}
+html[data-l] .sky h1{align-self:stretch}
+.sub{font-size:12px;line-height:1.4;margin-top:8px;margin-right:3px}
+/* title: two lines locked into one block, lowered into the middle of the sky */
+html[data-l] .sky{top:calc(max(16px,env(safe-area-inset-top)) + 120px)}
+html[data-l][data-t=clear] .sky h1{line-height:.8}
+html[data-l] .sub{margin-top:16px}
+.ya3{position:absolute;z-index:4;left:0;right:0;top:calc(50px + env(safe-area-inset-top));display:flex;justify-content:space-between;height:30px;padding:0 var(--pad);background:#1D3978;color:#F5F1E8;font-family:Etude,sans-serif;font-size:10px;line-height:30px;white-space:nowrap}
+.ya3 span{display:block;height:30px}
+.ya3 .star{display:inline-block;height:auto;line-height:1;color:#FFB43A}
+html[data-l] .wide b{font-size:16px}
+html[data-l] .wide i{font-size:10px}
+/* a few real twig tips of the photo lie on top of the title */
+.bg.fg{z-index:3;pointer-events:none}
+.bg.fg::after{display:none}
+
+.noanim *::before,.noanim *::after{animation:none!important}
+.noanim *{transition:none!important;animation:none!important}
+
+/* calendar layer */
+.cal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;color:var(--cream);background:#101c3c;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.cal.open{opacity:1;visibility:visible}
+.cal .x{position:absolute;top:16px;right:12px;width:44px;height:44px;font-size:30px;line-height:1}
+.sheet{width:min(420px,calc(100% - 2*var(--pad)))}
+.houses{display:flex;gap:28px;font-size:15px;font-weight:500;margin-bottom:30px}
+.houses button{opacity:.5;padding-bottom:6px;border-bottom:2px solid transparent}
+.houses button.on{opacity:1;border-color:var(--coral)}
+.month{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.month b{font-weight:500;font-size:20px}
+.month button{width:44px;height:44px;font-size:20px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center}
+.grid .wd{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.5;padding-bottom:10px}
+.grid button{height:44px;font-size:16px;font-weight:500;position:relative}
+.grid button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.grid button.past{opacity:.18;text-decoration:none}
+.grid button.sel{color:var(--coral)}
+.grid button.sel::after{content:"";position:absolute;left:30%;right:30%;bottom:6px;height:2px;background:var(--coral)}
+.grid button.mid{color:var(--coral);opacity:.75}
+.sum{margin-top:26px;min-height:76px;font-size:15px;line-height:1.55}
+.sum .p{font-weight:700;font-size:22px}
+.send{display:flex;gap:26px;margin-top:16px;font-weight:500}
+.send a{padding-bottom:6px;border-bottom:2px solid var(--coral)}
+.note{margin-top:24px;font-size:11px;opacity:.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="bg"><img id="photo" src="web/12-winter-v7.jpg" alt="Барнхаус RiverBank зимним вечером: гирлянда, ёлка на террасе, берёза, гамак и чан с печью"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="sky" id="sky"></div>
+
+
+  <header class="top up">
+    <a class="logo" href="#" aria-label="RiverBank"><img src="web/logo-mark-cream.png" alt=""></a>
+    <nav class="icons" aria-label="Связаться">
+      <!-- TODO: настоящие ссылки -->
+      <a class="tg" href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.3 2.9 11.5c-1 .4-1 1.7 0 2l4.5 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.5.1 1.6-.6l3-15.6c.2-.9-.7-1.6-1.4-1.3ZM9.7 14.4l8.4-6.1-6.7 7.2-.3 3.3-1.4-4.4Z"/></svg></a>
+      <a class="wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3.6 20.4l1.3-4.3a8.4 8.4 0 1 1 3.2 3.1Z"/><path d="M9 8.4c.3-.5.9-.5 1.1 0l.6 1.4c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.4.6c.5.2.5.8 0 1.1-.6.5-1.4.8-2.2.5A8 8 0 0 1 8.5 10.6c-.3-.8 0-1.6.5-2.2Z"/></svg></a>
+      <a class="ph" href="tel:+70000000000" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg></a>
+    </nav>
+    <a class="brand" href="#" aria-label="RiverBank"><img class="mark" src="web/logo-mark.png" alt=""><b>riverbank</b></a>
+    <div class="acts">
+      <a href="tel:+79160700107" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg></a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path class="l1" d="M4 8.5h16"/><path class="l2" d="M4 15.5h16"/></svg></button>
+    </div>
+  </header>
+  <div class="shade" id="shade"></div>
+  <nav class="menu" id="menu" aria-label="Меню">
+    <div class="nav">
+      <!-- TODO: якоря на разделы, когда они появятся -->
+      <a href="#">домики</a>
+      <a href="#">баня и чаны</a>
+      <button class="js-open" type="button">даты и цены</button>
+      <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как добраться</a>
+    </div>
+    <!-- TODO: настоящие ссылки -->
+    <div class="soc"><a href="#">Telegram</a><a href="#">WhatsApp</a></div>
+  </nav>
+
+  <div class="copy" id="copy">
+    <h1 class="up d1" id="h1">Домики у&nbsp;реки</h1>
+    <p class="meta up d2"><span>Река Воря</span><span>35&nbsp;км от&nbsp;МКАД</span></p>
+    <button class="go up d3" id="open">Посмотреть даты<span class="disc"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+  </div>
+
+    <nav class="bar" aria-label="Действия">
+    <button class="main js-open">Посмотреть даты<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <a class="alt" href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></a>
+  </nav>
+
+
+<div class="book" id="book">
+    <button class="f when js-open" type="button"><small>когда</small><span class="val" id="whenval">выбрать даты</span></button>
+    <label class="f who"><small>гости</small><span class="val" id="whoval">2 гостя</span>
+      <!-- TODO: уточнить у хозяев максимум гостей -->
+      <select id="guests" aria-label="Сколько гостей"><option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option></select></label>
+    <button class="go2 js-open" type="button" aria-label="Посмотреть даты"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<div class="cal" id="cal" role="dialog" aria-modal="true" aria-label="Свободные даты">
+  <button class="x" id="close" aria-label="Закрыть">×</button>
+  <div class="sheet">
+    <div class="houses"><button class="on" data-h="0">Дом 1</button><button data-h="1">Дом 2</button></div>
+    <div class="month"><button id="prev" aria-label="Предыдущий месяц">←</button><b id="mname"></b><button id="next" aria-label="Следующий месяц">→</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="sum" id="sum">Выберите дату заезда</div>
+    <p class="note">Занятые даты и цены — пример для макета.</p>
+  </div>
+</div>
+
+<script>
+const q = new URLSearchParams(location.search || '?v=frame&t=clear'), shot = q.has('shot');
+if(shot) document.documentElement.classList.add('noanim');
+if(q.get('v')) document.documentElement.dataset.v = q.get('v');
+const hero = document.getElementById('hero');
+if(q.get('t') === 'clear'){
+  document.documentElement.dataset.t = 'clear';
+  if(q.get('c')) document.documentElement.dataset.c = q.get('c');
+  if(q.get('p')) document.documentElement.dataset.p = q.get('p');
+  document.getElementById('photo').src = 'web/12-winter-v7.jpg';
+  document.querySelector('.copy .meta').outerHTML = '<figure class="river up d2"><img src="web/18-river.jpg" alt="Река Воря зимой"><figcaption><span>река воря</span><span>35&nbsp;км от&nbsp;мкад</span></figcaption></figure>';
+  if(q.get('p') === '2' || q.get('p') === '3') document.querySelector('.river img').src = 'web/18-river-sun.jpg';
+  const r = q.get('r') || 'c';
+  if(r){
+    document.documentElement.dataset.r = r;
+    const card = (img, alt, title, sub, i) => `<div class="print" data-i="${i}"><img src="web/r-${img}.jpg" alt="${alt}"><p><b>${title}</b><i>${sub}</i></p></div>`;
+    const river = card('river','Река Воря зимой','река воря','35&nbsp;км от&nbsp;мкад',0);
+    const html = r === 'c' ? '<figure class="wide up d2"><img src="web/r-wide.jpg" alt="Река Воря зимой"><p><b>река воря</b><i>35&nbsp;км от&nbsp;мкад</i></p></figure>'
+      : r === 'b' ? `<div class="prints" id="prints" role="button" tabindex="0" aria-label="Следующее фото">${river}${card('chan','Чан с паром на снегу','горячий чан','под открытым небом',1)}${card('fire','Костёр у домиков','костёр','у самого домика',2)}</div>`
+      : `<div class="prints">${river}</div>`;
+    document.querySelector('.river').outerHTML = html;
+    if(r === 'b'){
+      const box = document.getElementById('prints');
+      const flip = () => box.querySelectorAll('.print').forEach(c => c.dataset.i = (+c.dataset.i + 2) % 3);
+      box.onclick = flip; box.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); } };
+    }
+  }
+  const h = document.getElementById('h1'); h.innerHTML = '<span>домики</span><span>у&nbsp;реки</span>';
+  document.getElementById('sky').appendChild(h);
+}
+
+/* trial designs of the booking bar, &k=1 | 2 | 3 */
+const k = q.get('k') || '3';
+if(['1','2','3'].includes(k)){
+  document.documentElement.dataset.k = k;
+  if(k !== '1') document.querySelector('.go2').innerHTML = '<svg class="long" viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h32M27 1l5 5-5 5"/></svg>';
+}
+
+/* title block and Yandex strip; rating read from the Yandex Maps card on 2026-12-03 */
+if(q.get('t') === 'clear'){
+  document.documentElement.dataset.l = '3';
+  document.getElementById('sky').insertAdjacentHTML('beforeend', '<p class="sub up d2">баня и горячий чан</p>');
+  hero.insertAdjacentHTML('beforeend', '<p class="ya3 up"><span><span class="star">★</span> 5,0 · 79 оценок на яндексе</span><span>хорошее место 2026</span></p>');
+}
+
+/* font trial: &f=gros | horovod | seenonim replaces Etude on the whole first screen */
+const trial = {gros:'fonts/gros-ventre/Gros%20Ventre%20Regular.ttf', horovod:'fonts/horovod/Horovod-Regular.otf', seenonim:'fonts/seenonim/seenonim-v1.ttf'}[q.get('f')];
+if(trial) document.head.insertAdjacentHTML('beforeend', `<style>@font-face{font-family:Etude;src:url(${trial});font-weight:400;font-display:block}</style>`);
+
+/* photo: winter sky without the single birch branch; all twigs stay behind the letters */
+if(q.get('t') === 'clear') document.getElementById('photo').src = 'web/12-winter-v7.jpg';
+
+/* headline: one line, fitted exactly to the block width */
+function fitHeadline(){
+  const h = document.getElementById('h1'), box = h.parentElement.clientWidth;
+  const lines = h.querySelectorAll('span');
+  if(lines.length){ h.style.fontSize = '100px'; lines.forEach(l => l.style.fontSize = ''); const fit = 100 * box / Math.max(...[...lines].map(l => l.getBoundingClientRect().width)); h.style.fontSize = (document.documentElement.dataset.l ? Math.min(fit * .86, hero.clientHeight * .094) * .9 : fit) + 'px'; return; }
+  h.style.fontSize = '100px'; h.style.fontSize = (100 * box / h.scrollWidth) + 'px';
+}
+document.fonts.load('400 100px Etude').then(() => document.fonts.ready).then(() => { fitHeadline(); requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in'))); });
+addEventListener('resize', fitHeadline);
+
+
+/* menu */
+(() => {
+  const root = document.documentElement, b = document.getElementById('burger'), m = document.getElementById('menu');
+  const set = on => { root.classList.toggle('menu-open', on); b.setAttribute('aria-expanded', on); };
+  b.onclick = () => set(!root.classList.contains('menu-open'));
+  document.getElementById('shade').onclick = () => set(false);
+  m.addEventListener('click', e => { if(e.target.closest('a,button')) set(false); });
+  addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
+  if(q.has('menu')) set(true);
+})();
+
+/* light snowfall, visible against the sky only */
+(() => {
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let W, H, flakes = [];
+  const make = (near) => ({x:Math.random()*W, y:Math.random()*H, r: near ? 1.6+Math.random()*1.8 : .5+Math.random()*1,
+    v: near ? .6+Math.random()*.6 : .2+Math.random()*.3, s:Math.random()*6.28, a: near ? .6 : .8, near});
+  function size(){ const d = Math.min(devicePixelRatio,2); W = c.clientWidth; H = c.clientHeight; c.width = W*d; c.height = H*d; x.setTransform(d,0,0,d,0,0);
+    flakes = Array.from({length:Math.round(W*H/7000)}, (_,i) => make(i%5===0)); }
+  function draw(){ x.clearRect(0,0,W,H);
+    for(const f of flakes){ f.y += f.v; f.s += .01; f.x += Math.sin(f.s)*(f.near?.45:.18);
+      if(f.y > H+5){ f.y = -5; f.x = Math.random()*W; }
+      x.globalAlpha = f.a * Math.max(0, Math.min(1, (H*.7 - f.y)/(H*.12))); x.fillStyle = '#fff';
+      x.shadowBlur = f.near ? 5 : 0; x.shadowColor = '#fff';
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill(); }
+    if(!shot) requestAnimationFrame(draw); }
+  size(); addEventListener('resize', size); draw();
+})();
+
+/* calendar (sample data) */
+(() => {
+  const cal = document.getElementById('cal'), grid = document.getElementById('grid'), sum = document.getElementById('sum');
+  const months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  const mGen = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const busy = [ ['2026-12-05','2026-12-06','2026-12-12','2026-12-13','2026-12-19','2026-12-20','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'],
+                 ['2026-12-06','2026-12-13','2026-12-14','2026-12-26','2026-12-27','2026-12-31','2027-01-01','2027-01-04','2027-01-05'] ];  const price = d => [9000,9000,9000,9000,9000,10000,12000][d.getDay()];
+  const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const today = new Date(); today.setHours(0,0,0,0);
+  let house = 0, view = new Date(today.getFullYear(), today.getMonth(), 1), a = null, b = null;
+  function render(){
+    document.getElementById('mname').textContent = months[view.getMonth()] + ' ' + view.getFullYear();
+    grid.innerHTML = ['пн','вт','ср','чт','пт','сб','вс'].map(w => `<span class="wd">${w}</span>`).join('');
+    const first = (view.getDay()+6)%7, days = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+    for(let i=0;i<first;i++) grid.insertAdjacentHTML('beforeend','<span></span>');
+    for(let n=1;n<=days;n++){
+      const d = new Date(view.getFullYear(), view.getMonth(), n), k = iso(d), bt = document.createElement('button');
+      bt.textContent = n; bt.dataset.d = k;
+      if(d < today){ bt.disabled = true; bt.className = 'past'; }
+      else if(busy[house].includes(k)) bt.disabled = true;
+      if(a && k === iso(a) || b && k === iso(b)) bt.classList.add('sel');
+      else if(a && b && d > a && d < b) bt.classList.add('mid');
+      grid.appendChild(bt);
+    }
+    summary();
+  }
+  function free(from, to){ for(let d = new Date(from); d < to; d.setDate(d.getDate()+1)) if(busy[house].includes(iso(d))) return false; return true; }
+  const guests = document.getElementById('guests'), mShort = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  const day = d => d.getDate()+' '+mShort[d.getMonth()];
+  guests.onchange = () => { document.getElementById('whoval').textContent = guests.selectedOptions[0].textContent; summary(); };
+  function summary(){
+    document.getElementById('whenval').textContent = !a ? 'выбрать даты' : !b? 'с '+day(a) : a.getMonth()===b.getMonth() ? a.getDate()+' — '+day(b) : day(a)+' — '+day(b);
+    const g = +guests.value, company = ['один','вдвоём','втроём','вчетвером'][g-1];
+    if(!a){ sum.innerHTML = 'Выберите дату заезда'; return; }
+    if(!b){ sum.innerHTML = `Заезд ${a.getDate()} ${mGen[a.getMonth()]}. Теперь — дату выезда`; return; }
+    let n = 0, t = 0; for(let d = new Date(a); d < b; d.setDate(d.getDate()+1)){ n++; t += price(d) + 1500*Math.max(0, g-2); }
+    const txt = `${a.getDate()} ${mGen[a.getMonth()]} — ${b.getDate()} ${mGen[b.getMonth()]}`;
+    const msg = encodeURIComponent(`Здравствуйте! Хочу забронировать Дом ${house+1}: ${txt}, гостей: ${g}`);
+    sum.innerHTML = `${txt}, ${n} ${n===1?'ночь':n<5?'ночи':'ночей'} ${company}<br><span class="p">${t.toLocaleString('ru-RU')} ₽</span>
+      <div class="send"><a href="https://t.me/share/url?url=&text=${msg}">Написать в Telegram</a><a href="https://wa.me/?text=${msg}">В WhatsApp</a></div>`;
+  }
+  grid.addEventListener('click', e => {
+    const bt = e.target.closest('button'); if(!bt || bt.disabled) return;
+    const d = new Date(bt.dataset.d + 'T00:00');
+    if(!a || b || d <= a){ a = d; b = null; }
+    else if(free(a, d)) b = d; else { a = d; b = null; }
+    render();
+  });
+  document.querySelectorAll('.houses button').forEach(h => h.onclick = () => {
+    document.querySelectorAll('.houses button').forEach(o => o.classList.toggle('on', o === h));
+    house = +h.dataset.h; a = b = null; render(); });
+  document.getElementById('prev').onclick = () => { view.setMonth(view.getMonth()-1); render(); };
+  document.getElementById('next').onclick = () => { view.setMonth(view.getMonth()+1); render(); };
+  const open = () => { cal.classList.add('open'); render(); }, close = () => cal.classList.remove('open');
+  document.getElementById('open').onclick = open;
+  document.querySelectorAll('.js-open').forEach(b => b.onclick = open);
+  document.getElementById('close').onclick = close;
+  cal.addEventListener('click', e => { if(e.target === cal) close(); });
+  addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
