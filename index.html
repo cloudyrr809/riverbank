@@ -332,8 +332,9 @@ if(q.get('t') === 'clear'){
     document.documentElement.dataset.r = r;
     const card = (img, alt, title, sub, i) => `<div class="print" data-i="${i}"><img src="web/r-${img}.jpg" alt="${alt}"><p><b>${title}</b><i>${sub}</i></p></div>`;
     const river = card('river','Река Воря зимой','река воря','35&nbsp;км от&nbsp;мкад',0);
-    const html = r === 'c' ? '<figure class="wide up d2"><img src="web/r-wide.jpg" alt="Река Воря зимой"><p><b>река воря</b><i>35&nbsp;км от&nbsp;мкад</i></p></figure>'
-      : r === 'b' ? `<div class="prints" id="prints" role="button" tabindex="0" aria-label="Следующее фото">${river}${card('chan','Чан с паром на снегу','горячий чан','под открытым небом',1)}${card('fire','Костёр у домиков','костёр','у самого домика',2)}</div>`
+    /* the river panorama was removed from the first screen on 2026-12-03, to be redesigned (web/r-wide.jpg) */
+    const html = r === 'c' ? ''
+      :r === 'b' ? `<div class="prints" id="prints" role="button" tabindex="0" aria-label="Следующее фото">${river}${card('chan','Чан с паром на снегу','горячий чан','под открытым небом',1)}${card('fire','Костёр у домиков','костёр','у самого домика',2)}</div>`
       : `<div class="prints">${river}</div>`;
     document.querySelector('.river').outerHTML = html;
     if(r === 'b'){
