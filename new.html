@@ -31,24 +31,47 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .menu{display:none;position:absolute;left:0;right:0;top:72px;background:var(--cream);border-block:1px solid var(--line);padding:4px var(--pad) 18px}
 .menu.open{display:block}
 .menu li{list-style:none;border-bottom:1px solid var(--line)}
-.menu li:last-child{border:0}
+.menu li:last-child,.menu li:nth-last-child(2){border:0}
 .menu>ul>li>a,.menu summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-family:Bounded,sans-serif;font-weight:300;font-size:16px;text-transform:uppercase;list-style:none;cursor:pointer}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary::after{content:"+";font-size:22px}
 .menu details[open] summary::after{content:"–"}
 .menu details span{display:block;padding:0 0 12px 14px;opacity:.45}
+.menu .d-only{display:none}
 
-/* hero */
-.hero{display:flex;flex-direction:column;padding-bottom:40px}
-.hero h1{position:relative;z-index:2;width:max-content;padding:6px var(--pad) 0;font-size:var(--h1,15vw);line-height:.98;color:var(--coral);pointer-events:none}
+/* contact: the page blurs behind, three large line icons drop in; equal columns, icon centred over its label */
+.reach{margin:auto;border:0;padding:0;background:none;color:var(--navy);max-width:none;max-height:none;overflow:visible}
+.reach::backdrop{background:rgba(245,241,232,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.reach ul{list-style:none;display:flex;gap:24px}
+.reach a{display:flex;flex-direction:column;align-items:center;gap:22px;width:230px;padding:14px 0}
+.reach a:hover svg,.reach a:focus-visible svg{stroke:var(--coral)}
+.reach a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.reach svg{width:80px;height:80px;fill:none;stroke:var(--navy);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.reach span{font-family:Bounded,sans-serif;font-weight:500;font-size:15px;line-height:1;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.reach .x{position:fixed;top:22px;right:22px;width:52px;height:52px;display:grid;place-items:center;color:var(--navy)}
+.reach .x svg{width:28px;height:28px;stroke-width:1.6}
+@media (prefers-reduced-motion:no-preference){
+  .reach[open] li{animation:drop .34s cubic-bezier(.2,.8,.2,1) both}
+  .reach[open] li:nth-child(2){animation-delay:.06s}
+  .reach[open] li:nth-child(3){animation-delay:.12s}
+  @keyframes drop{from{opacity:0;transform:translateY(-36px)}}
+}
+
+/* hero: the evening-blue first screen. It stays in place (sticky) while the page below slides over it;
+   as it gets covered it recedes a little and darkens (--p = covered share, 0…1, set by the script) */
+.hero{position:sticky;top:0;z-index:0;display:flex;flex-direction:column;padding:14px 0 40px;background:var(--navy);color:var(--cream);--line:rgba(245,241,232,.25);transform-origin:50% 0;transform:scale(calc(1 - var(--p,0) * .06))}
+.hero::after{content:"";position:absolute;inset:0;z-index:3;background:#0B1736;opacity:calc(var(--p,0) * var(--p,0) * .6);pointer-events:none}
+.hero h1{position:relative;z-index:2;width:max-content;padding:6px var(--pad) 0;font-size:var(--h1,15vw);line-height:.98;color:var(--cream);pointer-events:none}
 .hero h1 .l1,.hero h1 .l2{display:block;width:max-content;white-space:nowrap}
 .hero h1 .l2{margin-left:auto}
 .shot{position:relative;margin:calc(var(--h1,15vw) * -.5) 0 0 var(--pad);display:flex;flex-direction:column}
-.shot img{height:max(300px,calc(100svh - 72px - var(--h1,15vw) * 1.46 - 222px));object-position:50% 42%}
-/* sunset: a solid navy label in the photo's corner, readable over any part of the picture */
-.shot figcaption{position:absolute;left:0;bottom:0;max-width:calc(100% - 40px);padding:9px 14px 10px;background:var(--navy);color:var(--cream);font-size:14px;line-height:1.35}
-.shot figcaption b{font-family:Bounded,sans-serif;font-weight:700;color:var(--coral)}
-.shot figcaption .left{display:block}
+.shot img{height:max(300px,calc(100svh - 72px - var(--h1,15vw) * 1.46 - 276px));object-position:50% 42%}
+/* sunset as type: large coral time that crosses the photo's lower edge, the way the headline crosses its upper edge */
+.sun{position:relative;z-index:2;display:flex;align-items:flex-start;gap:12px;margin:-23px var(--pad) 0}
+.sun b{font-family:Bounded,sans-serif;font-weight:800;font-size:58px;line-height:.8;color:var(--coral);white-space:nowrap}
+.sun span{padding-top:29px;font-size:13px;line-height:1.3}
+.sun i{display:block;font-style:normal}
+@media (prefers-reduced-motion:reduce){.hero{transform:none}.hero::after{display:none}}
 .lead{padding:10px var(--pad) 0;font-size:17px;line-height:1.45;max-width:34ch}
 .next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px var(--pad) 0;min-height:64px;border-block:1px solid var(--line)}
 .next small{display:block;font-size:13px;opacity:.75}
@@ -64,17 +87,17 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .head h2 em{font-style:normal;color:var(--coral)}
 .head p{margin-top:12px;max-width:36ch}
 
-/* dates: the night-blue block */
-.dates{--bg:var(--navy);--line:rgba(245,241,232,.2);background:var(--navy);color:var(--cream)}
-.dates .sheet{border:0}
+/* the sections after the hero are opaque and lie above it, so they cover it while scrolling */
+.dates,.about{position:relative;z-index:1;background:var(--cream)}
+/* dates: cream block, the booking cell is the coloured one */
 .c-cal{grid-column:1/-1}
 .houses{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .houses button{min-height:52px;background:var(--bg);font-family:Bounded,sans-serif;font-size:13px;font-weight:400;text-transform:uppercase}
-.houses button[aria-pressed=true]{background:var(--cream);color:var(--navy);font-weight:700}
+.houses button[aria-pressed=true]{background:var(--navy);color:var(--cream);font-weight:700}
 .month{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;border-bottom:1px solid var(--line)}
 .month b{text-align:center;font-family:Bounded,sans-serif;font-weight:300;font-size:17px;text-transform:uppercase}
 .month button{height:54px;display:grid;place-items:center}
-.month svg{width:30px;height:14px;fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.month svg{width:30px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .month button:disabled{opacity:.25;cursor:default}
 .week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .week{font-size:12px;text-align:center;padding:8px 0;border-bottom:1px solid var(--line);opacity:.75}
@@ -83,13 +106,13 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .days button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:7px 5px 5px;text-align:left;line-height:1}
 .days button b{font-family:Bounded,sans-serif;font-weight:300;font-size:15px}
 .days button small{font-size:11px;white-space:nowrap;opacity:.7}
-.days button:disabled{cursor:default;color:rgba(245,241,232,.28)}
-.days button.busy{background:var(--deep);color:rgba(245,241,232,.4);cursor:default}
+.days button:disabled{cursor:default;color:rgba(29,57,120,.3)}
+.days button.busy{background:color-mix(in srgb,var(--navy) 12%,var(--cream));color:rgba(29,57,120,.4);cursor:default}
 .days button.busy b{text-decoration:line-through}
 .days button.sel{background:var(--coral);color:var(--navy)}
 .days button.busy.sel b{text-decoration:none}
 .days button.sel small{opacity:1}
-.days button.mid{background:var(--cream);color:var(--navy)}
+.days button.mid{background:color-mix(in srgb,var(--coral) 30%,var(--cream));color:var(--navy)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px var(--pad);font-size:13px}
 .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
 .legend em{font-style:normal;opacity:.6;flex-basis:100%}
@@ -117,9 +140,8 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .lead2{font-size:19px;line-height:1.45;max-width:30ch;margin-top:16px}
 .txt{display:flex;flex-direction:column;padding:22px var(--pad) 24px}
 .txt p{font-size:16px}
-.txt .honest{margin-top:auto;padding-top:18px;font-size:14px}
-.txt .honest b{font-family:Bounded,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;margin-right:6px}
-.txt .honest .tag{background:var(--coral);padding:3px 6px 2px}
+.txt .note{margin-top:auto;padding-top:18px;font-size:14px}
+.txt .note b{font-family:Bounded,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;margin-right:6px}
 .i-inside{grid-column:1/-1;height:440px}
 .i-inside img{object-position:40% 60%}
 .i-house,.i-bath{grid-column:1/-1}
@@ -138,12 +160,11 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   :root{--pad:48px}
   .top{flex-direction:column;height:auto;padding:34px var(--pad) 0}
   .brand{gap:14px}.brand .mark{width:46px}.brand .word{width:200px}
-  /* on a computer the phone is a number, not an icon: you read it, you don't tap it; it sits at the end of the menu line */
-  .tools{position:absolute;right:var(--pad);bottom:1px}
-  .tools .burger,.tools svg,.menu .m-only{display:none}
-  .tools .tel{width:auto;height:54px;display:flex;align-items:center;font-family:Bounded,sans-serif;font-weight:500;font-size:13px;letter-spacing:.02em}
-  .tools .tel span{display:inline}
-  .tools .tel:hover{color:var(--coral)}
+  /* on a computer: no phone in the corner, a "связаться" button in the menu line opens the contact tiles */
+  .tools,.menu .m-only{display:none}
+  .menu .d-only{display:list-item}
+  .menu .contact{height:38px;margin-top:8px;padding:0 18px;background:var(--navy);color:var(--cream);font-family:Bounded,sans-serif;font-weight:500;font-size:13px;text-transform:uppercase}
+  .menu .contact:hover{background:var(--coral);color:var(--navy)}
   .menu,.menu.open{display:block;position:static;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 0 0;width:100%}
   .menu>ul{display:flex;justify-content:center;gap:46px}
   .menu li{border:0;position:relative}
@@ -152,19 +173,25 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   .menu details ul{position:absolute;left:-18px;top:54px;min-width:220px;padding:6px 18px 8px;background:var(--cream);border:1px solid var(--line)}
   .menu details span{padding:10px 0;font-size:15px}
 
-  /* one line of headline across the whole width, photo under its lower half */
-  .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:24px;padding:0 var(--pad) 48px;height:calc(100svh - 142px);min-height:640px}
+  /* one line of headline across the whole width, photo under its right part.
+     The photo is a vertical shot, so its frame is never wider than 1.6 × its height:
+     on a wide or low screen the text column grows instead of the photo turning into a strip.
+     The first screen fits a laptop window down to 620px high. */
+  .hero{display:grid;grid-template-columns:minmax(280px,1fr) auto;grid-template-rows:auto auto 1fr auto;column-gap:24px;padding:0 var(--pad) 48px;height:calc(100svh - 142px);min-height:480px;--ph:calc(max(100svh - 142px, 480px) - 76px - var(--h1) * .52)}
   .hero h1{grid-column:1/-1;grid-row:1;width:auto;padding:28px 0 0;line-height:.96;white-space:nowrap}
   .hero h1 .l1,.hero h1 .l2{display:inline}
   .hero h1 .l2{margin-left:0}
-  .shot{grid-column:4/13;grid-row:1/5;margin:calc(28px + var(--h1) * .52) 0 0;min-height:0}
+  .shot{grid-column:2;grid-row:1/5;width:min(calc(100vw - 2 * var(--pad) - 330px), calc(var(--ph) * 1.6));margin:calc(28px + var(--h1) * .52) 0 0;min-height:0}
   .shot picture{flex:1;min-height:0;display:block}
-  .shot img{height:100%;object-position:50% 30%}
-  .shot figcaption{padding:12px 20px 13px;font-size:16px}
-  .shot figcaption .left{display:inline}
-  .shot figcaption .left::before{content:", "}
-  .lead{grid-column:1/4;grid-row:2;padding:26px 0 0;font-size:20px}
-  .next{grid-column:1/4;grid-row:4;margin:0}
+  .shot img{height:100%;object-position:50% 78%}
+  /* on a computer the time sits in the text column, above the dates link */
+  .sun{grid-column:1;grid-row:3;align-self:end;flex-direction:column-reverse;gap:12px;margin:0 0 30px}
+  .sun b{font-size:calc(var(--h1) * .6)}
+  .sun span{padding:0;font-size:15px;white-space:nowrap}
+  .sun i{display:inline}
+  .sun i+i::before{content:" · "}
+  .lead{grid-column:1;grid-row:2;padding:26px 0 0;font-size:20px}
+  .next{grid-column:1;grid-row:4;margin:0}
   .next b{font-size:18px}
 
   .sheet{grid-template-columns:repeat(12,minmax(0,1fr));margin:0 var(--pad);border:1px solid var(--line)}
@@ -220,14 +247,25 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
       <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как добраться</a></li>
       <li class="m-only"><a href="https://t.me/riverrbank" target="_blank" rel="noopener">telegram-канал</a></li>
       <li class="m-only"><a href="https://wa.me/79160700107" target="_blank" rel="noopener">whatsapp</a></li>
+      <li class="d-only"><button class="contact" id="contact" type="button" aria-haspopup="dialog">связаться</button></li>
     </ul>
   </nav>
 </header>
 
+<dialog class="reach" id="reach" aria-label="Связаться с нами">
+  <ul>
+    <li><a href="https://t.me/riverrbank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.5 11 9 13.5l10-7-8 8.5v5l3.5-3.5 5 3.5z"/></svg><span>telegram</span></a></li>
+    <li><a href="https://wa.me/79160700107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 20.5 1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path transform="translate(12 12) scale(.46) translate(-12.7 -11.4)" stroke-width="2.4" d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg><span>whatsapp</span></a></li>
+    <li><a href="tel:+79160700107"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg><span>+7 916 070-01-07</span></a></li>
+  </ul>
+  <button class="x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</dialog>
+
 <main>
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у реки</span></h1>
-  <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-wide.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture><figcaption id="sun"></figcaption></figure>
+  <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-wide.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
+  <p class="sun" id="sun"></p>
   <p class="lead">Два барнхауса в берёзах на берегу Вори, 35&nbsp;км от МКАД. Чан и баня на дровах.</p>
   <a class="next" id="near" href="#dates"><span><small>ближайшие свободные выходные</small><b>смотреть даты</b></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a>
 </section>
@@ -243,7 +281,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
       <div class="month"><button type="button" id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M29 7H2M8 1 2 7l6 6"/></svg></button><b id="mname" aria-live="polite"></b><button type="button" id="next" aria-label="Следующий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M1 7h27M22 1l6 6-6 6"/></svg></button></div>
       <div class="week" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
       <div class="days" id="days"></div>
-      <div class="legend"><span><i style="background:var(--deep)"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span><em>Занятые даты пока для примера.</em></div>
+      <div class="legend"><span><i style="background:color-mix(in srgb,var(--navy) 12%,var(--cream))"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span><em>Занятые даты пока для примера.</em></div>
     </div>
     <div class="c-book">
       <label class="guests"><span>Гостей</span><select id="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
@@ -268,25 +306,25 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   <div class="sheet">
     <div class="head i-head">
       <h2>о нас</h2>
-      <p class="lead2">RiverBank стоит в посёлке «Сады на&nbsp;реке», Щёлковский округ. Вокруг берёзы, с&nbsp;террас видно Ворю и лес. Домов всего два, между ними высокий забор.</p>
+      <p class="lead2">RiverBank стоит в посёлке «Сады на&nbsp;реке», Щёлковский округ. Вокруг берёзы, с&nbsp;террас видно Ворю и лес. Два дома разделяет высокий забор.</p>
     </div>
     <figure class="i-inside pic"><img src="web/v2/inside.jpg" alt="Кухня-гостиная: стол у окон в пол, за стеклом закат и ёлка на террасе" loading="lazy"></figure>
     <div class="i-house txt">
       <h3>в доме</h3>
       <p>50&nbsp;м², до четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на месте.</p>
-      <p class="honest"><b class="tag">честно</b>Кондиционера нет. Есть вентилятор и москитные сетки на окнах.</p>
+      <p class="note"><b>терраса</b>Подвесное кресло и сетка-гамак прямо в&nbsp;настиле.</p>
     </div>
     <div class="i-bath txt">
       <h3>чан и баня</h3>
       <p>Чан топим дровами и&nbsp;держим около 38°, дров приносим ещё, если нужно. Русская баня с&nbsp;комнатой отдыха и&nbsp;душем стоит у&nbsp;первого дома.</p>
-      <p class="honest"><b>цены</b>Топка чана 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час от&nbsp;трёх часов, вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё 2&nbsp;000&nbsp;₽.</p>
+      <p class="note"><b>цены</b>Топка чана 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час от&nbsp;трёх часов, вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё 2&nbsp;000&nbsp;₽.</p>
     </div>
     <figure class="i-steam pic"><img src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy"></figure>
     <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
     <div class="i-river txt">
       <h3>река</h3>
       <p>Ворю видно с&nbsp;террас. В&nbsp;ней ловится щука, летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽, у&nbsp;воды есть место для костра.</p>
-      <p class="honest"><b class="tag">честно</b>Течение у Вори сильное.</p>
+      <p class="note"><b>летом</b>Слышно соловьёв, прилетают утки.</p>
     </div>
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
     <div class="i-meet">
@@ -304,10 +342,24 @@ function fit(){
   const l1 = h1.querySelector('.l1'), l2 = h1.querySelector('.l2');
   const wide = matchMedia('(min-width:900px)').matches;
   hero.style.setProperty('--h1','100px');
-  const w = wide ? l2.getBoundingClientRect().right - l1.getBoundingClientRect().left : l1.getBoundingClientRect().width;
+  /* offsets, not on-screen boxes: the hero may be scaled down while it is being covered */
+  const w = wide ? l2.offsetLeft + l2.offsetWidth - l1.offsetLeft : l1.offsetWidth;
   const box = hero.clientWidth - (wide ? 96 : 36);
   hero.style.setProperty('--h1', Math.min(100 * box / w, wide ? innerHeight * .21 : 130) + 'px');
+  stick();
 }
+
+/* the hero sticks once its bottom reaches the bottom of the window (so a tall phone hero is seen in full),
+   then the next section slides over it; --p is how much of it is covered */
+const after = hero.nextElementSibling;
+function stick(){ hero.style.top = Math.min(0, innerHeight - hero.offsetHeight) + 'px'; cover(); }
+function cover(){
+  const top = hero.getBoundingClientRect().top, hh = hero.offsetHeight;
+  const p = Math.min(1, Math.max(0, (top + hh - after.getBoundingClientRect().top) / hh));
+  hero.style.setProperty('--p', p.toFixed(3));
+}
+let frame = 0;
+addEventListener('scroll', () => { if(!frame) frame = requestAnimationFrame(() => { frame = 0; cover(); }); }, {passive:true});
 document.fonts.load('800 100px Bounded','домики').then(fit); fit();
 addEventListener('resize', fit);
 
@@ -316,6 +368,11 @@ const setMenu = on => { menu.classList.toggle('open', on); burger.setAttribute('
 burger.onclick = () => setMenu(!menu.classList.contains('open'));
 menu.addEventListener('click', e => { if(e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); menu.querySelector('details').open = false; } });
+
+/* contact tiles: open from the menu button, close on the cross, on the blurred page or Escape */
+const reach = document.getElementById('reach');
+document.getElementById('contact').onclick = () => reach.showModal();
+reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
 /* sunset on the Vorya today (NOAA formula, 56.0088 N 38.1869 E, Moscow time) */
 function sunset(day){
@@ -335,13 +392,15 @@ function sunset(day){
   const ha = Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec)) - Math.tan(lat*rad)*Math.tan(dec)) / rad;
   return Math.round(720 - 4*lon - eq + 180 + 4*ha);   /* minutes after midnight, Moscow time */
 }
-/* the line on the photo: time of sunset, and how long is left; refreshed every minute */
+/* the time of sunset in large type and how long is left; after sunset it shows tomorrow's; refreshed every minute */
 function sunLine(){
   const now = new Date(), msk = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 6e4);
-  const t = sunset(msk), m = msk.getHours()*60 + msk.getMinutes(), hm = Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
-  let left = '';
-  if(m < t){ const d = t - m, hh = Math.floor(d/60), mm = d%60; left = '<span class="left">через ' + (hh ? hh + ' ч' + (mm ? ' ' + mm + ' мин' : '') : mm + ' мин') + '</span>'; }
-  document.getElementById('sun').innerHTML = m < t ? `закат на Воре сегодня в <b>${hm}</b>${left}` : `солнце на Воре сегодня село в <b>${hm}</b>`;
+  const m = msk.getHours()*60 + msk.getMinutes(), today = sunset(msk);
+  const late = m >= today, t = late ? sunset(new Date(msk.getTime() + 864e5)) : today;
+  const hm = Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
+  const d = today - m, hh = Math.floor(d/60), mm = d%60;
+  const left = hh ? hh + ' ч' + (mm ? ' ' + mm + ' мин' : '') : mm + ' мин';
+  document.getElementById('sun').innerHTML = `<b>${hm}</b><span>` + (late ? '<i>завтра закат</i><i>на Воре</i>' : `<i>закат на Воре</i><i>через ${left}</i>`) + '</span>';
 }
 
 /* calendar, sample occupancy */
