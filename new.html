@@ -32,11 +32,14 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .menu.open{display:block}
 .menu li{list-style:none;border-bottom:1px solid var(--line)}
 .menu li:last-child,.menu li:nth-last-child(2){border:0}
-.menu>ul>li>a,.menu summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-family:Bounded,sans-serif;font-weight:300;font-size:16px;text-transform:uppercase;list-style:none;cursor:pointer}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary::after{content:"+";font-size:22px}
-.menu details[open] summary::after{content:"–"}
-.menu details span{display:block;padding:0 0 12px 14px;opacity:.45}
+.menu>ul>li>a,.menu .sub-btn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;font-family:Bounded,sans-serif;font-weight:300;font-size:16px;text-transform:uppercase;cursor:pointer}
+/* phone: «домики» opens as an accordion, the sign says it can open */
+.menu .sub-btn::after{content:"+";font-size:22px}
+.menu .sub.open .sub-btn::after{content:"–"}
+.menu .sub-list{display:none}
+.menu .sub.open .sub-list{display:block}
+.menu .sub-list li{border:0}
+.menu .sub-list span{display:block;padding:0 0 12px 14px;opacity:.45}
 .menu .d-only{display:none}
 
 /* contact: the page blurs behind, three large line icons drop in; equal columns, icon centred over its label */
@@ -59,21 +62,49 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 
 /* hero: the evening-blue first screen. It stays in place (sticky) while the page below slides over it;
    as it gets covered it recedes a little and darkens (--p = covered share, 0…1, set by the script) */
-.hero{position:sticky;top:0;z-index:0;display:flex;flex-direction:column;padding:14px 0 40px;background:var(--navy);color:var(--cream);--line:rgba(245,241,232,.25);transform-origin:50% 0;transform:scale(calc(1 - var(--p,0) * .06))}
+.hero{position:sticky;top:0;z-index:0;display:flex;flex-direction:column;padding:14px 0 28px;background:var(--navy);color:var(--cream);--line:rgba(245,241,232,.25);transform-origin:50% 0;transform:scale(calc(1 - var(--p,0) * .06))}
 .hero::after{content:"";position:absolute;inset:0;z-index:3;background:#0B1736;opacity:calc(var(--p,0) * var(--p,0) * .6);pointer-events:none}
 .hero h1{position:relative;z-index:2;width:max-content;padding:6px var(--pad) 0;font-size:var(--h1,15vw);line-height:.98;color:var(--cream);pointer-events:none}
 .hero h1 .l1,.hero h1 .l2{display:block;width:max-content;white-space:nowrap}
 .hero h1 .l2{margin-left:auto}
 .shot{position:relative;margin:calc(var(--h1,15vw) * -.5) 0 0 var(--pad);display:flex;flex-direction:column}
-.shot img{height:max(300px,calc(100svh - 72px - var(--h1,15vw) * 1.46 - 276px));object-position:50% 42%}
-/* sunset as type: large coral time that crosses the photo's lower edge, the way the headline crosses its upper edge */
-.sun{position:relative;z-index:2;display:flex;align-items:flex-start;gap:12px;margin:-23px var(--pad) 0}
-.sun b{font-family:Bounded,sans-serif;font-weight:800;font-size:58px;line-height:.8;color:var(--coral);white-space:nowrap}
-.sun span{padding-top:29px;font-size:13px;line-height:1.3}
-.sun i{display:block;font-style:normal}
-@media (prefers-reduced-motion:reduce){.hero{transform:none}.hero::after{display:none}}
-.lead{padding:10px var(--pad) 0;font-size:17px;line-height:1.45;max-width:34ch}
-.next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px var(--pad) 0;min-height:64px;border-block:1px solid var(--line)}
+.shot img{height:max(280px,calc(100svh - 72px - var(--h1,15vw) * 1.46 - var(--below,254px)));object-position:50% 42%}
+
+/* countdown to sunset (or sunrise): digits roll up out of their slot when they change;
+   the last digit sits in a coral square and rolls up behind its edge */
+.clock{display:flex;align-items:center;font-family:Bounded,sans-serif;font-weight:800;line-height:1;color:var(--coral);white-space:nowrap}
+.clock .d{position:relative;display:block;width:.92em;height:1em;overflow:hidden;text-align:center}
+.clock i{display:block;height:1em;font-style:normal}
+.clock .d i.in{position:absolute;inset:0;animation:roll-in .75s cubic-bezier(.7,0,.2,1) both}
+.clock .d i.out{animation:roll-out .75s cubic-bezier(.7,0,.2,1) both}
+.clock .c{display:block;width:.38em;text-align:center}
+.clock .last{width:1.12em;height:1.12em;margin-left:.1em;line-height:1.12;color:var(--navy)}
+.clock .last i{height:1.12em}
+.clock .last::before{content:"";position:absolute;inset:0;background:var(--coral)}
+.clock .last i{position:relative}
+@keyframes roll-out{to{transform:translateY(-100%)}}
+@keyframes roll-in{from{transform:translateY(100%)}}
+.sun p{margin:0}
+.sun .sun-n{opacity:.7}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* phone: just a small stamp in the photo's corner, like a film camera's date — a detail, not a headline.
+   The very corner of the photo is darkened a little, so the stamp reads on any shot */
+@media (max-width:899px){
+  .shot::after{content:"";position:absolute;inset:0;background:radial-gradient(55% 22% at 100% 100%,rgba(11,23,54,.75),transparent);pointer-events:none}
+  .sun{position:relative;z-index:2;align-self:flex-end;margin:-31px 12px 12px 0;text-shadow:0 1px 8px rgba(11,23,54,.9)}
+  .sun .sun-k,.sun .clock{display:none}
+  .sun .sun-n{opacity:1;font-family:Bounded,sans-serif;font-weight:600;font-size:11px;line-height:19px;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+}
+@media (prefers-reduced-motion:reduce){.hero{transform:none}.hero::after{display:none}.clock .d i{animation:none!important}}
+
+/* Yandex rating: a small cream plate, told apart from the text by Yandex's red «Я» */
+.ya{display:flex;align-items:center;gap:9px;align-self:flex-start;margin:18px var(--pad) 0;padding:7px 12px 7px 8px;background:var(--cream);color:var(--navy);font-size:11px;line-height:1.3}
+.ya b{font-family:Bounded,sans-serif;font-weight:800;font-size:22px;line-height:1}
+.ya>span>span{display:block}
+.ya .ya-2{opacity:.7}
+.ya-i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#FC3F1D;color:#fff;font-family:Bounded,sans-serif;font-weight:700;font-size:12px;font-style:normal;line-height:1}
+.lead{padding:16px var(--pad) 0;font-size:15px;line-height:1.45}
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px var(--pad) 0;min-height:64px;border-block:1px solid var(--line)}
 .next small{display:block;font-size:13px;opacity:.75}
 .next b{display:block;font-family:Bounded,sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;line-height:1.25}
 
@@ -142,6 +173,13 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .txt p{font-size:16px}
 .txt .note{margin-top:auto;padding-top:18px;font-size:14px}
 .txt .note b{font-family:Bounded,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;margin-right:6px}
+/* colour after the calendar: «о нас» in coral like «даты», a coral marker under the view in the large lead,
+   the bath cell in coral, and one large fact per text cell */
+mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;background:linear-gradient(transparent 30%,var(--mk) 30%,var(--mk) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.i-bath{--bg:var(--coral)}
+.txt .big{margin:2px 0 14px;font-family:Bounded,sans-serif;font-weight:800;font-size:64px;line-height:.9;letter-spacing:-.02em;color:var(--coral);white-space:nowrap}
+.i-bath .big{color:var(--cream)}
+.i-river .big{font-size:34px}
 .i-inside{grid-column:1/-1;height:440px}
 .i-inside img{object-position:40% 60%}
 .i-house,.i-bath{grid-column:1/-1}
@@ -168,30 +206,39 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   .menu,.menu.open{display:block;position:static;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 0 0;width:100%}
   .menu>ul{display:flex;justify-content:center;gap:46px}
   .menu li{border:0;position:relative}
-  .menu>ul>li>a,.menu summary{min-height:54px;gap:8px;font-size:13px}
-  .menu summary::after{font-size:15px}
-  .menu details ul{position:absolute;left:-18px;top:54px;min-width:220px;padding:6px 18px 8px;background:var(--cream);border:1px solid var(--line)}
-  .menu details span{padding:10px 0;font-size:15px}
+  .menu>ul>li>a,.menu .sub-btn{min-height:54px;gap:8px;font-size:13px;transition:color .2s}
+  .menu>ul>li>a:hover,.menu .sub-btn:hover,.menu .sub:hover .sub-btn,.menu .sub.open .sub-btn{color:var(--coral)}
+  /* computer: «домики» opens on hover — a solid cream panel unrolls from the menu line, then its lines fade in;
+     on leaving, the lines fade first and the panel rolls back */
+  .menu .sub-btn::after{content:none}
+  .menu .sub-list{display:block;position:absolute;left:-22px;top:54px;min-width:250px;padding:12px 22px 16px;background:var(--cream);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .24s cubic-bezier(.6,0,.4,1) .1s,visibility 0s .34s}
+  .menu .sub:hover .sub-list,.menu .sub:focus-within .sub-list,.menu .sub.open .sub-list{visibility:visible;clip-path:inset(0);transition:clip-path .3s cubic-bezier(.2,.8,.2,1)}
+  .menu .sub-list li{opacity:0;transition:opacity .12s}
+  .menu .sub:hover .sub-list li,.menu .sub:focus-within .sub-list li,.menu .sub.open .sub-list li{opacity:1;transition:opacity .25s .16s}
+  .menu .sub-list span{padding:9px 0;font-family:Bounded,sans-serif;font-weight:300;font-size:13px;text-transform:uppercase;opacity:.55}
 
   /* one line of headline across the whole width, photo under its right part.
      The photo is a vertical shot, so its frame is never wider than 1.6 × its height:
      on a wide or low screen the text column grows instead of the photo turning into a strip.
      The first screen fits a laptop window down to 620px high. */
-  .hero{display:grid;grid-template-columns:minmax(280px,1fr) auto;grid-template-rows:auto auto 1fr auto;column-gap:24px;padding:0 var(--pad) 48px;height:calc(100svh - 142px);min-height:480px;--ph:calc(max(100svh - 142px, 480px) - 76px - var(--h1) * .52)}
+  .hero{display:grid;grid-template-columns:minmax(280px,1fr) auto;grid-template-rows:auto auto auto 1fr auto;column-gap:24px;padding:0 var(--pad) 48px;height:calc(100svh - 142px);min-height:480px;--ph:calc(max(100svh - 142px, 480px) - 76px - var(--h1) * .52)}
   .hero h1{grid-column:1/-1;grid-row:1;width:auto;padding:28px 0 0;line-height:.96;white-space:nowrap}
   .hero h1 .l1,.hero h1 .l2{display:inline}
   .hero h1 .l2{margin-left:0}
-  .shot{grid-column:2;grid-row:1/5;width:min(calc(100vw - 2 * var(--pad) - 330px), calc(var(--ph) * 1.6));margin:calc(28px + var(--h1) * .52) 0 0;min-height:0}
+  /* a 3:4 shot in a frame no wider than 1.3 × its height: roof, garland, chairs and the tree, with the deck under them */
+  .shot{grid-column:2;grid-row:1/6;width:min(calc(100vw - 2 * var(--pad) - 330px), calc(var(--ph) * 1.3));margin:calc(28px + var(--h1) * .52) 0 0;min-height:0}
   .shot picture{flex:1;min-height:0;display:block}
-  .shot img{height:100%;object-position:50% 78%}
-  /* on a computer the time sits in the text column, above the dates link */
-  .sun{grid-column:1;grid-row:3;align-self:end;flex-direction:column-reverse;gap:12px;margin:0 0 30px}
-  .sun b{font-size:calc(var(--h1) * .6)}
-  .sun span{padding:0;font-size:15px;white-space:nowrap}
-  .sun i{display:inline}
-  .sun i+i::before{content:" · "}
-  .lead{grid-column:1;grid-row:2;padding:26px 0 0;font-size:20px}
-  .next{grid-column:1;grid-row:4;margin:0}
+  .shot img{height:100%;object-position:50% 42%}
+  .shot::after{content:none}
+  /* on a computer the countdown sits large in the text column, above the dates link */
+  .sun{grid-column:1;grid-row:4;align-self:end;align-items:flex-start;gap:14px;margin:0 0 30px;text-shadow:none}
+  .sun .clock{font-size:calc(var(--h1) * .6)}
+  .sun .sun-k,.sun .sun-n{display:block;font-size:15px;font-weight:400;white-space:nowrap}
+  .lead{grid-column:1;grid-row:2;padding:26px 0 0;font-size:20px;max-width:34ch}
+  .ya{grid-column:1;grid-row:3;justify-self:start;gap:11px;margin:40px 0 0;padding:9px 16px 9px 10px;font-size:13px}
+  .ya b{font-size:26px}
+  .ya-i{width:26px;height:26px;font-size:14px}
+  .next{grid-column:1;grid-row:5;margin:0}
   .next b{font-size:18px}
 
   .sheet{grid-template-columns:repeat(12,minmax(0,1fr));margin:0 var(--pad);border:1px solid var(--line)}
@@ -218,6 +265,8 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   .i-bank{aspect-ratio:1.45}
   .i-bank img{object-position:50% 76%}
   .txt{padding:30px 32px 32px}
+  .txt .big{font-size:80px;margin:6px 0 20px}
+  .i-river .big{font-size:min(80px, calc((100vw - 96px) / 3 * .17))}
   .i-inside{grid-column:1/8;grid-row:2;height:auto}
   .i-house{grid-column:8/13;grid-row:2}
   .i-house p{max-width:42ch}
@@ -237,11 +286,11 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   <a class="brand" href="#" aria-label="RiverBank"><img class="mark" src="web/logo-mark.png" alt=""><img class="word" src="web/logo-word.png" alt="RiverBank"></a>
   <div class="tools">
     <a class="tel" href="tel:+79160700107" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg><span>+7 916 070-01-07</span></a>
-    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></svg></button>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
   </div>
   <nav class="menu" id="menu" aria-label="Разделы">
     <ul>
-      <li><details><summary>домики</summary><ul><li><span>барнхаус 1 · скоро</span></li><li><span>барнхаус 2 · скоро</span></li></ul></details></li>
+      <li class="sub" id="sub"><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-list">домики</button><ul class="sub-list" id="sub-list"><li><span>барнхаус 1 · скоро</span></li><li><span>барнхаус 2 · скоро</span></li></ul></li>
       <li><a href="#dates">свободные даты</a></li>
       <li><a href="#about">о нас</a></li>
       <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как добраться</a></li>
@@ -264,9 +313,15 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 <main>
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у реки</span></h1>
-  <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-wide.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
-  <p class="sun" id="sun"></p>
+  <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
+  <div class="sun" id="sun">
+    <p class="sun-k" id="sun-k">до заката на Воре</p>
+    <p class="clock" id="clock" aria-hidden="true"></p>
+    <p class="sun-n" id="sun-n"></p>
+    <p class="vh" id="sun-sr"></p>
+  </div>
   <p class="lead">Два барнхауса в берёзах на берегу Вори, 35&nbsp;км от МКАД. Чан и баня на дровах.</p>
+  <p class="ya"><i class="ya-i" aria-hidden="true">Я</i><b>5,0</b><span><span>79 оценок<span class="vh"> на Яндекс Картах</span></span><span class="ya-2">«Хорошее место 2026»</span></span></p>
   <a class="next" id="near" href="#dates"><span><small>ближайшие свободные выходные</small><b>смотреть даты</b></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a>
 </section>
 
@@ -305,17 +360,19 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 <section class="about" id="about">
   <div class="sheet">
     <div class="head i-head">
-      <h2>о нас</h2>
-      <p class="lead2">RiverBank стоит в посёлке «Сады на&nbsp;реке», Щёлковский округ. Вокруг берёзы, с&nbsp;террас видно Ворю и лес. Два дома разделяет высокий забор.</p>
+      <h2>о <em>нас</em></h2>
+      <p class="lead2">RiverBank стоит в посёлке «Сады на&nbsp;реке», Щёлковский округ. Вокруг берёзы, с&nbsp;террас <mark>видно Ворю и&nbsp;лес</mark>. Два дома разделяет высокий забор.</p>
     </div>
     <figure class="i-inside pic"><img src="web/v2/inside.jpg" alt="Кухня-гостиная: стол у окон в пол, за стеклом закат и ёлка на террасе" loading="lazy"></figure>
     <div class="i-house txt">
       <h3>в доме</h3>
+      <p class="big">50&nbsp;м²</p>
       <p>50&nbsp;м², до четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на месте.</p>
       <p class="note"><b>терраса</b>Подвесное кресло и сетка-гамак прямо в&nbsp;настиле.</p>
     </div>
     <div class="i-bath txt">
       <h3>чан и баня</h3>
+      <p class="big">38°</p>
       <p>Чан топим дровами и&nbsp;держим около 38°, дров приносим ещё, если нужно. Русская баня с&nbsp;комнатой отдыха и&nbsp;душем стоит у&nbsp;первого дома.</p>
       <p class="note"><b>цены</b>Топка чана 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час от&nbsp;трёх часов, вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё 2&nbsp;000&nbsp;₽.</p>
     </div>
@@ -323,6 +380,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
     <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
     <div class="i-river txt">
       <h3>река</h3>
+      <p class="big">костёр</p>
       <p>Ворю видно с&nbsp;террас. В&nbsp;ней ловится щука, летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽, у&nbsp;воды есть место для костра.</p>
       <p class="note"><b>летом</b>Слышно соловьёв, прилетают утки.</p>
     </div>
@@ -367,15 +425,20 @@ const burger = document.getElementById('burger'), menu = document.getElementById
 const setMenu = on => { menu.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); };
 burger.onclick = () => setMenu(!menu.classList.contains('open'));
 menu.addEventListener('click', e => { if(e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); menu.querySelector('details').open = false; } });
+/* «домики»: a tap opens it (phone accordion, or the computer panel without a mouse) */
+const sub = document.getElementById('sub'), subBtn = sub.querySelector('.sub-btn');
+const setSub = on => { sub.classList.toggle('open', on); subBtn.setAttribute('aria-expanded', on); };
+subBtn.onclick = () => setSub(!sub.classList.contains('open'));
+sub.addEventListener('mouseleave', () => setSub(false));
+addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); setSub(false); } });
 
 /* contact tiles: open from the menu button, close on the cross, on the blurred page or Escape */
 const reach = document.getElementById('reach');
 document.getElementById('contact').onclick = () => reach.showModal();
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
-/* sunset on the Vorya today (NOAA formula, 56.0088 N 38.1869 E, Moscow time) */
-function sunset(day){
+/* sunrise and sunset on the Vorya for a given day (NOAA formula, 56.0088 N 38.1869 E), minutes after midnight, Moscow time */
+function sun(day){
   const rad = Math.PI/180, lat = 56.008771, lon = 38.186871;
   const jd = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate(), 9) / 864e5 + 2440587.5;
   const jc = (jd - 2451545) / 36525;
@@ -390,17 +453,53 @@ function sunset(day){
   const y = Math.tan(ob*rad/2)**2;
   const eq = 4/rad*(y*Math.sin(2*L0*rad) - 2*e*Math.sin(M*rad) + 4*e*y*Math.sin(M*rad)*Math.cos(2*L0*rad) - .5*y*y*Math.sin(4*L0*rad) - 1.25*e*e*Math.sin(2*M*rad));
   const ha = Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec)) - Math.tan(lat*rad)*Math.tan(dec)) / rad;
-  return Math.round(720 - 4*lon - eq + 180 + 4*ha);   /* minutes after midnight, Moscow time */
+  const noon = 720 - 4*lon - eq + 180;
+  return {rise: Math.round(noon - 4*ha), set: Math.round(noon + 4*ha)};
 }
-/* the time of sunset in large type and how long is left; after sunset it shows tomorrow's; refreshed every minute */
-function sunLine(){
-  const now = new Date(), msk = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 6e4);
-  const m = msk.getHours()*60 + msk.getMinutes(), today = sunset(msk);
-  const late = m >= today, t = late ? sunset(new Date(msk.getTime() + 864e5)) : today;
-  const hm = Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
-  const d = today - m, hh = Math.floor(d/60), mm = d%60;
-  const left = hh ? hh + ' ч' + (mm ? ' ' + mm + ' мин' : '') : mm + ' мин';
-  document.getElementById('sun').innerHTML = `<b>${hm}</b><span>` + (late ? '<i>завтра закат</i><i>на Воре</i>' : `<i>закат на Воре</i><i>через ${left}</i>`) + '</span>';
+
+/* countdown: by day — to sunset, by night — to sunrise. H:MM, the last digit in a coral square;
+   a changed digit rolls up out of its slot and the new one rolls in from below. Ticks on the minute. */
+const clock = document.getElementById('clock');
+let shown = '';
+function target(){
+  const now = Date.now(), d = new Date(now + (new Date().getTimezoneOffset() + 180) * 6e4);   /* Moscow wall time */
+  const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const m = (d - day) / 6e4, s = sun(day);
+  if(m < s.rise) return {kind:'rise', at:s.rise, left:s.rise - m};
+  if(m < s.set) return {kind:'set', at:s.set, left:s.set - m};
+  const r = sun(new Date(day.getTime() + 864e5)).rise;
+  return {kind:'rise', at:r, left:1440 - m + r};
+}
+function slot(ch, last){
+  const el = document.createElement('span');
+  el.className = ch === ':' ? 'c' : 'd' + (last ? ' last' : '');
+  el.innerHTML = `<i>${ch}</i>`;
+  return el;
+}
+function tick(){
+  const t = target(), left = Math.ceil(t.left - 1e-6);
+  const text = Math.floor(left/60) + ':' + String(left%60).padStart(2,'0');
+  const hm = Math.floor(t.at/60) + ':' + String(t.at%60).padStart(2,'0');
+  document.getElementById('sun-k').textContent = t.kind === 'set' ? 'до заката на Воре' : 'до рассвета на Воре';
+  document.getElementById('sun-n').textContent = (t.kind === 'set' ? 'закат в ' : 'рассвет в ') + hm;
+  document.getElementById('sun-sr').textContent = `${t.kind === 'set' ? 'До заката' : 'До рассвета'} на Воре ${Math.floor(left/60)} ч ${left%60} мин`;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(shown.length !== text.length){
+    clock.replaceChildren(...[...text].map((ch, i) => slot(ch, i === text.length - 1)));
+  } else if(text !== shown){
+    [...text].forEach((ch, i) => {
+      if(ch === shown[i]) return;
+      const el = clock.children[i];
+      if(calm){ el.innerHTML = `<i>${ch}</i>`; return; }
+      el.querySelectorAll('i.out').forEach(x => x.remove());
+      const old = el.querySelector('i'), nu = document.createElement('i');
+      nu.className = 'in'; nu.textContent = ch;
+      old.className = 'out'; el.append(nu);
+      nu.addEventListener('animationend', () => { old.remove(); nu.className = ''; }, {once:true});
+    });
+  }
+  shown = text;
+  setTimeout(tick, 60000 - Date.now() % 60000 + 30);   /* just after the next whole minute */
 }
 
 /* calendar, sample occupancy */
@@ -418,7 +517,7 @@ const today = new Date(); today.setHours(0,0,0,0);
 let house = 0, view = new Date(today.getFullYear(), today.getMonth(), 1), a = null, b = null;
 const days = document.getElementById('days'), sum = document.getElementById('sum'), guests = document.getElementById('guests'), wa = document.getElementById('wa');
 
-sunLine(); setInterval(sunLine, 6e4);
+tick();
 
 function render(){
   document.getElementById('mname').textContent = months[view.getMonth()] + ' ' + view.getFullYear();
