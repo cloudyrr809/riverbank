@@ -9,7 +9,7 @@
 @font-face{font-family:Bounded;src:url(fonts/bounded/Bounded-Variable.ttf);font-weight:200 900;font-display:swap}
 @font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Regular.otf");font-weight:400;font-display:swap}
 @font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Medium.otf");font-weight:500;font-display:swap}
-:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--line:rgba(29,57,120,.2);--pad:18px}
+:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--sage:#668F80;--deep:#14295A;--line:rgba(29,57,120,.2);--bg:var(--cream);--pad:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--navy);font:16px/1.55 Stetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
@@ -20,13 +20,15 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .arrow{width:46px;height:14px;flex:none;fill:none;stroke:var(--coral);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* header */
-.top{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 6px 0 var(--pad)}
+.top{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 6px 0 var(--pad)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand .mark{width:30px;height:auto}.brand .word{width:132px;height:auto}
 .tools{display:flex}
 .tools a,.tools button{width:46px;height:46px;display:grid;place-items:center}
 .tools svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.menu{display:none;position:absolute;left:0;right:0;top:64px;background:var(--cream);border-block:1px solid var(--line);padding:4px var(--pad) 18px}
+.tools a:hover svg{stroke:var(--coral)}
+.tools .tel span{display:none}
+.menu{display:none;position:absolute;left:0;right:0;top:72px;background:var(--cream);border-block:1px solid var(--line);padding:4px var(--pad) 18px}
 .menu.open{display:block}
 .menu li{list-style:none;border-bottom:1px solid var(--line)}
 .menu li:last-child{border:0}
@@ -37,13 +39,16 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .menu details span{display:block;padding:0 0 12px 14px;opacity:.45}
 
 /* hero */
-.hero{display:flex;flex-direction:column;padding-bottom:8px}
-.hero h1{position:relative;z-index:2;width:max-content;padding:6px var(--pad) 0;font-size:var(--h1,15vw);line-height:.98;pointer-events:none}
-.hero h1 span{display:block;width:max-content;white-space:nowrap}
+.hero{display:flex;flex-direction:column;padding-bottom:40px}
+.hero h1{position:relative;z-index:2;width:max-content;padding:6px var(--pad) 0;font-size:var(--h1,15vw);line-height:.98;color:var(--coral);pointer-events:none}
+.hero h1 .l1,.hero h1 .l2{display:block;width:max-content;white-space:nowrap}
 .hero h1 .l2{margin-left:auto}
-.shot{margin:calc(var(--h1,15vw) * -.5) 0 0 var(--pad);display:flex;flex-direction:column}
-.shot img{height:max(300px,calc(100svh - 64px - var(--h1,15vw) * 1.46 - 250px));object-position:50% 42%}
-.shot figcaption{padding:8px var(--pad) 0 0;font-size:13px;text-align:right;min-height:29px}
+.shot{position:relative;margin:calc(var(--h1,15vw) * -.5) 0 0 var(--pad);display:flex;flex-direction:column}
+.shot img{height:max(300px,calc(100svh - 72px - var(--h1,15vw) * 1.46 - 222px));object-position:50% 42%}
+/* sunset: a solid navy label in the photo's corner, readable over any part of the picture */
+.shot figcaption{position:absolute;left:0;bottom:0;max-width:calc(100% - 40px);padding:9px 14px 10px;background:var(--navy);color:var(--cream);font-size:14px;line-height:1.35}
+.shot figcaption b{font-family:Bounded,sans-serif;font-weight:700;color:var(--coral)}
+.shot figcaption .left{display:block}
 .lead{padding:10px var(--pad) 0;font-size:17px;line-height:1.45;max-width:34ch}
 .next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px var(--pad) 0;min-height:64px;border-block:1px solid var(--line)}
 .next small{display:block;font-size:13px;opacity:.75}
@@ -51,54 +56,55 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 
 /* one thin-line sheet: cells share 1px lines, like a form */
 .sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
-.sheet>*{background:var(--cream);min-width:0;position:relative}
+.sheet>*{background:var(--bg);min-width:0;position:relative}
 .sheet .pic{overflow:hidden}
 .sheet .pic img{position:absolute;inset:0}
 .head{grid-column:1/-1;padding:40px var(--pad) 26px}
 .head h2{font-size:34px}
+.head h2 em{font-style:normal;color:var(--coral)}
 .head p{margin-top:12px;max-width:36ch}
 
-/* dates */
-.dates{margin-top:56px}
+/* dates: the night-blue block */
+.dates{--bg:var(--navy);--line:rgba(245,241,232,.2);background:var(--navy);color:var(--cream)}
+.dates .sheet{border:0}
 .c-cal{grid-column:1/-1}
 .houses{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
-.houses button{min-height:52px;background:var(--cream);font-family:Bounded,sans-serif;font-size:13px;font-weight:400;text-transform:uppercase}
-.houses button[aria-pressed=true]{background:var(--navy);color:var(--cream);font-weight:700}
-.month{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;border-bottom:1px solid var(--line)}
+.houses button{min-height:52px;background:var(--bg);font-family:Bounded,sans-serif;font-size:13px;font-weight:400;text-transform:uppercase}
+.houses button[aria-pressed=true]{background:var(--cream);color:var(--navy);font-weight:700}
+.month{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;border-bottom:1px solid var(--line)}
 .month b{text-align:center;font-family:Bounded,sans-serif;font-weight:300;font-size:17px;text-transform:uppercase}
-.month button{height:54px;font-size:22px}
-.month button:disabled{opacity:.2;cursor:default}
+.month button{height:54px;display:grid;place-items:center}
+.month svg{width:30px;height:14px;fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.month button:disabled{opacity:.25;cursor:default}
 .week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.week{font-size:12px;text-align:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.week{font-size:12px;text-align:center;padding:8px 0;border-bottom:1px solid var(--line);opacity:.75}
 .days{gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
-.days>*{background:var(--cream);min-height:62px;min-width:0}
+.days>*{background:var(--bg);min-height:62px;min-width:0}
 .days button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:7px 5px 5px;text-align:left;line-height:1}
 .days button b{font-family:Bounded,sans-serif;font-weight:300;font-size:15px}
-.days button small{font-size:11px;white-space:nowrap;opacity:.75}
-.days button:disabled{cursor:default;color:rgba(29,57,120,.3)}
-.days button.busy{background:#E7E2D6}
-.days button.busy{cursor:default}
+.days button small{font-size:11px;white-space:nowrap;opacity:.7}
+.days button:disabled{cursor:default;color:rgba(245,241,232,.28)}
+.days button.busy{background:var(--deep);color:rgba(245,241,232,.4);cursor:default}
 .days button.busy b{text-decoration:line-through}
+.days button.sel{background:var(--coral);color:var(--navy)}
 .days button.busy.sel b{text-decoration:none}
-.days button.sel{background:var(--coral)}
 .days button.sel small{opacity:1}
-.days button.mid{background:#FFDCCF}
+.days button.mid{background:var(--cream);color:var(--navy)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px var(--pad);font-size:13px}
 .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
-.legend em{font-style:normal;opacity:.65;flex-basis:100%}
-.c-book{grid-column:1/-1;background:var(--navy)!important;color:var(--cream);padding:22px var(--pad) 24px}
-.guests{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-bottom:1px solid rgba(245,241,232,.25)}
-.guests select{min-height:44px;text-align:right;color:var(--cream)}
-.guests option{color:var(--navy)}
+.legend em{font-style:normal;opacity:.6;flex-basis:100%}
+.c-book{grid-column:1/-1;--bg:var(--coral);color:var(--navy);padding:22px var(--pad) 24px}
+.guests{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-bottom:1px solid rgba(29,57,120,.3)}
+.guests select{min-height:44px;text-align:right}
 .sum{padding-top:16px;min-height:96px}
 .bill{list-style:none;margin-top:10px;font-size:15px}
-.bill li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted rgba(245,241,232,.3)}
+.bill li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted rgba(29,57,120,.4)}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
 .total b{font-family:Bounded,sans-serif;font-weight:700;font-size:28px}
 .act{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-top:18px}
-.act a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;padding:6px 8px;min-height:54px;border:1px solid rgba(245,241,232,.6)}
-.act a.main{background:var(--coral);border-color:var(--coral);color:var(--navy);font-weight:500}
-.act a[aria-disabled=true]{opacity:.35;pointer-events:none}
+.act a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;padding:6px 8px;min-height:54px;border:1px solid var(--navy)}
+.act a.main{background:var(--navy);color:var(--cream);font-weight:500}
+.act a[aria-disabled=true]{opacity:.4;pointer-events:none}
 .c-price{padding:20px var(--pad) 22px}
 .c-price h3,.txt h3{font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:12px}
 .c-price dl div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -107,51 +113,67 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .c-pic{min-height:280px}
 
 /* about */
-.about{margin-top:56px}
+.about{padding-top:56px}
 .lead2{font-size:19px;line-height:1.45;max-width:30ch;margin-top:16px}
 .txt{display:flex;flex-direction:column;padding:22px var(--pad) 24px}
 .txt p{font-size:16px}
 .txt .honest{margin-top:auto;padding-top:18px;font-size:14px}
 .txt .honest b{font-family:Bounded,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;margin-right:6px}
-.dark{background:var(--navy)!important;color:var(--cream)}
+.txt .honest .tag{background:var(--coral);padding:3px 6px 2px}
 .i-inside{grid-column:1/-1;height:440px}
 .i-inside img{object-position:40% 60%}
-.i-house,.i-meet,.i-bath{grid-column:1/-1}
-.i-meet{padding-bottom:32px}
-.i-steam,.i-stove{height:250px}
+.i-house,.i-bath{grid-column:1/-1}
+.i-steam,.i-sauna{height:250px}
 .i-steam img{object-position:50% 78%}
+.i-sauna img{object-position:30% 50%}
 .i-river{min-height:300px}
-.i-bank img{object-position:60% 70%}
+.i-bank img{object-position:50% 55%}
+/* the sage band: only large text on it, so it stays readable */
+.i-meet{grid-column:1/-1;--bg:var(--sage);color:var(--cream);padding:34px var(--pad) 40px}
+.i-meet h3{font-size:19px;margin-bottom:14px}
+.i-meet p{font-size:24px;line-height:1.35;max-width:26ch}
+.i-meet em{font-style:normal;color:var(--navy)}
 
 @media (min-width:900px){
   :root{--pad:48px}
-  .top{flex-direction:column;height:auto;padding:22px var(--pad) 0}
+  .top{flex-direction:column;height:auto;padding:34px var(--pad) 0}
   .brand{gap:14px}.brand .mark{width:46px}.brand .word{width:200px}
-  .tools{position:absolute;right:36px;top:24px}
-  .tools .burger{display:none}
-  .menu,.menu.open{display:block;position:static;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0 0;width:100%}
+  /* on a computer the phone is a number, not an icon: you read it, you don't tap it; it sits at the end of the menu line */
+  .tools{position:absolute;right:var(--pad);bottom:1px}
+  .tools .burger,.tools svg,.menu .m-only{display:none}
+  .tools .tel{width:auto;height:54px;display:flex;align-items:center;font-family:Bounded,sans-serif;font-weight:500;font-size:13px;letter-spacing:.02em}
+  .tools .tel span{display:inline}
+  .tools .tel:hover{color:var(--coral)}
+  .menu,.menu.open{display:block;position:static;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 0 0;width:100%}
   .menu>ul{display:flex;justify-content:center;gap:46px}
   .menu li{border:0;position:relative}
-  .menu>ul>li>a,.menu summary{min-height:48px;gap:8px;font-size:13px}
+  .menu>ul>li>a,.menu summary{min-height:54px;gap:8px;font-size:13px}
   .menu summary::after{font-size:15px}
-  .menu details ul{position:absolute;left:-18px;top:48px;min-width:220px;padding:6px 18px 8px;background:var(--cream);border:1px solid var(--line)}
+  .menu details ul{position:absolute;left:-18px;top:54px;min-width:220px;padding:6px 18px 8px;background:var(--cream);border:1px solid var(--line)}
   .menu details span{padding:10px 0;font-size:15px}
 
-  .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:24px;padding:0 var(--pad);height:calc(100svh - 129px);min-height:640px}
-  .hero h1{grid-column:1/-1;grid-row:1;align-self:start;padding:36px 0 0;line-height:.96}
-  .shot{grid-column:6/13;grid-row:1/4;margin:calc(36px + var(--h1) * .5) 0 0;min-height:0}
-  .shot img{flex:1;min-height:0;height:auto;object-position:50% 36%}
-  .shot figcaption{padding:10px 0 12px;font-size:14px}
-  .lead{grid-column:1/5;grid-row:2;align-self:end;padding:0;font-size:19px}
-  .next{grid-column:1/5;grid-row:3;margin:24px 0 51px}
-  .next b{font-size:19px}
+  /* one line of headline across the whole width, photo under its lower half */
+  .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:24px;padding:0 var(--pad) 48px;height:calc(100svh - 142px);min-height:640px}
+  .hero h1{grid-column:1/-1;grid-row:1;width:auto;padding:28px 0 0;line-height:.96;white-space:nowrap}
+  .hero h1 .l1,.hero h1 .l2{display:inline}
+  .hero h1 .l2{margin-left:0}
+  .shot{grid-column:4/13;grid-row:1/5;margin:calc(28px + var(--h1) * .52) 0 0;min-height:0}
+  .shot picture{flex:1;min-height:0;display:block}
+  .shot img{height:100%;object-position:50% 30%}
+  .shot figcaption{padding:12px 20px 13px;font-size:16px}
+  .shot figcaption .left{display:inline}
+  .shot figcaption .left::before{content:", "}
+  .lead{grid-column:1/4;grid-row:2;padding:26px 0 0;font-size:20px}
+  .next{grid-column:1/4;grid-row:4;margin:0}
+  .next b{font-size:18px}
 
   .sheet{grid-template-columns:repeat(12,minmax(0,1fr));margin:0 var(--pad);border:1px solid var(--line)}
   .head{padding:36px 32px}
   .head h2{font-size:40px}
+  .dates{padding:72px 0}
+  .dates .sheet{border:1px solid var(--line)}
   .c-cal{display:flex;flex-direction:column}
   .days{flex:1;grid-auto-rows:1fr}
-  .dates{margin-top:0}
   .dates .head{grid-column:1/5;grid-row:1}
   .c-price{grid-column:1/5;grid-row:2;padding:28px 32px}
   .c-book{grid-column:1/5;grid-row:3;padding:28px 32px}
@@ -161,21 +183,25 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   .days button{padding:10px 9px 8px}.days button b{font-size:19px}.days button small{font-size:13px}
   .act{grid-template-columns:1fr}
 
-  .about{margin-top:96px}
-  .i-head{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1px;padding:36px 32px 44px}
+  .about{padding:96px 0}
+  .i-head{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding:36px 32px 44px}
   .i-head h2{grid-column:1/5}
   .lead2{grid-column:5/13;font-size:26px;margin:0;max-width:34ch}
-  .about .sheet{grid-template-rows:auto 600px 500px 460px}
+  .about .sheet{grid-template-rows:auto 600px 500px auto auto}
+  .i-bank{aspect-ratio:1.45}
+  .i-bank img{object-position:50% 76%}
   .txt{padding:30px 32px 32px}
   .i-inside{grid-column:1/8;grid-row:2;height:auto}
-  .i-house{grid-column:8/11;grid-row:2}
-  .i-meet{grid-column:11/13;grid-row:2;padding:30px 24px 32px}
+  .i-house{grid-column:8/13;grid-row:2}
+  .i-house p{max-width:42ch}
   .i-bath{grid-column:1/4;grid-row:3}
   .i-steam{grid-column:4/9;grid-row:3;height:auto}
-  .i-stove{grid-column:9/13;grid-row:3;height:auto}
+  .i-sauna{grid-column:9/13;grid-row:3;height:auto}
   .i-bank{grid-column:1/9;grid-row:4}
   .i-river{grid-column:9/13;grid-row:4}
-  .end-gap{height:96px}
+  .i-meet{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding:56px 32px 64px}
+  .i-meet h3{grid-column:1/5;font-size:20px;margin:8px 0 0}
+  .i-meet p{grid-column:5/13;font-size:34px;max-width:30ch}
 }
 </style>
 </head>
@@ -183,7 +209,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 <header class="top">
   <a class="brand" href="#" aria-label="RiverBank"><img class="mark" src="web/logo-mark.png" alt=""><img class="word" src="web/logo-word.png" alt="RiverBank"></a>
   <div class="tools">
-    <a href="tel:+79160700107" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg></a>
+    <a class="tel" href="tel:+79160700107" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg><span>+7 916 070-01-07</span></a>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></svg></button>
   </div>
   <nav class="menu" id="menu" aria-label="Разделы">
@@ -192,14 +218,16 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
       <li><a href="#dates">свободные даты</a></li>
       <li><a href="#about">о нас</a></li>
       <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как добраться</a></li>
+      <li class="m-only"><a href="https://t.me/riverrbank" target="_blank" rel="noopener">telegram-канал</a></li>
+      <li class="m-only"><a href="https://wa.me/79160700107" target="_blank" rel="noopener">whatsapp</a></li>
     </ul>
   </nav>
 </header>
 
 <main>
 <section class="hero" id="hero">
-  <h1 id="h1"><span class="l1">домики</span><span class="l2">у реки</span></h1>
-  <figure class="shot"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"><figcaption id="sun"></figcaption></figure>
+  <h1 id="h1"><span class="l1">домики</span> <span class="l2">у реки</span></h1>
+  <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-wide.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture><figcaption id="sun"></figcaption></figure>
   <p class="lead">Два барнхауса в берёзах на берегу Вори, 35&nbsp;км от МКАД. Чан и баня на дровах.</p>
   <a class="next" id="near" href="#dates"><span><small>ближайшие свободные выходные</small><b>смотреть даты</b></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a>
 </section>
@@ -207,15 +235,15 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 <section class="dates" id="dates">
   <div class="sheet">
     <div class="head">
-      <h2>свободные даты</h2>
+      <h2>свободные <em>даты</em></h2>
       <p>Нажмите дату заезда и дату выезда, посчитаем сумму и откроем WhatsApp с готовым сообщением.</p>
     </div>
     <div class="c-cal">
       <div class="houses" role="group" aria-label="Какой дом"><button type="button" data-h="0" aria-pressed="true">барнхаус 1</button><button type="button" data-h="1" aria-pressed="false">барнхаус 2</button></div>
-      <div class="month"><button type="button" id="prev" aria-label="Предыдущий месяц">←</button><b id="mname" aria-live="polite"></b><button type="button" id="next" aria-label="Следующий месяц">→</button></div>
+      <div class="month"><button type="button" id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M29 7H2M8 1 2 7l6 6"/></svg></button><b id="mname" aria-live="polite"></b><button type="button" id="next" aria-label="Следующий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M1 7h27M22 1l6 6-6 6"/></svg></button></div>
       <div class="week" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
       <div class="days" id="days"></div>
-      <div class="legend"><span><i style="background:#E7E2D6"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span><em>Занятые даты пока для примера.</em></div>
+      <div class="legend"><span><i style="background:var(--deep)"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span><em>Занятые даты пока для примера.</em></div>
     </div>
     <div class="c-book">
       <label class="guests"><span>Гостей</span><select id="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
@@ -246,7 +274,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
     <div class="i-house txt">
       <h3>в доме</h3>
       <p>50&nbsp;м², до четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на месте.</p>
-      <p class="honest"><b>честно</b>Кондиционера нет. Есть вентилятор и москитные сетки на окнах.</p>
+      <p class="honest"><b class="tag">честно</b>Кондиционера нет. Есть вентилятор и москитные сетки на окнах.</p>
     </div>
     <div class="i-bath txt">
       <h3>чан и баня</h3>
@@ -254,34 +282,34 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
       <p class="honest"><b>цены</b>Топка чана 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час от&nbsp;трёх часов, вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё 2&nbsp;000&nbsp;₽.</p>
     </div>
     <figure class="i-steam pic"><img src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy"></figure>
-    <figure class="i-stove pic"><img src="web/v2/stove.jpg" alt="Топка банной печи с огнём, рядом дрова" loading="lazy"></figure>
+    <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
     <div class="i-river txt">
       <h3>река</h3>
       <p>Ворю видно с&nbsp;террас. В&nbsp;ней ловится щука, летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽, у&nbsp;воды есть место для костра.</p>
-      <p class="honest"><b>честно</b>Течение у Вори сильное.</p>
+      <p class="honest"><b class="tag">честно</b>Течение у Вори сильное.</p>
     </div>
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
-    <div class="i-meet txt dark">
+    <div class="i-meet">
       <h3>когда приедете</h3>
-      <p>Вас встретит смотритель и&nbsp;покажет, как всё устроено. На кухне уже есть чай, кофе, специи и&nbsp;5&nbsp;литров воды. Парковка бесплатная.</p>
+      <p><em>Вас встретит смотритель</em> и&nbsp;покажет, как всё устроено. На кухне уже есть чай, кофе, специи и&nbsp;5&nbsp;литров воды.</p>
     </div>
   </div>
-  <div class="end-gap"></div>
 </section>
 </main>
 
 <script>
-/* headline is fitted to the width */
+/* headline is fitted: phone — the first word fills the width, computer — the whole line does */
+const hero = document.getElementById('hero'), h1 = document.getElementById('h1');
 function fit(){
-  const hero = document.getElementById('hero'), h = document.getElementById('h1'), l = h.querySelector('.l1');
+  const l1 = h1.querySelector('.l1'), l2 = h1.querySelector('.l2');
   const wide = matchMedia('(min-width:900px)').matches;
   hero.style.setProperty('--h1','100px');
-  const w = l.getBoundingClientRect().width;
+  const w = wide ? l2.getBoundingClientRect().right - l1.getBoundingClientRect().left : l1.getBoundingClientRect().width;
   const box = hero.clientWidth - (wide ? 96 : 36);
-  const target = wide ? box * .6 : box;
-  hero.style.setProperty('--h1', Math.min(100 * target / w, wide ? innerHeight * .2 : 130) + 'px');
+  hero.style.setProperty('--h1', Math.min(100 * box / w, wide ? innerHeight * .21 : 130) + 'px');
 }
-document.fonts.load('800 100px Bounded','домики').then(fit); fit(); addEventListener('resize', fit);
+document.fonts.load('800 100px Bounded','домики').then(fit); fit();
+addEventListener('resize', fit);
 
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
 const setMenu = on => { menu.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); };
@@ -305,8 +333,15 @@ function sunset(day){
   const y = Math.tan(ob*rad/2)**2;
   const eq = 4/rad*(y*Math.sin(2*L0*rad) - 2*e*Math.sin(M*rad) + 4*e*y*Math.sin(M*rad)*Math.cos(2*L0*rad) - .5*y*y*Math.sin(4*L0*rad) - 1.25*e*e*Math.sin(2*M*rad));
   const ha = Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec)) - Math.tan(lat*rad)*Math.tan(dec)) / rad;
-  const t = Math.round(720 - 4*lon - eq + 180 + 4*ha);
-  return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
+  return Math.round(720 - 4*lon - eq + 180 + 4*ha);   /* minutes after midnight, Moscow time */
+}
+/* the line on the photo: time of sunset, and how long is left; refreshed every minute */
+function sunLine(){
+  const now = new Date(), msk = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 6e4);
+  const t = sunset(msk), m = msk.getHours()*60 + msk.getMinutes(), hm = Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
+  let left = '';
+  if(m < t){ const d = t - m, hh = Math.floor(d/60), mm = d%60; left = '<span class="left">через ' + (hh ? hh + ' ч' + (mm ? ' ' + mm + ' мин' : '') : mm + ' мин') + '</span>'; }
+  document.getElementById('sun').innerHTML = m < t ? `закат на Воре сегодня в <b>${hm}</b>${left}` : `солнце на Воре сегодня село в <b>${hm}</b>`;
 }
 
 /* calendar, sample occupancy */
@@ -324,7 +359,7 @@ const today = new Date(); today.setHours(0,0,0,0);
 let house = 0, view = new Date(today.getFullYear(), today.getMonth(), 1), a = null, b = null;
 const days = document.getElementById('days'), sum = document.getElementById('sum'), guests = document.getElementById('guests'), wa = document.getElementById('wa');
 
-document.getElementById('sun').textContent = 'сегодня на Воре закат в ' + sunset(today);
+sunLine(); setInterval(sunLine, 6e4);
 
 function render(){
   document.getElementById('mname').textContent = months[view.getMonth()] + ' ' + view.getFullYear();
@@ -382,7 +417,7 @@ guests.onchange = summary;
     const fri = plus(today, i); if(fri.getDay() !== 5) continue;
     for(const h of [0,1]) if(free(h, fri, plus(fri,2))){
       const link = document.getElementById('near');
-      link.querySelector('small').textContent = `свободные выходные, барнхаус ${h+1}`;
+      link.querySelector('small').textContent = `свободные выходные · ${money(price(fri) + price(plus(fri,1)))} ₽`;
       link.querySelector('b').textContent = span(fri, plus(fri,2));
       link.onclick = () => { house = h; a = fri; b = plus(fri,2); view = new Date(fri.getFullYear(), fri.getMonth(), 1); render(); };
       return;
