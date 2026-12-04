@@ -1,3 +1,4 @@
 Fonts:
+Bounded by The Bounded Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org)
 Etude Noire by Dimitri Antonov / Blue Curve Designstudio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 AA Stetica by Vasiliy Shishkin, freeware (https://shishkin.ru)
