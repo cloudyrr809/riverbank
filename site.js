@@ -12,7 +12,7 @@ const reach = document.getElementById('reach');
 document.getElementById('contact').onclick = () => reach.showModal();
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
-/* «в доме»: one photo strip is open; the line under it fills in 6 s, then the next one opens.
+/* «в доме»: one photo strip is open; the line under it fills in 3.5 s, then the next one opens.
    It waits while the pointer or focus is on it and while it is off screen; with reduced motion it never moves by itself */
 document.querySelectorAll('.acc').forEach(list => {
   const items = [...list.children], cap = list.nextElementSibling;

@@ -127,7 +127,7 @@ section.blk{margin-top:64px}
 .acc li:not(.open) button:hover .n{background:var(--coral)}
 .acc li.open .n{color:var(--coral)}
 .acc .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--cream);transform-origin:0 50%;transform:scaleX(0)}
-.acc li.open .bar{animation:fill 6s linear forwards}
+.acc li.open .bar{animation:fill 3.5s linear forwards}
 .acc.hold li.open .bar{animation-play-state:paused}
 @keyframes fill{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.acc li{transition:none}.acc .bar{display:none}}
@@ -138,14 +138,14 @@ section.blk{margin-top:64px}
 .in .txt h3{font-size:12px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
 .in .txt p+h3{margin-top:16px}
 
-/* bath, yard: an uneven photo grid, every cell filled — one large photo and smaller ones around the text */
-.lay-a6,.lay-a4,.lay-b4{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
-.lay-a6>*,.lay-a4>*,.lay-b4>*{background:var(--bg);min-width:0}
-.lay-a6>.head,.lay-a4>.head,.lay-b4>.head,.s-t{grid-column:1/-1;border:0}
+/* bath, yard: an uneven photo grid, every cell filled. The photos are upright phone shots,
+   so every cell is kept close to their shape (from 3:4 to about square) and nothing is cut into a strip */
+.lay-a,.lay-b{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.lay-a>*,.lay-b>*{background:var(--bg);min-width:0}
+.lay-a>.head,.lay-b>.head,.s-t{grid-column:1/-1;border:0}
 .pic{position:relative;overflow:hidden;aspect-ratio:3/4}
 .pic img{position:absolute;inset:0}
-.s-b{grid-column:1/-1;aspect-ratio:4/5}
-.lay-a6 .s-p,.lay-a4 .s-q,.lay-b4 .s-q{grid-column:1/-1;aspect-ratio:4/3}
+.s-b,.s-x{grid-column:1/-1;aspect-ratio:4/5}
 
 /* prices: the sage block, dark ink for small text so it stays readable, a coral main button */
 .book{margin-top:64px;background:var(--sage);color:#0B1736;padding:34px var(--pad) 38px}
@@ -170,7 +170,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   /* headline across the whole width; under it the photo on 8 columns, the text and the coral card on 4 */
   .h-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:32px;padding:34px var(--pad) 0}
   .h-hero h1{grid-column:1/-1;padding:0;font-size:clamp(36px,4.3vw,82px);line-height:1}
-  .h-hero figure{grid-column:1/9;grid-row:2/4;margin-top:40px;aspect-ratio:3/2}
+  .h-hero figure{grid-column:1/9;grid-row:2/4;margin-top:40px;aspect-ratio:5/4}
   .h-hero .lead{grid-column:9/13;grid-row:2;padding:40px 0 0;font-size:19px}
   .deal{grid-column:9/13;grid-row:3;margin-top:28px}
   .facts div{padding:18px 22px 20px}
@@ -190,13 +190,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .acc-cap{padding:18px 32px 22px}
   .acc-cap b{font-size:18px}
   .s-t{padding:30px 32px 34px}
-  .pic,.s-b,.lay-a6 .s-p,.lay-a4 .s-q,.lay-b4 .s-q{aspect-ratio:auto}
-  .lay-a6,.lay-a4,.lay-b4{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 360px 420px;border:1px solid var(--line)}
-  .lay-a6>.head,.lay-a4>.head,.lay-b4>.head{grid-area:h}
-  .s-t{grid-area:t}.s-b{grid-area:b}.s-x{grid-area:x}.s-y{grid-area:y}.s-p{grid-area:p}.s-q{grid-area:q}.s-r{grid-area:r}
-  .lay-a6{grid-template-areas:"h h h h h h h h h h h h" "b b b b b b b t t t t t" "b b b b b b b x x x y y" "p p p p p q q q q r r r"}
-  .lay-a4{grid-template-areas:"h h h h h h h h h h h h" "b b b b b b b t t t t t" "b b b b b b b x x x x x" "p p p p p p q q q q q q"}
-  .lay-b4{grid-template-areas:"h h h h h h h h h h h h" "t t t t t b b b b b b b" "x x x x x b b b b b b b" "p p p p p p q q q q q q"}
+  .pic,.s-b,.s-x{aspect-ratio:auto}
+  .lay-a,.lay-b{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 600px 500px;border:1px solid var(--line)}
+  .lay-a>.head,.lay-b>.head{grid-area:h}
+  .s-t{grid-area:t}.s-b{grid-area:b}.s-x{grid-area:x}.s-p{grid-area:p}.s-q{grid-area:q}.s-r{grid-area:r}.s-s{grid-area:s}
+  .lay-a{grid-template-areas:"h h h h h h h h h h h h" "b b b b b b b t t t t t" "b b b b b b b x x x x x" "p p p q q q r r r s s s"}
+  .lay-b{grid-template-areas:"h h h h h h h h h h h h" "t t t t t b b b b b b b" "x x x x x b b b b b b b" "p p p q q q r r r s s s"}
   .book{margin:96px var(--pad) 0;padding:52px 48px 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
   .book h2{grid-column:1/-1;font-size:44px}
   .book>div:nth-of-type(1){grid-column:1/6}
