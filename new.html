@@ -39,7 +39,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .menu .sub-list{display:none}
 .menu .sub.open .sub-list{display:block}
 .menu .sub-list li{border:0}
-.menu .sub-list span{display:block;padding:0 0 12px 14px;opacity:.45}
+.menu .sub-list a{display:block;padding:0 0 12px 14px;opacity:.7}
 .menu .d-only{display:none}
 
 /* contact: the page blurs behind, three large line icons drop in; equal columns, icon centred over its label */
@@ -193,6 +193,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 .i-meet h3{font-size:19px;margin-bottom:14px}
 .i-meet p{font-size:24px;line-height:1.35;max-width:26ch}
 .i-meet em{font-style:normal;color:var(--navy)}
+.i-meet p.occ{margin-top:18px;font-size:17px;line-height:1.45;max-width:40ch}
 
 @media (min-width:900px){
   :root{--pad:48px}
@@ -215,7 +216,8 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   .menu .sub:hover .sub-list,.menu .sub:focus-within .sub-list,.menu .sub.open .sub-list{visibility:visible;clip-path:inset(0);transition:clip-path .3s cubic-bezier(.2,.8,.2,1)}
   .menu .sub-list li{opacity:0;transition:opacity .12s}
   .menu .sub:hover .sub-list li,.menu .sub:focus-within .sub-list li,.menu .sub.open .sub-list li{opacity:1;transition:opacity .25s .16s}
-  .menu .sub-list span{padding:9px 0;font-family:Bounded,sans-serif;font-weight:300;font-size:13px;text-transform:uppercase;opacity:.55}
+  .menu .sub-list a{padding:9px 0;font-family:Bounded,sans-serif;font-weight:300;font-size:13px;text-transform:uppercase;opacity:.7}
+  .menu .sub-list a:hover{color:var(--coral);opacity:1}
 
   /* one line of headline across the whole width, photo under its right part.
      The photo is a vertical shot, so its frame is never wider than 1.6 × its height:
@@ -290,7 +292,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   </div>
   <nav class="menu" id="menu" aria-label="Разделы">
     <ul>
-      <li class="sub" id="sub"><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-list">домики</button><ul class="sub-list" id="sub-list"><li><span>барнхаус 1 · скоро</span></li><li><span>барнхаус 2 · скоро</span></li></ul></li>
+      <li class="sub" id="sub"><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-list">домики</button><ul class="sub-list" id="sub-list"><li><a href="house-1.html">барнхаус 1 · баня и чан</a></li><li><a href="house-2.html">барнхаус 2 · чан</a></li></ul></li>
       <li><a href="#dates">свободные даты</a></li>
       <li><a href="#about">о нас</a></li>
       <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как добраться</a></li>
@@ -381,13 +383,14 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
     <div class="i-river txt">
       <h3>река</h3>
       <p class="big">костёр</p>
-      <p>Ворю видно с&nbsp;террас. В&nbsp;ней ловится щука, летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽, у&nbsp;воды есть место для костра.</p>
-      <p class="note"><b>летом</b>Слышно соловьёв, прилетают утки.</p>
+      <p>Ворю видно с&nbsp;террас. В&nbsp;ней ловится щука, летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽. У&nbsp;каждого дома своя беседка с&nbsp;мангалом, шампурами и&nbsp;решёткой, есть костровая зона.</p>
+      <p class="note"><b>весной</b>Особенно слышно птиц, прилетают утки.</p>
     </div>
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
     <div class="i-meet">
       <h3>когда приедете</h3>
-      <p><em>Вас встретит смотритель</em> и&nbsp;покажет, как всё устроено. На кухне уже есть чай, кофе, специи и&nbsp;5&nbsp;литров воды.</p>
+      <p><em>Приезжайте как к&nbsp;себе на дачу.</em> Вас встретят, всё покажут, а на кухне уже ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды.</p>
+      <p class="occ">К нам приезжают на день рождения, молодожёны и пары, на гендер-пати, семьями и компаниями друзей.</p>
     </div>
   </div>
 </section>
@@ -514,7 +517,7 @@ const money = n => n.toLocaleString('ru-RU');
 const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const span = (a, b) => a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${gen[b.getMonth()]}` : `${a.getDate()} ${gen[a.getMonth()]} — ${b.getDate()} ${gen[b.getMonth()]}`;
 const today = new Date(); today.setHours(0,0,0,0);
-let house = 0, view = new Date(today.getFullYear(), today.getMonth(), 1), a = null, b = null;
+let house = new URLSearchParams(location.search).get('house') === '2' ? 1 : 0, view = new Date(today.getFullYear(), today.getMonth(), 1), a = null, b = null;
 const days = document.getElementById('days'), sum = document.getElementById('sum'), guests = document.getElementById('guests'), wa = document.getElementById('wa');
 
 tick();
