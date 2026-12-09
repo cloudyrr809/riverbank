@@ -145,6 +145,7 @@ section.blk{margin-top:64px}
 .lay>*{background:var(--bg);min-width:0;grid-column:var(--m,span 1)}
 .lay>.head{grid-column:1/-1;border:0}
 .lay .s-t{display:flex;flex-direction:column;border:0}
+.lay .s-t .lead{font-size:18px;line-height:1.4}
 .lay .s-t h3{font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:10px}
 .lay .s-t .note,.lay .s-t .rows{margin-top:auto;padding-top:18px}
 .ph{margin:0;padding:10px 10px 12px}
@@ -203,7 +204,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .acc-cap b{font-size:18px}
   .s-t{padding:30px 32px 34px}
   .lay{grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line)}
-  .lay>*{grid-column:var(--c,span 4)}
+  .lay>*{grid-column:var(--c,span 4);grid-row:span var(--r,1)}
+  .lay .s-t .lead{font-size:clamp(19px,1.45vw,24px);line-height:1.4;max-width:30ch}
   .lay>.head{grid-column:1/-1}
   .ph{padding:16px 16px 14px}
   .ph figcaption{font-size:14px;margin-top:12px}
