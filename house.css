@@ -138,14 +138,26 @@ section.blk{margin-top:64px}
 .in .txt h3{font-size:12px;font-weight:700;letter-spacing:.02em;margin:0 0 4px}
 .in .txt p+h3{margin-top:16px}
 
-/* bath, yard: an uneven photo grid, every cell filled. The photos are upright phone shots,
-   so every cell is kept close to their shape (from 3:4 to about square) and nothing is cut into a strip */
-.lay-a,.lay-b{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
-.lay-a>*,.lay-b>*{background:var(--bg);min-width:0}
-.lay-a>.head,.lay-b>.head,.s-t{grid-column:1/-1;border:0}
-.pic{position:relative;overflow:hidden;aspect-ratio:3/4}
-.pic img{position:absolute;inset:0}
-.s-b,.s-x{grid-column:1/-1;aspect-ratio:4/5}
+/* bath, yard: an uneven grid of cells split by thin lines, like a form. Every photo sits inside its cell
+   with a cream margin and a numbered caption, so photos never touch each other; facts and text cells sit between them.
+   --c: columns on a computer, --m: on a phone */
+.lay{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:1px;background:var(--line)}
+.lay>*{background:var(--bg);min-width:0;grid-column:var(--m,span 1)}
+.lay>.head{grid-column:1/-1;border:0}
+.lay .s-t{display:flex;flex-direction:column;border:0}
+.lay .s-t h3{font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:10px}
+.lay .s-t .note,.lay .s-t .rows{margin-top:auto;padding-top:18px}
+.ph{margin:0;padding:10px 10px 12px}
+.ph .im{position:relative;overflow:hidden;aspect-ratio:3/4}
+.ph.sq .im{aspect-ratio:1}
+.ph img{position:absolute;inset:0}
+.ph figcaption{display:flex;align-items:baseline;gap:10px;margin-top:10px;font-size:13px;line-height:1.35}
+.ph figcaption i{font-style:normal;font-family:Bounded,sans-serif;font-weight:700;font-size:11px;color:var(--coral)}
+.fact{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:20px var(--pad) 22px}
+.fact b{font-family:Bounded,sans-serif;font-weight:800;font-size:54px;line-height:.9;letter-spacing:-.02em;color:var(--coral);text-transform:uppercase;white-space:nowrap}
+.fact span{font-size:14px;line-height:1.4;max-width:24ch}
+.fact.sage{--bg:var(--sage);color:var(--cream)}
+.fact.sage b{color:var(--cream)}
 
 /* prices: the sage block, dark ink for small text so it stays readable, a coral main button */
 .book{margin-top:64px;background:var(--sage);color:#0B1736;padding:34px var(--pad) 38px}
@@ -190,12 +202,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .acc-cap{padding:18px 32px 22px}
   .acc-cap b{font-size:18px}
   .s-t{padding:30px 32px 34px}
-  .pic,.s-b,.s-x{aspect-ratio:auto}
-  .lay-a,.lay-b{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto 600px 500px;border:1px solid var(--line)}
-  .lay-a>.head,.lay-b>.head{grid-area:h}
-  .s-t{grid-area:t}.s-b{grid-area:b}.s-x{grid-area:x}.s-p{grid-area:p}.s-q{grid-area:q}.s-r{grid-area:r}.s-s{grid-area:s}
-  .lay-a{grid-template-areas:"h h h h h h h h h h h h" "b b b b b b b t t t t t" "b b b b b b b x x x x x" "p p p q q q r r r s s s"}
-  .lay-b{grid-template-areas:"h h h h h h h h h h h h" "t t t t t b b b b b b b" "x x x x x b b b b b b b" "p p p q q q r r r s s s"}
+  .lay{grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line)}
+  .lay>*{grid-column:var(--c,span 4)}
+  .lay>.head{grid-column:1/-1}
+  .ph{padding:16px 16px 14px}
+  .ph figcaption{font-size:14px;margin-top:12px}
+  .fact{padding:30px 32px 32px}
+  .fact b{font-size:clamp(64px,6vw,104px)}
+  .fact span{font-size:15px}
   .book{margin:96px var(--pad) 0;padding:52px 48px 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
   .book h2{grid-column:1/-1;font-size:44px}
   .book>div:nth-of-type(1){grid-column:1/6}
