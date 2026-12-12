@@ -32,7 +32,8 @@ document.querySelectorAll('.in').forEach(box => {
     if(mouse) el.addEventListener('pointerenter', () => show(k));
   }));
   if(!calm) tabs.forEach(li => li.querySelector('.bar').addEventListener('animationend', () => show(cur + 1)));
-  new IntersectionObserver(([e]) => box.classList.toggle('hold', !e.isIntersecting), {threshold: .3}).observe(box.querySelector('.acc'));
+  /* waits only when the whole block is off screen, not while you read the text under the photos */
+  new IntersectionObserver(([e]) => box.classList.toggle('hold', !e.isIntersecting), {threshold: 0}).observe(box);
 });
 
 /* the headline on a computer fills the whole width in one line, like the main page */
