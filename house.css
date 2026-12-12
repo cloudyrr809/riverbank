@@ -188,6 +188,10 @@ section.blk{margin:48px 6px 0}
 .cell.coral .big{color:var(--cream)}
 .cell.coral .rows div{border-color:rgba(29,57,120,.5)}
 .cell.sage{--bg:var(--sage);color:#0B1736}
+/* a navy block between cream ones, so neighbouring blocks don't merge into one */
+.blk.dark .sheet{--bg:var(--navy);--line:rgba(245,241,232,.25);color:var(--cream);border-color:var(--line)}
+.blk.dark .head h2{color:var(--cream)}
+.blk.dark .cell.sage{--bg:var(--sage);color:#0B1736}
 .cell.sage .big{color:var(--cream)}
 .cell a{text-decoration:underline;text-underline-offset:3px}
 
