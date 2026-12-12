@@ -29,7 +29,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .menu .sub-list{display:none}
 .menu .sub.open .sub-list{display:block}
 .menu .sub-list li{border:0}
-.menu .sub-list span{display:block;padding:0 0 12px 14px;opacity:.45}
+.menu .sub-list a{display:block;padding:0 0 12px 14px;opacity:.7}
 .menu .d-only{display:none}
 
 /* contact: the page blurs behind, three large line icons drop in; equal columns, icon centred over its label */
@@ -70,16 +70,12 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   .menu .sub:hover .sub-list,.menu .sub:focus-within .sub-list,.menu .sub.open .sub-list{visibility:visible;clip-path:inset(0);transition:clip-path .3s cubic-bezier(.2,.8,.2,1)}
   .menu .sub-list li{opacity:0;transition:opacity .12s}
   .menu .sub:hover .sub-list li,.menu .sub:focus-within .sub-list li,.menu .sub.open .sub-list li{opacity:1;transition:opacity .25s .16s}
-  .menu .sub-list span{padding:9px 0;font-family:Bounded,sans-serif;font-weight:300;font-size:13px;text-transform:uppercase;opacity:.55}
+  .menu .sub-list a{padding:9px 0;font-family:Bounded,sans-serif;font-weight:300;font-size:13px;text-transform:uppercase;opacity:.7}
+  .menu .sub-list a:hover{color:var(--coral);opacity:1}
 }
 
 /* house pages */
 .arrow{width:46px;height:14px;flex:none;fill:none;stroke:var(--coral);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.crumbs{padding:8px var(--pad) 0;font-size:13px}
-.crumbs ol{list-style:none;display:flex;gap:8px}
-.crumbs li{opacity:.75}
-.crumbs li+li::before{content:"/";margin-right:8px}
-.crumbs a:hover{color:var(--coral)}
 
 /* first screen: headline, photo and a coral card with the facts and the way to the dates */
 /* first screen: like the hero on the main page — evening blue, light text, no other colour */
@@ -99,18 +95,15 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .h-hero figure img{object-position:50% 75%}
 .deal{border-top:1px solid var(--line)}
 /* fact card: words instead of label + number; the second word is quieter; the price is the one light cell */
-.deal p{font-family:Bounded,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;line-height:1.1}
-.deal p span{opacity:.5}
-.f-top{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-.f-top p{padding:16px var(--pad) 18px}
-.f-top p:first-child{border-right:1px solid var(--line)}
-.f-bot{display:grid;grid-template-columns:auto 1fr}
-.f-bot p{display:flex;align-items:center;min-height:60px;padding:0 var(--pad);white-space:nowrap}
-.f-bot p:first-child{border-right:1px solid var(--line)}
-.f-bot .pr{gap:.35em;background:var(--cream);color:var(--navy)}
-.go{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 var(--pad);border-top:1px solid var(--line);font-family:Bounded,sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;white-space:nowrap;transition:background .2s}
+/* fact card: four equal cells, the value bright on top and a quiet word under it */
+.facts{display:grid;grid-template-columns:1fr 1fr}
+.facts p{padding:16px var(--pad) 18px;border-bottom:1px solid var(--line);font-family:Bounded,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;line-height:1.1}
+.facts p:nth-child(odd){border-right:1px solid var(--line)}
+.facts span{display:block;opacity:.5}
+.go{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 var(--pad);font-family:Bounded,sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;white-space:nowrap;transition:background .2s}
 .go .arrow{stroke:var(--cream)}
-.go:hover{background:var(--deep)}
+.go:hover{background:var(--cream);color:var(--navy)}
+.go:hover .arrow{stroke:var(--navy)}
 
 /* a section: heading, text, and a stack of photo strips — one is open, the rest are thin lines */
 section.blk{margin:48px 6px 0}
@@ -150,19 +143,23 @@ section.blk{margin:48px 6px 0}
 .pane{display:none}
 .pane.on{display:block;animation:rise .5s ease}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-/* the open room: big name, then one plain list — no rules between items, a small square marks each line */
+/* the open room: big name, then a plain list. Each line has a short coral dash centred on its first line */
 .pane h3{font-size:30px}
 .pane ul,.grp ul{list-style:none;margin-top:14px}
-.pane li,.grp li{position:relative;padding:5px 0 5px 20px;font-size:17px;line-height:1.4}
-.pane li::before,.grp li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;background:var(--coral)}
-/* the house notes: each group has a quiet label on its own line and plain text under it */
+.pane li,.grp li{display:grid;grid-template-columns:24px 1fr;padding:5px 0;font-size:18px;line-height:1.4}
+.pane li::before,.grp li::before{content:"";width:12px;height:2px;margin-top:calc(.7em - 1px);background:var(--coral)}
+/* house notes: one key line reads first, the rest is smaller under quiet labels */
 .about{padding:24px var(--pad) 28px}
-.about .hook{font-size:19px;line-height:1.45;max-width:34ch}
-.grp{margin-top:26px}
+.about .key{font-size:22px}
+/* everything that is in the house: one list, one size, the most asked-about first */
+.about .two{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-top:12px}
+.about .two li{display:grid;grid-template-columns:24px 1fr;padding:5px 0;font-size:17px;line-height:1.4}
+.about .two li::before{content:"";width:12px;height:2px;margin-top:calc(.7em - 1px);background:var(--coral)}
+.grp{margin-top:24px}
 .grp h3{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.55}
 .grp p{margin-top:8px;font-size:16px;line-height:1.5;max-width:40ch}
 .grp ul{margin-top:8px}
-.grp li{font-size:16px;padding:3px 0 3px 20px}
+.grp li{font-size:16px;padding:3px 0}
 @media (prefers-reduced-motion:reduce){.acc li,.in .acc li{transition:none}.tabs .bar{display:none}.pane.on{animation:none}}
 
 /* bath, yard: like «о нас» on the main page — every row is cut in its own places, photos fill their cells,
@@ -207,7 +204,6 @@ footer{padding:36px var(--pad) 44px;font-size:14px;opacity:.8}
 footer a{text-decoration:underline;text-underline-offset:3px}
 
 @media (min-width:900px){
-  .crumbs{padding:10px var(--pad) 0}
   /* headline across the whole width; under it the photo on 8 columns, the text and the coral card on 4 */
   .h-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:32px;margin-top:14px;padding:36px var(--pad) 48px}
   .h-hero h1{grid-column:1/-1;padding:0}
@@ -220,11 +216,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .ttl.b .main{font-size:clamp(20px,1.7vw,30px)}
   /* mirror of the main page: here the photo runs almost to the left edge */
   .h-hero figure{grid-column:1/9;grid-row:2/4;margin:40px 0 0 calc(var(--edge) - var(--pad));aspect-ratio:5/4}
-  .h-hero .lead{grid-column:9/13;grid-row:2;padding:40px 0 0;font-size:19px}
+  .h-hero .lead{grid-column:9/13;grid-row:2;padding:40px 0 0;font-size:clamp(20px,1.75vw,30px);line-height:1.4}
   .deal{grid-column:9/13;grid-row:3;margin-top:28px;border:1px solid var(--line)}
-  .deal p{font-size:clamp(14px,1.4vw,24px)}
-  .f-top p{padding:20px clamp(14px,1.4vw,22px)}
-  .f-bot p{min-height:64px;padding:0 clamp(14px,1.4vw,22px)}
+  .facts p{padding:20px clamp(14px,1.4vw,22px) 22px;font-size:clamp(14px,1.4vw,24px)}
   .go{padding:0 22px}
   section.blk{margin:64px var(--edge) 0}
   .sheet{grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line)}
@@ -235,7 +229,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
      the other strips share the rest of the width and show more of their photos too */
   .in .acc{grid-column:1/-1;--ah:clamp(520px,80svh,760px);height:var(--ah)}
   .in .acc li{transition:flex .8s ease}
-  .in .acc li.open{flex:0 0 calc(var(--ah) * .75)}
+  .in .acc li.open{flex:0 0 calc(var(--ah) * .86)}
   .rooms{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
   .tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible}
   .tabs button{padding:22px 32px 24px}
@@ -243,10 +237,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .panes{grid-column:1/8;padding:40px 32px 44px;border-bottom:0;border-right:1px solid var(--line)}
   .pane h3{font-size:clamp(40px,3.6vw,60px)}
   .pane ul{margin-top:26px}
-  .pane li{padding:7px 0 7px 24px;font-size:clamp(19px,1.45vw,23px)}
-  .pane li::before{width:8px;height:8px}
+  .pane li{grid-template-columns:30px 1fr;padding:8px 0;font-size:clamp(20px,1.6vw,26px)}
+  .pane li::before{width:16px}
   .about{grid-column:8/13;padding:40px 32px 44px}
-  .about .hook{font-size:clamp(19px,1.45vw,23px)}
+  .about .key{font-size:clamp(24px,2vw,34px)}
+  .about .two{margin-top:20px;column-gap:28px}
+  .about .two li{grid-template-columns:30px 1fr;padding:8px 0;font-size:clamp(18px,1.4vw,22px)}
+  .about .two li::before{width:16px}
   .grp{margin-top:32px}
   .grp h3{font-size:13px}
   .grp p,.grp li{font-size:clamp(16px,1.2vw,19px)}
@@ -273,7 +270,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .h-hero .lead{font-size:15px}
   .ttl .kick{font-size:12px;margin-bottom:12px}
   .head h2{font-size:26px}
-  .about .hook{font-size:17px}
   .rows div{font-size:14px}
   .cell .big{font-size:44px}
   .cell .lead{font-size:16px}
