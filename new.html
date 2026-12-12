@@ -67,7 +67,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .hero h1{position:relative;z-index:2;width:max-content;padding:6px var(--pad) 0;font-size:var(--h1,15vw);line-height:.98;color:var(--cream);pointer-events:none}
 .hero h1 .l1,.hero h1 .l2{display:block;width:max-content;white-space:nowrap}
 .hero h1 .l2{margin-left:auto}
-.shot{position:relative;margin:calc(var(--h1,15vw) * -.5) 0 0 var(--pad);display:flex;flex-direction:column}
+.shot{position:relative;margin:calc(var(--h1,15vw) * -.5) 6px 0 var(--pad);display:flex;flex-direction:column}
 .shot img{height:max(280px,calc(100svh - 72px - var(--h1,15vw) * 1.46 - var(--below,254px)));object-position:50% 42%}
 
 /* countdown to sunset (or sunrise): digits roll up out of their slot when they change;
@@ -196,7 +196,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 .i-meet p.occ{margin-top:18px;font-size:17px;line-height:1.45;max-width:40ch}
 
 @media (min-width:900px){
-  :root{--pad:48px}
+  :root{--pad:48px;--edge:6px}
   .top{flex-direction:column;height:auto;padding:34px var(--pad) 0}
   .brand{gap:14px}.brand .mark{width:46px}.brand .word{width:200px}
   /* on a computer: no phone in the corner, a "связаться" button in the menu line opens the contact tiles */
@@ -228,7 +228,8 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   .hero h1 .l1,.hero h1 .l2{display:inline}
   .hero h1 .l2{margin-left:0}
   /* a 3:4 shot in a frame no wider than 1.3 × its height: roof, garland, chairs and the tree, with the deck under them */
-  .shot{grid-column:2;grid-row:1/6;width:min(calc(100vw - 2 * var(--pad) - 330px), calc(var(--ph) * 1.3));margin:calc(28px + var(--h1) * .52) 0 0;min-height:0}
+  /* the photo runs almost to the right edge: only a thin blue strip is left, for a slight asymmetry */
+  .shot{grid-column:2;grid-row:1/6;width:min(calc(100vw - var(--pad) - var(--edge) - 330px), calc(var(--ph) * 1.3 + var(--pad) - var(--edge)));margin:calc(28px + var(--h1) * .52) calc(var(--edge) - var(--pad)) 0 0;min-height:0}
   .shot picture{flex:1;min-height:0;display:block}
   .shot img{height:100%;object-position:50% 42%}
   .shot::after{content:none}
