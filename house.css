@@ -79,7 +79,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 
 /* first screen: headline, photo and a coral card with the facts and the way to the dates */
 /* first screen: like the hero on the main page — evening blue, light text, no other colour */
-.h-hero{display:flex;flex-direction:column;margin-top:10px;padding:26px 0 0;background:var(--navy);color:var(--cream);--line:rgba(245,241,232,.25)}
+.h-hero{display:flex;flex-direction:column;margin-top:0;padding:26px 0 0;background:var(--navy);color:var(--cream);--line:rgba(245,241,232,.25)}
 /* headline: the house name small and coral, the promise big. Variants: a — plain, b — big house number, c — one word on a coral bar */
 .ttl{padding:0 var(--pad)}
 .ttl .kick{display:block;margin-bottom:14px;font-weight:600;font-size:13px;letter-spacing:.08em;opacity:.6}
@@ -216,7 +216,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 @media (min-width:900px){
   /* headline across the whole width; under it the photo on 8 columns, the text and the coral card on 4 */
-  .h-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:32px;margin-top:14px;padding:30px var(--pad) 40px;height:calc(100svh - 155px);min-height:560px}
+  .h-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:32px;margin-top:0;padding:30px var(--pad) 40px;height:calc(100svh - 141px);min-height:560px}
   .h-hero h1{grid-column:1/-1;padding:0}
   .ttl .kick{font-size:15px;margin-bottom:18px}
   .ttl .main{font-size:var(--fit,clamp(48px,min(6.6vw,11svh),128px));white-space:nowrap;line-height:.96}
@@ -263,12 +263,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .lay{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto var(--rows);grid-auto-flow:row;border:1px solid var(--line)}
   .lay>*{grid-column:var(--c,span 4)}
   .lay>.head{grid-column:1/-1}
-  .ph,.ph.w{aspect-ratio:auto}
-  .cell{padding:26px 30px 28px}
-  .cell .big{margin:8px 0 14px;font-size:clamp(52px,4.4vw,80px)}
-  .cell.sm .big{font-size:clamp(28px,2.3vw,40px)}
-  .cell .lead{font-size:clamp(18px,1.3vw,22px);max-width:30ch}
-  .cell>p{max-width:42ch;font-size:clamp(16px,1.15vw,19px)}
+  /* four even tiles a row: each photo cell is 3:4 like the photos themselves, so a photo is seen whole */
+  .ph,.ph.w{aspect-ratio:3/4}
+  .cell{padding:clamp(20px,1.8vw,28px)}
+  .cell .big{margin:8px 0 14px;font-size:clamp(40px,3.4vw,62px)}
+  .cell.sm .big{font-size:clamp(28px,2.4vw,42px)}
+  .cell .lead{font-size:clamp(17px,1.25vw,21px);max-width:30ch}
+  .cell>p{max-width:42ch;font-size:clamp(15px,1.1vw,18px)}
   .rows div{font-size:clamp(16px,1.2vw,19px)}
   .note{font-size:clamp(15px,1.1vw,17px)}
   .book{margin:64px var(--edge) 0;padding:52px 48px 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
