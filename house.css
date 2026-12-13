@@ -111,6 +111,7 @@ section.blk{margin:72px 6px 0}
 .head{padding:34px var(--pad) 26px;border-bottom:1px solid var(--line)}
 .head h2{font-size:32px}
 .head h2 em{font-style:normal;color:var(--coral)}
+.head .hook{margin-top:12px;font-size:16px;line-height:1.45;max-width:46ch}
 .txt{padding:22px var(--pad) 26px;border-bottom:1px solid var(--line)}
 .txt-in>p+p{margin-top:12px}
 .txt a{text-decoration:underline;text-underline-offset:3px}
@@ -122,10 +123,10 @@ section.blk{margin:72px 6px 0}
 .rows dd{font-family:Bounded,sans-serif;font-weight:700}
 .rows dd{white-space:nowrap}
 
-/* «в доме»: all photos side by side across the width, the open one wide, the rest narrow, with a cream gap between.
+/* «в доме»: all photos side by side across the width, the open one wide, the rest narrow, with a thin line between.
    Under them the room tabs in the same order: the open one is bright and a coral line fills in under it,
    then the next opens. Below: what is in the open room, and what waits in every house */
-.acc{list-style:none;display:flex;gap:6px;height:420px;background:var(--cream)}
+.acc{list-style:none;display:flex;gap:1px;height:420px;background:var(--line)}
 .acc li{flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;transition:flex-grow .8s ease}
 .acc li.open{flex-grow:7}
 .rooms{border-top:1px solid var(--line)}
@@ -215,58 +216,59 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 @media (min-width:900px){
   /* headline across the whole width; under it the photo on 8 columns, the text and the coral card on 4 */
-  .h-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:32px;margin-top:14px;padding:36px var(--pad) 48px}
+  .h-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:32px;margin-top:14px;padding:30px var(--pad) 40px;height:calc(100svh - 155px);min-height:560px}
   .h-hero h1{grid-column:1/-1;padding:0}
   .ttl .kick{font-size:15px;margin-bottom:18px}
-  .ttl .main{font-size:var(--fit,clamp(56px,6.6vw,128px));white-space:nowrap;line-height:.96}
+  .ttl .main{font-size:var(--fit,clamp(48px,min(6.6vw,11svh),128px));white-space:nowrap;line-height:.96}
   .ttl .main .l{display:inline}
   .ttl.b{justify-content:start}
   .ttl.b .nm{font-size:clamp(56px,6.6vw,128px)}
   .ttl.b .num{font-size:clamp(170px,19vw,360px)}
   .ttl.b .main{font-size:clamp(20px,1.7vw,30px)}
   /* mirror of the main page: here the photo runs almost to the left edge */
-  .h-hero figure{grid-column:1/9;grid-row:2/4;margin:40px 0 0 calc(var(--edge) - var(--pad));aspect-ratio:5/4}
-  .h-hero .lead{grid-column:9/13;grid-row:2;padding:40px 0 0;font-size:clamp(20px,1.75vw,30px);line-height:1.4}
-  .deal{grid-column:9/13;grid-row:3;margin-top:28px;border:1px solid var(--line)}
-  .facts p{padding:20px clamp(14px,1.4vw,22px) 22px;font-size:clamp(14px,1.4vw,24px)}
+  .h-hero figure{position:relative;grid-column:1/9;grid-row:2/4;min-height:0;margin:28px 0 0 calc(var(--edge) - var(--pad));aspect-ratio:auto}
+  .h-hero figure img{position:absolute;inset:0}
+  .h-hero .lead{grid-column:9/13;grid-row:2;padding:28px 0 0;font-size:clamp(18px,min(1.6vw,3svh),28px);line-height:1.4}
+  .deal{grid-column:9/13;grid-row:3;margin-top:20px;border:1px solid var(--line)}
+  .facts p{padding:min(20px,2svh) clamp(14px,1.4vw,22px);font-size:clamp(14px,min(1.4vw,2.4svh),24px)}
   .go{padding:0 22px}
   section.blk{margin:120px var(--edge) 0}
   .sheet{grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line)}
-  .head{grid-column:1/-1;padding:36px 32px 30px}
-  .head h2{font-size:44px}
+  .head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:32px;padding:28px 32px 24px}
+  .head h2{font-size:40px}
+  .head .hook{margin:0;max-width:52ch;font-size:clamp(16px,1.2vw,19px);text-align:right}
   /* «в доме»: photos across the full width, the tabs under them, then the open room and the house notes side by side */
-  /* the photos are 3:4 portraits: the open one is exactly 3:4, so nothing is cut off at the top or bottom;
-     the other strips share the rest of the width and show more of their photos too */
-  .in .acc{grid-column:1/-1;--ah:clamp(520px,80svh,760px);height:var(--ah)}
+  /* low photo row: every photo is nearly a whole 3:4 frame, the open one a little wider; thin lines between them */
+  .in .acc{grid-column:1/-1;--ah:clamp(400px,52svh,560px);height:var(--ah)}
   .in .acc li{transition:flex .8s ease}
-  .in .acc li.open{flex:0 0 calc(var(--ah) * .86)}
+  .in .acc li{flex:1 1 0}
+  .in .acc li.open{flex:1.35 1 0}
   .rooms{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
   .tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible}
-  .tabs button{padding:22px 32px 24px}
-  .tabs b{font-size:19px}
-  .panes{grid-column:1/8;padding:40px 32px 44px;border-bottom:0;border-right:1px solid var(--line)}
-  .pane h3{font-size:clamp(40px,3.6vw,60px)}
-  .pane ul{margin-top:26px}
-  .pane li{grid-template-columns:30px 1fr;padding:8px 0;font-size:clamp(20px,1.6vw,26px)}
+  .tabs button{padding:18px 32px 20px}
+  .tabs b{font-size:17px}
+  .panes{grid-column:1/8;padding:28px 32px 32px;border-bottom:0;border-right:1px solid var(--line)}
+  .pane h3{font-size:clamp(32px,2.6vw,44px)}
+  .pane ul{margin-top:16px}
+  .pane li{grid-template-columns:30px 1fr;padding:5px 0;font-size:clamp(18px,1.3vw,22px)}
   .pane li::before{width:16px}
-  .about{grid-column:8/13;padding:40px 32px 44px}
-  .about .key{font-size:clamp(24px,2vw,34px)}
-  .about .two{margin-top:20px;column-gap:28px}
-  .about .two li{grid-template-columns:30px 1fr;padding:8px 0;font-size:clamp(18px,1.4vw,22px)}
+  .about{grid-column:8/13;padding:28px 32px 32px}
+  .about .key{font-size:clamp(22px,1.7vw,28px)}
+  .about .two{margin-top:14px;column-gap:28px}
+  .about .two li{grid-template-columns:30px 1fr;padding:5px 0;font-size:clamp(16px,1.2vw,19px)}
   .about .two li::before{width:16px}
-  .grp{margin-top:32px}
+  .grp{margin-top:20px}
   .grp h3{font-size:13px}
   .grp p,.grp li{font-size:clamp(16px,1.2vw,19px)}
   .lay{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto var(--rows);grid-auto-flow:row;border:1px solid var(--line)}
   .lay>*{grid-column:var(--c,span 4)}
   .lay>.head{grid-column:1/-1}
   .ph,.ph.w{aspect-ratio:auto}
-  .cell{padding:30px 32px 32px}
-  .cell .big{margin:10px 0 18px;font-size:clamp(64px,5.6vw,96px)}
-  .cell.sm .big{font-size:clamp(30px,2.6vw,46px)}
-  .cell .lead{font-size:clamp(19px,1.45vw,24px);max-width:30ch}
+  .cell{padding:26px 30px 28px}
+  .cell .big{margin:8px 0 14px;font-size:clamp(52px,4.4vw,80px)}
+  .cell.sm .big{font-size:clamp(28px,2.3vw,40px)}
+  .cell .lead{font-size:clamp(18px,1.3vw,22px);max-width:30ch}
   .cell>p{max-width:42ch;font-size:clamp(16px,1.15vw,19px)}
-  .cell .lead{font-size:clamp(19px,1.45vw,24px)}
   .rows div{font-size:clamp(16px,1.2vw,19px)}
   .note{font-size:clamp(15px,1.1vw,17px)}
   .book{margin:64px var(--edge) 0;padding:52px 48px 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
