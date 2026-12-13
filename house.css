@@ -215,27 +215,20 @@ section.blk{margin:72px 6px 0}
 footer{padding:36px var(--pad) 44px;font-size:14px;opacity:.8}
 footer a{text-decoration:underline;text-underline-offset:3px}
 
-/* «как всё устроено»: the stay guide, all of it open — four large facts, then the stay in order.
-   The facts are the one coloured accent; the rest is plain text in columns, with the key words in bold */
+/* «как всё устроено»: a rules table to scan by its keys, and two short lists beside it.
+   Keys in the small capital face, values in plain text: the eye runs down the keys and stops at its own */
 .info{margin:72px 6px 0;padding:0 var(--pad)}
 .info h2{font-size:32px}
 .info h2 em{font-style:normal;color:var(--coral)}
 .info .lead{margin-top:14px;font-size:17px;line-height:1.5;max-width:40ch}
-.g-nums{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--line)}
-.g-nums div{padding:16px 0 18px;border-bottom:1px solid var(--line)}
-.g-nums b{display:block;font-family:Bounded,sans-serif;font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--coral)}
-.g-nums span{display:block;margin-top:8px;font-family:Bounded,sans-serif;font-weight:600;font-size:11px;text-transform:uppercase}
-.g-steps{margin-top:8px}
-.g-st{padding:22px 0;border-bottom:1px solid var(--line)}
-.g-st h3{font-size:15px;margin-bottom:10px}
-.g-st p,.g-st li{font-size:16px;line-height:1.55}
-.g-st p+p{margin-top:10px}
-.g-st b{font-weight:700}
-.g-st ul{list-style:none}
-.g-st li{position:relative;padding-left:16px}
-.g-st li+li{margin-top:5px}
-.g-st li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:1px;background:currentColor}
-.g-st a{text-decoration:underline;text-underline-offset:3px}
+.g-rules{margin-top:26px;border-top:1px solid var(--line)}
+.g-rules div{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.g-rules dt{font-family:Bounded,sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.02em}
+.g-rules dd{margin:0;font-size:16px;line-height:1.4}
+.g-lists{display:grid;gap:26px;margin-top:34px}
+.g-lists h3{font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.g-lists li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.g-lists ul{list-style:none}
 
 @media (min-width:900px){
   /* headline across the whole width; under it the photo on 8 columns, the text and the coral card on 4 */
@@ -297,19 +290,18 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .cell>p{max-width:42ch;font-size:clamp(15px,1.1vw,18px)}
   .rows div{font-size:clamp(16px,1.2vw,19px)}
   .note{font-size:clamp(15px,1.1vw,17px)}
-  .info{margin:110px var(--edge) 0;padding:0 42px}
-  .info .i-head{display:flex;align-items:baseline;justify-content:space-between;gap:40px}
+  /* the table on the left half, the two lists side by side on the right: the whole block fits one screen */
+  .info{margin:110px var(--edge) 0;padding:0 42px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;align-items:start}
+  .info .i-head{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:40px}
   .info h2{font-size:clamp(44px,3.8vw,64px)}
   .info .lead{margin-top:0;font-size:clamp(17px,1.3vw,21px);max-width:34ch;text-align:right}
-  .g-nums{grid-template-columns:repeat(4,1fr);margin-top:36px;column-gap:32px}
-  .g-nums div{padding:22px 0 24px}
-  .g-nums b{font-size:clamp(48px,4.6vw,80px)}
-  .g-nums span{font-size:12px;margin-top:12px}
-  /* the stay in four columns read left to right, top to bottom, like a page of instructions */
-  .g-steps{display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px;margin-top:0}
-  .g-st{padding:28px 0 30px}
-  .g-st h3{font-size:16px;margin-bottom:14px}
-  .g-st p,.g-st li{font-size:clamp(15px,1.05vw,17px)}
+  .g-rules{grid-column:1/7;margin-top:40px}
+  .g-rules div{grid-template-columns:150px 1fr;padding:15px 0}
+  .g-rules dt{font-size:12px}
+  .g-rules dd{font-size:clamp(16px,1.2vw,19px)}
+  .g-lists{grid-column:8/13;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:40px}
+  .g-lists h3{font-size:15px;padding:15px 0;border-top:1px solid var(--line)}
+  .g-lists li{padding:12px 0;font-size:clamp(15px,1.1vw,18px)}
   .book{margin:64px var(--edge) 0;padding:52px 48px 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
   .book h2{grid-column:1/-1;font-size:44px}
   .book>div:nth-of-type(1){grid-column:1/6}

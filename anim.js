@@ -45,16 +45,34 @@
     }, { passive: false });
   }
 
-  /* 2. photos drift inside their frames: a little larger than the frame, shifted with the page */
+  /* 2. photos drift inside their frames, as on domekwbrzozach.pl: the photo is taller than its frame
+     (there 116%) and slides down through it while the frame goes up, so the photo lags behind the page.
+     Each photo gets its own depth, so neighbours move at different speeds — that is what makes it alive.
+     The extra height is cut only top and bottom, never at the sides. */
+  const DEPTH = [.08, .045, .1, .06, .09, .05];              // share of the frame height the photo travels each way
   const pics = [...document.querySelectorAll('.ph img, .pic img, .h-hero figure img')];
-  pics.forEach(i => i.classList.add('drift'));
+  pics.forEach((img, i) => {
+    const a = img.closest('.h-hero') ? .06 : DEPTH[i % DEPTH.length];
+    img.dataset.a = a;
+    img.classList.add('drift');
+    img.style.height = ((1 + 2 * a) * 100).toFixed(1) + '%';
+  });
+  // headings and the big words in the cards drift a few pixels against the photos, so the text seems to float
+  const floats = [...document.querySelectorAll('section h2, .cell .big, .txt .big')];
   function drift() {
     const vh = innerHeight;
     for (const img of pics) {
       const r = img.parentElement.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50 || !r.height) continue;
-      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   // -1 … 1 while it crosses the window
-      img.style.transform = `translate3d(0,${(p * -5).toFixed(3)}%,0) scale(1.12)`;
+      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));   // 1 entering … -1 leaving
+      const a = +img.dataset.a;
+      img.style.transform = `translate3d(0,${(-(1 + p) * a * r.height).toFixed(2)}px,0)`;
+    }
+    for (const el of floats) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2)));
+      el.style.transform = `translate3d(0,${(p * (el.tagName === 'H2' ? 24 : 10)).toFixed(2)}px,0)`;   // less inside the tight cards
     }
   }
 
@@ -87,7 +105,7 @@
       } else if (n.nodeType === 1 && !n.classList.contains('rw')) wrap(n);
     }
   }
-  for (const el of document.querySelectorAll('section h2, .cell .big')) {
+  for (const el of document.querySelectorAll('section h2, .cell .big, .head .hook, .info .lead, .f-l p')) {
     // headings already in view when the page opens are shown as they are
     if (el.getBoundingClientRect().top < innerHeight) continue;
     wrap(el); wait.add(el); io.observe(el);
