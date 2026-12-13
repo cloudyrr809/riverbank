@@ -264,13 +264,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   section.blk{container-type:inline-size}
   .lay{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:calc((100cqw - 13px) / 12);grid-auto-flow:row;border:1px solid var(--line)}
   .lay>*{grid-column:var(--c,span 4);grid-row:var(--r,auto)}
-  /* free layout, made by hand in the edit mode: every tile has its own place and size in % of the block's width (cqw);
-     a photo sits inside its tile at its own place and size, so it can be cropped from any side without being squashed */
-  .lay{--head:92px}
-  .lay.free{display:block;position:relative;height:calc(var(--head) + var(--H) * 1cqw);background:var(--bg)}
-  .lay.free>.head{height:var(--head);box-sizing:border-box}
-  .lay.free>[data-k]{position:absolute;left:calc(var(--x) * 1cqw);top:calc(var(--head) + var(--y) * 1cqw);width:calc(var(--w) * 1cqw);height:calc(var(--h) * 1cqw);margin:0}
-  .lay.free .ph img{left:calc(var(--ix) * 1cqw);top:calc(var(--iy) * 1cqw);width:calc(var(--iw) * 1cqw);height:calc(var(--ih) * 1cqw);right:auto;bottom:auto;max-width:none;object-fit:fill}
   .lay>.head{grid-column:1/-1}
   /* four even tiles a row: each photo cell is 3:4 like the photos themselves, so a photo is seen whole */
   .ph,.ph.w{aspect-ratio:auto}

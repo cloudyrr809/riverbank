@@ -53,10 +53,3 @@ const fitTitle = () => {
 fitTitle();
 addEventListener('resize', fitTitle);
 document.fonts && document.fonts.ready.then(fitTitle);
-
-/* layout edit mode: open a house page with ?edit at the end of the address */
-if (/[?&]edit\b/.test(location.search)) {
-  const s = document.createElement('script');
-  s.src = 'edit.js?v=' + Date.now();
-  document.body.append(s);
-}
