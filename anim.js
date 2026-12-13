@@ -9,7 +9,7 @@
 
   const css = document.createElement('style');
   css.textContent = `
-  .rw{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+  .rw{display:inline-block;overflow:clip;vertical-align:top;padding:.3em 0 .12em;margin:-.3em 0 -.12em}   /* room above for Й and Ё: the mask must not cut their marks */
   .rw>span{display:inline-block;transform:translate3d(0,105%,0);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
   .rise-on .rw>span{transform:none}
   .drift{will-change:transform;backface-visibility:hidden}`;
