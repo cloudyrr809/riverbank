@@ -260,11 +260,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .grp{margin-top:20px}
   .grp h3{font-size:13px}
   .grp p,.grp li{font-size:clamp(16px,1.2vw,19px)}
-  .lay{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto var(--rows);grid-auto-flow:row;border:1px solid var(--line)}
-  .lay>*{grid-column:var(--c,span 4)}
+  /* a row is as high as a column is wide (cqw = the block's width), so 3 columns by 4 rows is exactly 3:4 */
+  section.blk{container-type:inline-size}
+  .lay{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:calc((100cqw - 13px) / 12);grid-auto-flow:row;border:1px solid var(--line)}
+  .lay>*{grid-column:var(--c,span 4);grid-row:var(--r,auto)}
   .lay>.head{grid-column:1/-1}
   /* four even tiles a row: each photo cell is 3:4 like the photos themselves, so a photo is seen whole */
-  .ph,.ph.w{aspect-ratio:3/4}
+  .ph,.ph.w{aspect-ratio:auto}
   .cell{padding:clamp(20px,1.8vw,28px)}
   .cell .big{margin:8px 0 14px;font-size:clamp(40px,3.4vw,62px)}
   .cell.sm .big{font-size:clamp(28px,2.4vw,42px)}
