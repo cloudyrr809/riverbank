@@ -283,6 +283,32 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   .i-meet h3{grid-column:1/5;font-size:20px;margin:8px 0 0}
   .i-meet p{grid-column:5/13;font-size:34px;max-width:30ch}
 }
+
+/* частые вопросы: an open list, each answer unfolds in place */
+.faq-s{position:relative;z-index:1;background:var(--cream);padding:24px var(--pad) 72px}
+.f-l h2{font-size:34px}
+.f-l h2 em{font-style:normal;color:var(--coral)}
+.f-l p{margin-top:12px;font-size:16px}
+.faq-s a{text-decoration:underline;text-underline-offset:3px}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;cursor:pointer;font-size:18px;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{transition:color .2s}
+.faq summary:hover span{color:var(--coral)}
+.faq summary i{position:relative;flex:none;width:16px;height:16px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--coral);transition:transform .3s}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 0 22px;max-width:60ch;font-size:16px;line-height:1.6}
+@media (min-width:900px){
+  .faq-s{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;padding:0 calc(var(--pad) + 32px) 120px}
+  .f-l{grid-column:1/5;position:sticky;top:40px;align-self:start}
+  .f-l h2{font-size:40px}
+  .faq{grid-column:6/13;margin-top:0}
+  .faq summary{padding:22px 0;font-size:clamp(18px,1.4vw,22px)}
+  .faq details p{font-size:clamp(16px,1.15vw,18px)}
+}
 </style>
 </head>
 <body>
@@ -396,6 +422,25 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
     </div>
   </div>
 </section>
+<!-- частые вопросы: what people ask before booking, short answers that open in place -->
+<section class="faq-s" id="faq" aria-labelledby="faq-h">
+  <div class="f-l">
+    <h2 id="faq-h">частые <em>вопросы</em></h2>
+    <p>Не&nbsp;нашли ответ? Напишите в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a>, ответим.</p>
+  </div>
+  <div class="faq">
+      <details><summary><span>Чем отличаются два дома?</span><i aria-hidden="true"></i></summary><p>Оба дома по&nbsp;50&nbsp;м², до&nbsp;четырёх гостей, у&nbsp;каждого свой двор, чан, беседка с&nbsp;мангалом и&nbsp;костровая чаша. Баня только у&nbsp;<a href="house-1.html">барнхауса&nbsp;1</a>. У&nbsp;<a href="house-2.html">барнхауса&nbsp;2</a> гамак под берёзой.</p></details>
+      <details><summary><span>Как забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a> или позвоните. Подтвердим даты и&nbsp;пришлём реквизиты для предоплаты. После неё дом ваш.</p></details>
+      <details><summary><span>Сколько стоит и&nbsp;что входит?</span><i aria-hidden="true"></i></summary><p>Ночь за&nbsp;весь дом на&nbsp;двоих: с&nbsp;воскресенья по&nbsp;четверг 9&nbsp;000&nbsp;₽, в&nbsp;пятницу 10&nbsp;000&nbsp;₽, в&nbsp;субботу 12&nbsp;000&nbsp;₽. Третий и&nbsp;четвёртый гость по&nbsp;1&nbsp;500&nbsp;₽. Бельё, полотенца, Wi-Fi, чай и&nbsp;кофе входят. Чан и&nbsp;баня оплачиваются отдельно.</p></details>
+      <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если дом накануне или после вас свободен, время подвинем, спросите при брони.</p></details>
+      <details><summary><span>Можно с&nbsp;детьми и&nbsp;с&nbsp;собакой?</span><i aria-hidden="true"></i></summary><p>Да. Ребёнок без отдельного спального места живёт бесплатно. Собаку или кошку берите с&nbsp;собой, только предупредите заранее.</p></details>
+      <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, к&nbsp;нам едут на&nbsp;дни рождения, годовщины, гендер-пати и&nbsp;просто вдвоём. Чан с&nbsp;розами и&nbsp;свечами подготовим за&nbsp;2&nbsp;000&nbsp;₽. После 23:00 просим потише.</p></details>
+      <details><summary><span>Что с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите или закажите: доставляют СберМаркет, Яндекс Еда, Додо Пицца.</p></details>
+      <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря у&nbsp;самых домов. Летом байдарка за&nbsp;2&nbsp;000&nbsp;₽, в&nbsp;реке ловится щука. Вечером костёр в&nbsp;своём дворе, зимой чан на&nbsp;снегу.</p></details>
+      <details><summary><span>Как добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ, 35&nbsp;км от&nbsp;МКАД. Парковка у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a>.</p></details>
+      <details><summary><span>А&nbsp;если планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите как можно раньше. Постараемся перенести даты, условия возврата предоплаты скажем при брони.</p></details>
+  </div>
+</section>
 </main>
 
 <script>
@@ -424,8 +469,8 @@ function cover(){
   const p = Math.min(1, Math.max(0, (top + hh - after.getBoundingClientRect().top) / hh));
   hero.style.setProperty('--p', p.toFixed(3));
 }
-let frame = 0;
-addEventListener('scroll', () => { if(!frame) frame = requestAnimationFrame(() => { frame = 0; cover(); }); }, {passive:true});
+// in the same frame as the scroll, not one frame later: a late update is what makes the hero shake
+addEventListener('scroll', cover, {passive:true});
 document.fonts.load('800 100px Bounded','домики').then(fit); fit();
 addEventListener('resize', fit);
 addEventListener('load', fit);
