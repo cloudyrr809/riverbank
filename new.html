@@ -468,6 +468,45 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .rb-r{font-size:17px;gap:6px}
   .rb-s{width:18px;height:18px}
 }
+/* guests drop-down in our style: the closed field is the number and a thin arrow; the open list is a cream card
+   with a navy line, one row per choice, the chosen one navy; extra guests show what they add per night */
+.gsel{position:relative}
+#gbtn{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 2px 0 14px;font-family:Bounded,sans-serif;font-weight:500;font-size:17px;color:var(--navy)}
+#gbtn svg{width:14px;height:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#gbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.glist{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:220px;list-style:none;background:var(--cream);border:1px solid var(--navy);box-shadow:0 14px 30px -12px rgba(20,41,90,.45);outline:0}
+.glist li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:46px;padding:12px 16px;cursor:pointer;color:var(--navy)}
+.glist li+li{border-top:1px solid var(--line)}
+.glist li b{font-family:Bounded,sans-serif;font-weight:500;font-size:16px}
+.glist li span{font-size:13px;opacity:.7}
+.glist li:hover{background:color-mix(in srgb,var(--coral) 25%,var(--cream))}
+.glist li[aria-selected=true]{background:var(--navy);color:var(--cream)}
+.glist li[aria-selected=true] span{opacity:.8}
+/* dates: the booking panel is compact — guests as our own square buttons, then the bill, then three ways to write */
+.guests{min-height:56px}
+.sum{min-height:0;padding-top:14px}
+.act{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.act a{min-height:52px;font-size:14px}
+.act a{font-family:Bounded,sans-serif;font-weight:500;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+.tg-note{font-size:13px;line-height:1.4}
+.tg-note:not(:empty){margin-top:10px}
+/* phone: the terms under the calendar as two rows of three cells — a small label over a big value, like a ticket */
+.c-terms{padding:6px var(--pad) 22px}
+.ct-h{font-family:Bounded,sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.ct div{padding:10px 0 11px}
+.ct div+div{padding-left:12px;border-left:1px solid var(--line)}
+.ct dt{font-size:13px;opacity:.65;margin-bottom:3px}
+.ct dd{font-family:Bounded,sans-serif;font-weight:600;font-size:17px;white-space:nowrap}
+.ct-s{border-bottom:1px solid var(--line)}
+.ct-s dd{font-size:14px;font-weight:500}
+@media (max-width:899px){.c-price,.c-pic{display:none}.legend{padding-bottom:8px}}
+@media (min-width:900px){.c-terms{display:none}.dates .act{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* hero, phone: the badge only as wide as it needs, «выбрать даты» takes the rest */
+@media (max-width:899px){.ybs{grid-template-columns:auto minmax(0,1fr)}.rb{padding:0 12px}}
+/* computer: once dates are picked, the bill (with the real prices of those nights) replaces the price table, so the
+   left column — and with it the calendar — keeps its height instead of jumping */
+@media (min-width:900px){.dates.picked .c-price{display:none}.dates.picked .c-book{grid-row:2/4}.dates .c-book{display:flex;flex-direction:column}.dates .act{margin-top:auto;padding-top:18px}}
 </style>
 </head>
 <body>
@@ -505,7 +544,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   <p class="lead fx f10">Два барнхауса на&nbsp;берегу <mark>Вори</mark> в&nbsp;35&nbsp;км от&nbsp;Москвы. <span class="nw"><mark>Чан</mark> и&nbsp;баня</span> на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдво<b>ё</b>м на&nbsp;годовщину, семь<b>ё</b>й на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
   <div class="ybs"><a class="rb" href="https://yandex.ru/maps/org/205876874361/reviews/" target="_blank" rel="noopener" aria-label="Хорошее место 2026 на Яндекс Картах, рейтинг 5,0"><svg class="rb-i" viewBox="4.2 -1.2 39.6 26.9" aria-hidden="true"><defs><linearGradient id="rbw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD42A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient><linearGradient id="rbp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B2C"/><stop offset="1" stop-color="#F23A1C"/></linearGradient></defs><g fill="url(#rbw)"><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(33.30 7.49) rotate(-20.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(14.70 7.49) rotate(20.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(36.27 11.81) rotate(11.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(11.73 11.81) rotate(-11.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(36.59 17.04) rotate(42.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(11.41 17.04) rotate(-42.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(34.17 21.68) rotate(73.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(13.83 21.68) rotate(-73.0) scale(1.1)"/></g><path d="M24 25.6c-.5 0-.8-.3-1.1-.8-1-1.9-2.4-3.4-3.8-4.9A7.6 7.6 0 1 1 31.6 12.5a7.6 7.6 0 0 1-2.7 7.4c-1.4 1.5-2.8 3-3.8 4.9-.3.5-.6.8-1.1.8Z" fill="url(#rbp)"/><circle cx="24" cy="12.5" r="3" fill="#fff"/></svg><span class="rb-t"><b>хорошее место</b><span class="rb-r"><svg class="rb-s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.15 4.5 4.95.7-3.6 3.45.88 4.9L10 14l-4.38 2.35.88-4.9L2.9 8l4.95-.7z"/></svg><em>5,0</em><span>на&nbsp;Яндексе</span></span></span></a><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
   <small class="cta-d" id="cta-d"></small>
-  <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в RiverBank</i><b>Готовы сбежать в зимнюю сказку?</b><small id="pc-d"></small><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
+  <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в&nbsp;RiverBank</i><b>Готовы сбежать в&nbsp;зимнюю сказку?</b><small id="pc-d"></small><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
 </section>
 
 <section class="dates" id="dates">
@@ -513,18 +552,23 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
     <div class="head">
       <h2>свободные <em>даты</em></h2>
     </div>
-    <figure class="ny"><img src="web/v2/ny-tree.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="1200" height="1600" loading="lazy"><figcaption><b>Готовы сбежать в&nbsp;зимнюю сказку?</b></figcaption></figure>
     <div class="c-cal">
       <div class="houses" role="group" aria-label="Какой дом"><button type="button" data-h="0" aria-pressed="true">барнхаус 1</button><button type="button" data-h="1" aria-pressed="false">барнхаус 2</button></div>
       <div class="month"><button type="button" id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M29 7H2M8 1 2 7l6 6"/></svg></button><b id="mname" aria-live="polite"></b><button type="button" id="next" aria-label="Следующий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M1 7h27M22 1l6 6-6 6"/></svg></button></div>
       <div class="week" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
       <div class="days" id="days"></div>
-      <div class="legend"><span><i style="background:color-mix(in srgb,var(--navy) 12%,var(--cream))"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span><em>Занятые даты пока для&nbsp;примера.</em></div>
+      <div class="legend"><span><i style="background:color-mix(in srgb,var(--navy) 12%,var(--cream))"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span></div>
+      <div class="c-terms">
+        <p class="ct-h">цена за&nbsp;ночь, дом на&nbsp;двоих</p>
+        <dl class="ct"><div><dt>вс–чт</dt><dd>9&nbsp;000&nbsp;₽</dd></div><div><dt>пятница</dt><dd>10&nbsp;000&nbsp;₽</dd></div><div><dt>суббота</dt><dd>12&nbsp;000&nbsp;₽</dd></div></dl>
+        <dl class="ct ct-s"><div><dt>заезд</dt><dd>с&nbsp;15:00</dd></div><div><dt>выезд</dt><dd>до&nbsp;12:00</dd></div><div><dt>ещё гость</dt><dd>+1&nbsp;500&nbsp;₽</dd></div></dl>
+      </div>
     </div>
     <div class="c-book">
-      <label class="guests"><span>Гостей</span><select id="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+      <div class="guests"><span id="g-l">гостей</span><div class="gsel"><button type="button" id="gbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="g-l gbtn"><span id="gval">2</span><svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><ul class="glist" id="glist" role="listbox" aria-labelledby="g-l" tabindex="-1" hidden><li role="option" data-g="1" aria-selected="false"><b>1</b></li><li role="option" data-g="2" aria-selected="true"><b>2</b></li><li role="option" data-g="3" aria-selected="false"><b>3</b><span>+1&nbsp;500&nbsp;₽ за&nbsp;ночь</span></li><li role="option" data-g="4" aria-selected="false"><b>4</b><span>+3&nbsp;000&nbsp;₽ за&nbsp;ночь</span></li></ul></div></div>
       <div class="sum" id="sum" aria-live="polite"></div>
-      <div class="act"><a class="main" id="wa" target="_blank" rel="noopener" aria-disabled="true">написать в&nbsp;WhatsApp</a><a href="tel:+79160700107">позвонить</a></div>
+      <div class="act"><a class="main" id="wa" href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a><a class="main" id="tg" href="https://t.me/+79160700107" target="_blank" rel="noopener">Telegram</a><a href="tel:+79160700107">позвонить</a></div>
+      <p class="tg-note" id="tg-note" aria-live="polite"></p>
     </div>
     <div class="c-price">
       <h3>цена за&nbsp;ночь, дом на&nbsp;двоих</h3>
@@ -537,6 +581,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
       <p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00</p>
     </div>
     <figure class="c-pic pic"><img src="web/v2/yard.jpg" alt="Костровая чаша на снегу, за берёзами оба дома с гирляндами" loading="lazy"></figure>
+    <figure class="ny"><img src="web/v2/ny-tree.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="1200" height="1600" loading="lazy"><figcaption><b>Готовы сбежать в&nbsp;зимнюю сказку?</b></figcaption></figure>
   </div>
 </section>
 
@@ -667,7 +712,8 @@ const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return
 const span = (a, b) => a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${gen[b.getMonth()]}` : `${a.getDate()} ${gen[a.getMonth()]} — ${b.getDate()} ${gen[b.getMonth()]}`;
 const today = new Date(); today.setHours(0,0,0,0);
 let house = new URLSearchParams(location.search).get('house') === '2' ? 1 : 0, view = new Date(today.getFullYear(), today.getMonth(), 1), a = null, b = null;
-const days = document.getElementById('days'), sum = document.getElementById('sum'), guests = document.getElementById('guests'), wa = document.getElementById('wa');
+const days = document.getElementById('days'), sum = document.getElementById('sum'), wa = document.getElementById('wa'), tg = document.getElementById('tg');
+let gcount = 2, msg = 'Здравствуйте! Хочу узнать про свободные даты';
 
 
 function render(){
@@ -676,8 +722,12 @@ function render(){
   document.querySelectorAll('.houses button').forEach(o => o.setAttribute('aria-pressed', +o.dataset.h === house));
   days.innerHTML = '';
   const first = (view.getDay()+6)%7, n = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
-  for(let i=0;i<first;i++) days.append(document.createElement('span'));
+  /* in the current month the weeks that are already over are not drawn: the calendar starts with this week */
+  const thisMonth = view.getFullYear() === today.getFullYear() && view.getMonth() === today.getMonth();
+  const skip = thisMonth ? Math.floor((first + today.getDate() - 1) / 7) * 7 : 0;
+  for(let i=skip;i<first;i++) days.append(document.createElement('span'));
   for(let k=1;k<=n;k++){
+    if(first + k - 1 < skip) continue;
     const d = new Date(view.getFullYear(), view.getMonth(), k), id = iso(d), past = d < today, taken = busy[house].includes(id);
     const bt = document.createElement('button'); bt.type = 'button'; bt.dataset.d = id;
     bt.innerHTML = `<b>${k}</b><small>${past || taken ? '&nbsp;' : money(price(d))}</small>`;
@@ -691,20 +741,23 @@ function render(){
 }
 /* the total is shown as a bill: each night with its own price */
 function summary(){
-  wa.setAttribute('aria-disabled', !(a && b));
+  document.getElementById('dates').classList.toggle('picked', !!(a && b));
+  if(!(a && b)) msg = 'Здравствуйте! Хочу узнать про свободные даты';
+  wa.href = 'https://wa.me/79160700107?text=' + encodeURIComponent(msg);
   if(!a){ sum.textContent = 'Выберите дату заезда'; return; }
   if(!b){ sum.textContent = `Заезд ${a.getDate()} ${gen[a.getMonth()]}. Теперь выберите дату выезда`; return; }
-  const g = +guests.value, extra = 1500*Math.max(0, g-2), nights = [];
+  const g = gcount, extra = 1500*Math.max(0, g-2), nights = [];
   for(let d = new Date(a); d < b; d = plus(d,1)) nights.push(d);
   let rows;
-  if(nights.length <= 4) rows = nights.map(d => [`${wd[d.getDay()]}, ${d.getDate()} ${gen[d.getMonth()]}`, price(d)]);
+  if(nights.length <= 3) rows = nights.map(d => [`${wd[d.getDay()]}, ${d.getDate()} ${gen[d.getMonth()]}`, price(d)]);
   else { const by = {}; nights.forEach(d => by[price(d)] = (by[price(d)]||0) + 1);
          rows = Object.keys(by).map(p => [`${by[p]} × ${money(+p)}`, by[p]*p]); }
   if(extra) rows.push([`${g-2 === 1 ? 'гость' : 'гости'} сверх двух, ${nights.length} × ${money(extra)}`, extra*nights.length]);
   const total = rows.reduce((s, r) => s + r[1], 0);
   const word = n => n%10===1 && n%100!==11 ? 'ночь' : n%10>=2 && n%10<=4 && (n%100<12||n%100>14) ? 'ночи' : 'ночей';
   sum.innerHTML = `${span(a, b)}, ${nights.length} ${word(nights.length)}<ul class="bill">${rows.map(r => `<li><span>${r[0]}</span><span>${money(r[1])}</span></li>`).join('')}</ul><p class="total"><span>итого</span><b>${money(total)} ₽</b></p>`;
-  wa.href = 'https://wa.me/79160700107?text=' + encodeURIComponent(`Здравствуйте! Хочу забронировать барнхаус ${house+1}: ${span(a, b)}, гостей: ${g}`);
+  msg = `Здравствуйте! Хочу забронировать барнхаус ${house+1}: ${span(a, b)}, гостей: ${g}`;
+  wa.href = 'https://wa.me/79160700107?text=' + encodeURIComponent(msg);
 }
 function free(h, from, to){ for(let d = new Date(from); d < to; d = plus(d,1)) if(busy[h].includes(iso(d))) return false; return true; }
 days.addEventListener('click', e => {
@@ -718,7 +771,38 @@ days.addEventListener('click', e => {
 document.querySelectorAll('.houses button').forEach(h => h.onclick = () => { house = +h.dataset.h; a = b = null; render(); });
 document.getElementById('prev').onclick = () => { view.setMonth(view.getMonth()-1); render(); };
 document.getElementById('next').onclick = () => { view.setMonth(view.getMonth()+1); render(); };
-guests.onchange = summary;
+/* computer: the block keeps the height it has before dates are picked, so choosing dates never makes it jump */
+const dsec = document.getElementById('dates'), dsheet = dsec.querySelector('.sheet');
+function holdHeight(){
+  const was = dsec.classList.contains('picked');
+  dsheet.style.minHeight = ''; dsec.classList.remove('picked');
+  if(innerWidth >= 900) dsheet.style.minHeight = dsheet.offsetHeight + 'px';
+  dsec.classList.toggle('picked', was);
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(holdHeight);
+addEventListener('resize', holdHeight);
+/* guests: our own drop-down — a button with the number, a short list under it (mouse, touch or arrow keys) */
+const gbtn = document.getElementById('gbtn'), glist = document.getElementById('glist'), gopts = [...glist.children];
+const gopen = on => { glist.hidden = !on; gbtn.setAttribute('aria-expanded', on); if(on) glist.focus(); };
+const gset = n => {
+  gcount = n; document.getElementById('gval').textContent = n;
+  gopts.forEach(o => o.setAttribute('aria-selected', +o.dataset.g === n));
+  summary();
+};
+gbtn.onclick = () => gopen(glist.hidden);
+glist.onclick = e => { const o = e.target.closest('li'); if(o){ gset(+o.dataset.g); gopen(false); gbtn.focus(); } };
+glist.onkeydown = e => {
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); gset(Math.min(4, Math.max(1, gcount + (e.key === 'ArrowDown' ? 1 : -1)))); }
+  else if(e.key === 'Enter' || e.key === 'Escape' || e.key === 'Tab'){ gopen(false); gbtn.focus(); }
+};
+document.addEventListener('click', e => { if(!e.target.closest('.gsel')) gopen(false); });
+/* Telegram links cannot carry a message, so the request is copied and the chat opens; a short note says so */
+tg.onclick = () => {
+  if(navigator.clipboard) navigator.clipboard.writeText(msg).then(() => {
+    const n = document.getElementById('tg-note'); n.textContent = 'Текст заявки скопирован, вставьте его в\u00a0чат';
+    clearTimeout(tg.t); tg.t = setTimeout(() => n.textContent = '', 6000);
+  }).catch(() => {});
+};
 
 /* the line under the badge is a small advert that follows the season: a reason to come and the nearest free
    dates for it (two nights in either house); a click picks those dates in the calendar.
