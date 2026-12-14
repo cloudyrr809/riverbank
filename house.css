@@ -323,3 +323,5 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .book h2{font-size:24px}
   .book dl div{font-size:15px}
 }
+/* smile after «как дома»: system colour emoji, a little smaller than the text */
+.emo{display:inline-block;width:auto;height:1.1em;vertical-align:-.2em}

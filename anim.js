@@ -95,9 +95,9 @@
     for (const n of [...node.childNodes]) {
       if (n.nodeType === 3) {
         const frag = document.createDocumentFragment();
-        for (const p of n.textContent.split(/(\s+)/)) {
+        for (const p of n.textContent.split(/([ \t\n\r]+)/)) {
           if (!p) continue;
-          if (/^\s+$/.test(p)) { frag.append(p); continue; }
+          if (/^[ \t\n\r]+$/.test(p)) { frag.append(p); continue; }
           const w = document.createElement('span'); w.className = 'rw';
           const i = document.createElement('span'); i.textContent = p; w.append(i); frag.append(w);
         }

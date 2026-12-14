@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RiverBank — домики у реки</title>
+<title>RiverBank — домики у&nbsp;реки</title>
 <style>
 @font-face{font-family:Bounded;src:url(fonts/bounded/Bounded-Variable.ttf);font-weight:200 900;font-display:swap}
 @font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Regular.otf");font-weight:400;font-display:swap}
@@ -98,13 +98,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 }
 @media (prefers-reduced-motion:reduce){.hero{transform:none}.hero::after{display:none}.clock .d i{animation:none!important}}
 
-/* Yandex rating: a small cream plate, told apart from the text by Yandex's red «Я» */
-.ya{display:flex;align-items:center;gap:9px;align-self:flex-start;margin:18px var(--pad) 0;padding:7px 12px 7px 8px;background:var(--cream);color:var(--navy);font-size:11px;line-height:1.3}
-.ya b{font-family:Bounded,sans-serif;font-weight:800;font-size:22px;line-height:1}
-.ya>span>span{display:block}
-.ya .ya-2{opacity:.7}
-.ya-i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#FC3F1D;color:#fff;font-family:Bounded,sans-serif;font-weight:700;font-size:12px;font-style:normal;line-height:1}
-.lead{padding:16px var(--pad) 0;font-size:15px;line-height:1.45}
+.lead{padding:16px var(--pad) 0;font-size:19px;line-height:1.4}
 .next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px var(--pad) 0;min-height:64px;border-block:1px solid var(--line)}
 .next small{display:block;font-size:13px;opacity:.75}
 .next b{display:block;font-family:Bounded,sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;line-height:1.25}
@@ -238,11 +232,8 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   .sun{grid-column:1;grid-row:4;align-self:end;align-items:flex-start;gap:14px;margin:0 0 30px;text-shadow:none}
   .sun .clock{font-size:calc(var(--h1) * .6)}
   .sun .sun-k,.sun .sun-n{display:block;font-size:15px;font-weight:400;white-space:nowrap}
-  .lead{grid-column:1;grid-row:2;padding:26px 0 0;font-size:20px;max-width:34ch}
-  .ya{grid-column:1;grid-row:3;justify-self:start;gap:11px;margin:40px 0 0;padding:9px 16px 9px 10px;font-size:13px}
-  .ya b{font-size:26px}
-  .ya-i{width:26px;height:26px;font-size:14px}
-  .next{grid-column:1;grid-row:5;margin:0}
+  .lead{grid-column:1;grid-row:2;padding:56px 0 0;font-size:clamp(20px,1.9vw,30px);line-height:1.35;text-wrap:pretty}
+  .next{grid-column:1;grid-row:5;margin:0;border-color:rgba(245,241,232,.4)}
   .next b{font-size:18px}
 
   .sheet{grid-template-columns:repeat(12,minmax(0,1fr));margin:0 var(--pad);border:1px solid var(--line)}
@@ -309,7 +300,12 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   .faq summary{padding:22px 0;font-size:clamp(18px,1.4vw,22px)}
   .faq details p{font-size:clamp(16px,1.15vw,18px)}
 }
-.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
+.emo{display:inline-block;width:auto;height:1.1em;vertical-align:-.2em}
+/* official Yandex Business badge «Хорошее место»: a live 150×50 widget that links to the reviews; scaled as a whole */
+.ybs{display:flex;margin:18px var(--pad) 0}
+.ybw{width:calc(150px * var(--k,1));height:calc(50px * var(--k,1));overflow:hidden}
+.yb{display:block;border:0;width:150px;height:50px;transform:scale(var(--k,1));transform-origin:0 0}
+@media (min-width:900px){.ybs{grid-column:1;grid-row:3;margin:36px 0 0;--k:1.15}}
 </style>
 </head>
 <body>
@@ -321,10 +317,10 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   </div>
   <nav class="menu" id="menu" aria-label="Разделы">
     <ul>
-      <li class="sub" id="sub"><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-list">домики</button><ul class="sub-list" id="sub-list"><li><a href="house-1.html">барнхаус 1 · баня и чан</a></li><li><a href="house-2.html">барнхаус 2 · чан</a></li></ul></li>
+      <li class="sub" id="sub"><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-list">домики</button><ul class="sub-list" id="sub-list"><li><a href="house-1.html">барнхаус 1 · баня и&nbsp;чан</a></li><li><a href="house-2.html">барнхаус 2 · чан</a></li></ul></li>
       <li><a href="#dates">свободные даты</a></li>
-      <li><a href="#about">о нас</a></li>
-      <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как добраться</a></li>
+      <li><a href="#about">о&nbsp;нас</a></li>
+      <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как&nbsp;добраться</a></li>
       <li class="m-only"><a href="https://t.me/riverrbank" target="_blank" rel="noopener">telegram-канал</a></li>
       <li class="m-only"><a href="https://wa.me/79160700107" target="_blank" rel="noopener">whatsapp</a></li>
       <li class="d-only"><button class="contact" id="contact" type="button" aria-haspopup="dialog">связаться</button></li>
@@ -343,16 +339,10 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 
 <main>
 <section class="hero" id="hero">
-  <h1 id="h1"><span class="l1">домики</span> <span class="l2">у реки</span></h1>
+  <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
   <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
-  <div class="sun" id="sun">
-    <p class="sun-k" id="sun-k">до заката на Воре</p>
-    <p class="clock" id="clock" aria-hidden="true"></p>
-    <p class="sun-n" id="sun-n"></p>
-    <p class="vh" id="sun-sr"></p>
-  </div>
-  <p class="lead">Два барнхауса на берегу Вори, 35&nbsp;км от МКАД. Чан и баня на дровах</p>
-  <p class="ya"><i class="ya-i" aria-hidden="true">Я</i><b>5,0</b><span><span>79 оценок<span class="vh"> на Яндекс Картах</span></span><span class="ya-2">«Хорошее место 2026»</span></span></p>
+  <p class="lead">Два барнхауса на&nbsp;берегу Вори, около&nbsp;часа от&nbsp;МКАД. Чан и&nbsp;баня на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом</p>
+  <div class="ybs"><span class="ybw"><iframe class="yb" src="https://yandex.ru/sprav/widget/rating-badge/205876874361?type=award" title="Хорошее место 2026 на&nbsp;Яндекс Картах" loading="lazy" frameborder="0"></iframe></span></div>
   <a class="next" id="near" href="#dates"><span><small>ближайшие свободные выходные</small><b>смотреть даты</b></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a>
 </section>
 
@@ -360,29 +350,29 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   <div class="sheet">
     <div class="head">
       <h2>свободные <em>даты</em></h2>
-      <p>Нажмите дату заезда и дату выезда, посчитаем сумму и откроем WhatsApp с готовым сообщением</p>
+      <p>Нажмите дату заезда и&nbsp;дату выезда, посчитаем сумму и&nbsp;откроем WhatsApp с&nbsp;готовым сообщением</p>
     </div>
     <div class="c-cal">
       <div class="houses" role="group" aria-label="Какой дом"><button type="button" data-h="0" aria-pressed="true">барнхаус 1</button><button type="button" data-h="1" aria-pressed="false">барнхаус 2</button></div>
       <div class="month"><button type="button" id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M29 7H2M8 1 2 7l6 6"/></svg></button><b id="mname" aria-live="polite"></b><button type="button" id="next" aria-label="Следующий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M1 7h27M22 1l6 6-6 6"/></svg></button></div>
       <div class="week" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
       <div class="days" id="days"></div>
-      <div class="legend"><span><i style="background:color-mix(in srgb,var(--navy) 12%,var(--cream))"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span><em>Занятые даты пока для примера.</em></div>
+      <div class="legend"><span><i style="background:color-mix(in srgb,var(--navy) 12%,var(--cream))"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span><em>Занятые даты пока для&nbsp;примера.</em></div>
     </div>
     <div class="c-book">
       <label class="guests"><span>Гостей</span><select id="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
       <div class="sum" id="sum" aria-live="polite"></div>
-      <div class="act"><a class="main" id="wa" target="_blank" rel="noopener" aria-disabled="true">написать в WhatsApp</a><a href="tel:+79160700107">позвонить</a></div>
+      <div class="act"><a class="main" id="wa" target="_blank" rel="noopener" aria-disabled="true">написать в&nbsp;WhatsApp</a><a href="tel:+79160700107">позвонить</a></div>
     </div>
     <div class="c-price">
-      <h3>цена за ночь, дом на двоих</h3>
+      <h3>цена за&nbsp;ночь, дом на&nbsp;двоих</h3>
       <dl>
-        <div><dt>вс–чт</dt><dd>9 000 ₽</dd></div>
-        <div><dt>пятница</dt><dd>10 000 ₽</dd></div>
-        <div><dt>суббота</dt><dd>12 000 ₽</dd></div>
-        <div><dt>ещё гость</dt><dd>1 500 ₽</dd></div>
+        <div><dt>вс–чт</dt><dd>9&nbsp;000 ₽</dd></div>
+        <div><dt>пятница</dt><dd>10&nbsp;000 ₽</dd></div>
+        <div><dt>суббота</dt><dd>12&nbsp;000 ₽</dd></div>
+        <div><dt>ещё&nbsp;гость</dt><dd>1 500 ₽</dd></div>
       </dl>
-      <p>Заезд с 15:00, выезд до 12:00</p>
+      <p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00</p>
     </div>
     <figure class="c-pic pic"><img src="web/v2/yard.jpg" alt="Костровая чаша на снегу, за берёзами оба дома с гирляндами" loading="lazy"></figure>
   </div>
@@ -392,20 +382,20 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   <div class="sheet">
     <div class="head i-head">
       <h2>о <em>нас</em></h2>
-      <p class="lead2">RiverBank стоит в посёлке «Сады на&nbsp;реке», Щёлковский округ. С&nbsp;террас <mark>видно Ворю и&nbsp;лес</mark>. Два дома разделяет высокий забор</p>
+      <p class="lead2">RiverBank стоит в&nbsp;посёлке «Сады на&nbsp;реке», Щёлковский округ. С&nbsp;террас <mark>видно Ворю и&nbsp;лес</mark>. Два дома разделяет высокий забор</p>
     </div>
     <figure class="i-inside pic"><img src="web/v2/inside.jpg" alt="Кухня-гостиная: стол у окон в пол, за стеклом закат и ёлка на террасе" loading="lazy"></figure>
     <div class="i-house txt">
-      <h3>в доме</h3>
+      <h3>в&nbsp;доме</h3>
       <p class="big">50&nbsp;м²</p>
-      <p>50&nbsp;м², до четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на месте</p>
-      <p class="note"><b>терраса</b>Подвесное кресло и сетка-гамак прямо в&nbsp;настиле</p>
+      <p>50&nbsp;м², до&nbsp;четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на&nbsp;месте</p>
+      <p class="note"><b>терраса</b>Подвесное кресло и&nbsp;сетка-гамак прямо в&nbsp;настиле</p>
     </div>
     <div class="i-bath txt">
-      <h3>чан и баня</h3>
+      <h3>чан и&nbsp;баня</h3>
       <p class="big">38°</p>
-      <p>Чан топим дровами и&nbsp;держим около 38°, дров приносим ещё, если нужно. Русская баня с&nbsp;комнатой отдыха и&nbsp;душем стоит у&nbsp;первого дома</p>
-      <p class="note"><b>цены</b>Топка чана 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час от&nbsp;трёх часов, вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё 2&nbsp;000&nbsp;₽</p>
+      <p>Чан топим дровами и&nbsp;держим около&nbsp;38°, дров приносим ещё, если&nbsp;нужно. Русская баня с&nbsp;комнатой отдыха и&nbsp;душем стоит у&nbsp;первого дома</p>
+      <p class="note"><b>цены</b>Топка чана 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час от&nbsp;трёх часов, вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё&nbsp;2&nbsp;000&nbsp;₽</p>
     </div>
     <figure class="i-steam pic"><img src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy"></figure>
     <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
@@ -418,8 +408,8 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
     <div class="i-meet">
       <h3>когда приедете</h3>
-      <p><em>Стараемся, чтобы вы чувствовали себя как дома <span class="emo" role="img" aria-label="улыбка">&#x1F60A;</span></em> Вас встретят, всё покажут, а на кухне уже ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
-      <p class="occ">К нам приезжают на день рождения, молодожёны и пары, на гендер-пати, семьями и компаниями друзей</p>
+      <p><em>Стараемся, чтобы&nbsp;вы&nbsp;чувствовали себя как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></em> Вас встретят, всё покажут, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
+      <p class="occ">К&nbsp;нам приезжают на&nbsp;день рождения, молодожёны и&nbsp;пары, на&nbsp;гендер-пати, семьями и&nbsp;компаниями друзей</p>
     </div>
   </div>
 </section>
@@ -430,16 +420,16 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
     <p>Не&nbsp;нашли ответ? Напишите в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a>, ответим</p>
   </div>
   <div class="faq">
-      <details><summary><span>Чем отличаются два дома?</span><i aria-hidden="true"></i></summary><p>Оба дома по&nbsp;50&nbsp;м², до&nbsp;четырёх гостей, у&nbsp;каждого свой двор, чан, беседка с&nbsp;мангалом и&nbsp;костровая чаша. Баня только у&nbsp;<a href="house-1.html">барнхауса&nbsp;1</a>. У&nbsp;<a href="house-2.html">барнхауса&nbsp;2</a> гамак под берёзой</p></details>
-      <details><summary><span>Как забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a> или позвоните. Подтвердим даты и&nbsp;пришлём реквизиты для предоплаты. После неё дом ваш</p></details>
-      <details><summary><span>Сколько стоит и&nbsp;что входит?</span><i aria-hidden="true"></i></summary><p>Ночь за&nbsp;весь дом на&nbsp;двоих: с&nbsp;воскресенья по&nbsp;четверг 9&nbsp;000&nbsp;₽, в&nbsp;пятницу 10&nbsp;000&nbsp;₽, в&nbsp;субботу 12&nbsp;000&nbsp;₽. Третий и&nbsp;четвёртый гость по&nbsp;1&nbsp;500&nbsp;₽. Бельё, полотенца, Wi-Fi, чай и&nbsp;кофе входят. Чан и&nbsp;баня оплачиваются отдельно</p></details>
-      <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если дом накануне или после вас свободен, время подвинем, спросите при брони</p></details>
-      <details><summary><span>Можно с&nbsp;детьми и&nbsp;с&nbsp;собакой?</span><i aria-hidden="true"></i></summary><p>Да. Ребёнок без отдельного спального места живёт бесплатно. Собаку или кошку берите с&nbsp;собой, только предупредите заранее</p></details>
+      <details><summary><span>Чем отличаются два дома?</span><i aria-hidden="true"></i></summary><p>Оба дома по&nbsp;50&nbsp;м², до&nbsp;четырёх гостей, у&nbsp;каждого свой&nbsp;двор, чан, беседка с&nbsp;мангалом и&nbsp;костровая чаша. Баня только у&nbsp;<a href="house-1.html">барнхауса&nbsp;1</a>. У&nbsp;<a href="house-2.html">барнхауса&nbsp;2</a> гамак под&nbsp;берёзой</p></details>
+      <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a> или&nbsp;позвоните. Подтвердим даты и&nbsp;пришлём реквизиты для&nbsp;предоплаты. После неё дом ваш</p></details>
+      <details><summary><span>Сколько стоит и&nbsp;что&nbsp;входит?</span><i aria-hidden="true"></i></summary><p>Ночь за&nbsp;весь дом на&nbsp;двоих: с&nbsp;воскресенья по&nbsp;четверг 9&nbsp;000&nbsp;₽, в&nbsp;пятницу 10&nbsp;000&nbsp;₽, в&nbsp;субботу 12&nbsp;000&nbsp;₽. Третий и&nbsp;четвёртый гость по&nbsp;1&nbsp;500&nbsp;₽. Бельё, полотенца, Wi-Fi, чай и&nbsp;кофе входят. Чан и&nbsp;баня оплачиваются отдельно</p></details>
+      <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом накануне или&nbsp;после вас свободен, время подвинем, спросите при&nbsp;брони</p></details>
+      <details><summary><span>Можно с&nbsp;детьми и&nbsp;с&nbsp;собакой?</span><i aria-hidden="true"></i></summary><p>Да. Ребёнок без&nbsp;отдельного спального места живёт бесплатно. Собаку или&nbsp;кошку берите с&nbsp;собой, только предупредите заранее</p></details>
       <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, к&nbsp;нам едут на&nbsp;дни рождения, годовщины, гендер-пати и&nbsp;просто вдвоём. Чан с&nbsp;розами и&nbsp;свечами подготовим за&nbsp;2&nbsp;000&nbsp;₽. После 23:00 просим потише</p></details>
-      <details><summary><span>Что с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите или закажите: доставляют СберМаркет, Яндекс Еда, Додо Пицца</p></details>
+      <details><summary><span>Что&nbsp;с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите или&nbsp;закажите: доставляют СберМаркет, Яндекс Еда, Додо Пицца</p></details>
       <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря у&nbsp;самых домов. Летом байдарка за&nbsp;2&nbsp;000&nbsp;₽, в&nbsp;реке ловится щука. Вечером костёр в&nbsp;своём дворе, зимой чан на&nbsp;снегу</p></details>
-      <details><summary><span>Как добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ, 35&nbsp;км от&nbsp;МКАД. Парковка у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
-      <details><summary><span>А&nbsp;если планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите как можно раньше. Постараемся перенести даты, условия возврата предоплаты скажем при брони</p></details>
+      <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ. Около&nbsp;часа от&nbsp;МКАД по&nbsp;Ярославскому шоссе, без&nbsp;пробок. Парковка у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
+      <details><summary><span>А&nbsp;если&nbsp;планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите как&nbsp;можно раньше. Постараемся перенести даты, условия возврата предоплаты скажем при&nbsp;брони</p></details>
   </div>
 </section>
 </main>
@@ -492,71 +482,6 @@ const reach = document.getElementById('reach');
 document.getElementById('contact').onclick = () => reach.showModal();
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
-/* sunrise and sunset on the Vorya for a given day (NOAA formula, 56.0088 N 38.1869 E), minutes after midnight, Moscow time */
-function sun(day){
-  const rad = Math.PI/180, lat = 56.008771, lon = 38.186871;
-  const jd = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate(), 9) / 864e5 + 2440587.5;
-  const jc = (jd - 2451545) / 36525;
-  const L0 = (280.46646 + jc*(36000.76983 + jc*0.0003032)) % 360;
-  const M = 357.52911 + jc*(35999.05029 - 0.0001537*jc);
-  const e = 0.016708634 - jc*(0.000042037 + 0.0000001267*jc);
-  const C = Math.sin(M*rad)*(1.914602 - jc*(0.004817 + 0.000014*jc)) + Math.sin(2*M*rad)*(0.019993 - 0.000101*jc) + Math.sin(3*M*rad)*0.000289;
-  const om = 125.04 - 1934.136*jc;
-  const app = L0 + C - 0.00569 - 0.00478*Math.sin(om*rad);
-  const ob = 23 + (26 + (21.448 - jc*(46.815 + jc*(0.00059 - jc*0.001813)))/60)/60 + 0.00256*Math.cos(om*rad);
-  const dec = Math.asin(Math.sin(ob*rad)*Math.sin(app*rad));
-  const y = Math.tan(ob*rad/2)**2;
-  const eq = 4/rad*(y*Math.sin(2*L0*rad) - 2*e*Math.sin(M*rad) + 4*e*y*Math.sin(M*rad)*Math.cos(2*L0*rad) - .5*y*y*Math.sin(4*L0*rad) - 1.25*e*e*Math.sin(2*M*rad));
-  const ha = Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec)) - Math.tan(lat*rad)*Math.tan(dec)) / rad;
-  const noon = 720 - 4*lon - eq + 180;
-  return {rise: Math.round(noon - 4*ha), set: Math.round(noon + 4*ha)};
-}
-
-/* countdown: by day — to sunset, by night — to sunrise. H:MM, the last digit in a coral square;
-   a changed digit rolls up out of its slot and the new one rolls in from below. Ticks on the minute. */
-const clock = document.getElementById('clock');
-let shown = '';
-function target(){
-  const now = Date.now(), d = new Date(now + (new Date().getTimezoneOffset() + 180) * 6e4);   /* Moscow wall time */
-  const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const m = (d - day) / 6e4, s = sun(day);
-  if(m < s.rise) return {kind:'rise', at:s.rise, left:s.rise - m};
-  if(m < s.set) return {kind:'set', at:s.set, left:s.set - m};
-  const r = sun(new Date(day.getTime() + 864e5)).rise;
-  return {kind:'rise', at:r, left:1440 - m + r};
-}
-function slot(ch, last){
-  const el = document.createElement('span');
-  el.className = ch === ':' ? 'c' : 'd' + (last ? ' last' : '');
-  el.innerHTML = `<i>${ch}</i>`;
-  return el;
-}
-function tick(){
-  const t = target(), left = Math.ceil(t.left - 1e-6);
-  const text = Math.floor(left/60) + ':' + String(left%60).padStart(2,'0');
-  const hm = Math.floor(t.at/60) + ':' + String(t.at%60).padStart(2,'0');
-  document.getElementById('sun-k').textContent = t.kind === 'set' ? 'до заката на Воре' : 'до рассвета на Воре';
-  document.getElementById('sun-n').textContent = (t.kind === 'set' ? 'закат в ' : 'рассвет в ') + hm;
-  document.getElementById('sun-sr').textContent = `${t.kind === 'set' ? 'До заката' : 'До рассвета'} на Воре ${Math.floor(left/60)} ч ${left%60} мин`;
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(shown.length !== text.length){
-    clock.replaceChildren(...[...text].map((ch, i) => slot(ch, i === text.length - 1)));
-  } else if(text !== shown){
-    [...text].forEach((ch, i) => {
-      if(ch === shown[i]) return;
-      const el = clock.children[i];
-      if(calm){ el.innerHTML = `<i>${ch}</i>`; return; }
-      el.querySelectorAll('i.out').forEach(x => x.remove());
-      const old = el.querySelector('i'), nu = document.createElement('i');
-      nu.className = 'in'; nu.textContent = ch;
-      old.className = 'out'; el.append(nu);
-      nu.addEventListener('animationend', () => { old.remove(); nu.className = ''; }, {once:true});
-    });
-  }
-  shown = text;
-  setTimeout(tick, 60000 - Date.now() % 60000 + 30);   /* just after the next whole minute */
-}
-
 /* calendar, sample occupancy */
 const months = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const gen = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -572,7 +497,6 @@ const today = new Date(); today.setHours(0,0,0,0);
 let house = new URLSearchParams(location.search).get('house') === '2' ? 1 : 0, view = new Date(today.getFullYear(), today.getMonth(), 1), a = null, b = null;
 const days = document.getElementById('days'), sum = document.getElementById('sum'), guests = document.getElementById('guests'), wa = document.getElementById('wa');
 
-tick();
 
 function render(){
   document.getElementById('mname').textContent = months[view.getMonth()] + ' ' + view.getFullYear();
