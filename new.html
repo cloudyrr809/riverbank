@@ -218,13 +218,13 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
      The photo is a vertical shot, so its frame is never wider than 1.6 × its height:
      on a wide or low screen the text column grows instead of the photo turning into a strip.
      The first screen fits a laptop window down to 620px high. */
-  .hero{display:grid;grid-template-columns:minmax(280px,1fr) auto;grid-template-rows:auto auto auto 1fr auto;column-gap:24px;padding:0 var(--pad) 48px;height:calc(100svh - var(--top,142px));min-height:480px;--ph:calc(max(100svh - var(--top,142px), 480px) - 76px - var(--h1) * .52)}
+  .hero{display:grid;grid-template-columns:minmax(280px,1fr) auto;grid-template-rows:auto auto auto 1fr auto;column-gap:24px;padding:0 var(--pad) 48px;height:calc(100svh - var(--top,142px));min-height:480px;--ph:calc(max(100svh - var(--top,142px), 480px) - 76px - var(--h1) * .7)}
   .hero h1{grid-column:1/-1;grid-row:1;width:auto;padding:28px 0 0;line-height:.96;white-space:nowrap}
   .hero h1 .l1,.hero h1 .l2{display:inline}
   .hero h1 .l2{margin-left:0}
   /* a 3:4 shot in a frame no wider than 1.3 × its height: roof, garland, chairs and the tree, with the deck under them */
   /* the photo runs almost to the right edge: only a thin blue strip is left, for a slight asymmetry */
-  .shot{grid-column:2;grid-row:1/6;width:min(calc(100vw - var(--pad) - var(--edge) - 330px), calc(var(--ph) * 1.3 + var(--pad) - var(--edge)));margin:calc(28px + var(--h1) * .52) calc(var(--edge) - var(--pad)) 0 0;min-height:0}
+  .shot{grid-column:2;grid-row:1/6;width:min(calc(100vw - var(--pad) - var(--edge) - 330px), calc(var(--ph) * 1.3 + var(--pad) - var(--edge)));margin:calc(28px + var(--h1) * .7) calc(var(--edge) - var(--pad)) 0 0;min-height:0}
   .shot picture{flex:1;min-height:0;display:block}
   .shot img{height:100%;object-position:50% 42%}
   .shot::after{content:none}
@@ -347,7 +347,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 .pc i{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
 .pc b{font-family:Bounded,sans-serif;font-weight:600;font-size:16px;line-height:1.2;text-transform:uppercase;text-wrap:balance}
 .pc small{font-size:14px;opacity:.85}
-.pc-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:6px;height:40px;padding:0 14px 0 16px;background:var(--cream);color:var(--navy);font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background .25s}
+.pc-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:auto;height:40px;padding:0 14px 0 16px;background:var(--cream);color:var(--navy);font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background .25s}
 .pc-btn .arrow{width:26px;height:9px;stroke:var(--navy);transition:transform .3s}
 .pc:hover{border-color:var(--cream)}
 .pc:hover .pc-btn{background:var(--coral)}
@@ -375,6 +375,20 @@ p,li,dd,blockquote{text-wrap:pretty}
   .pc b{font-size:15px}
   .pc-x{display:none}
   .pc-btn{height:34px;margin-top:2px}
+}
+/* phone: a calmer first screen — compact blocks with air between them */
+@media (max-width:899px){
+  .lead-x{display:none}
+  .hero{padding-bottom:18px}
+  .hero .lead{font-size:15px;line-height:1.45;padding-top:16px}
+  .ybs{margin-top:16px;--k:.95}
+  .hc{font-size:11.5px}
+  .pc{margin-top:16px;gap:12px;padding:8px}
+  .pc img{width:64px}
+  .pc i{display:none}
+  .pc b{font-size:13.5px}
+  .pc small{font-size:12.5px}
+  .pc-btn{height:32px;font-size:10.5px}
 }
 </style>
 </head>
@@ -410,7 +424,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
   <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
-  <p class="lead">Два барнхауса на&nbsp;берегу Вори. Чан и&nbsp;баня на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. Сюда едут вдвоём на&nbsp;годовщину, семьёй на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
+  <p class="lead">Два барнхауса на&nbsp;берегу Вори. Чан и&nbsp;баня на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом.<span class="lead-x"> Сюда едут вдвоём на&nbsp;годовщину, семьёй на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</span></p>
   <div class="ybs"><span class="ybw"><iframe class="yb" src="https://yandex.ru/sprav/widget/rating-badge/205876874361?type=award" title="Хорошее место 2026 на&nbsp;Яндекс Картах" frameborder="0"></iframe></span><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button></div>
   <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в RiverBank</i><b>Готовы сбежать в зимнюю сказку?</b><small id="pc-d"></small><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
 </section>
@@ -506,6 +520,14 @@ p,li,dd,blockquote{text-wrap:pretty}
 <script>
 /* headline is fitted: phone — the first word fills the width, computer — the whole line does */
 const hero = document.getElementById('hero'), h1 = document.getElementById('h1');
+/* phone: the photo gets the height that is left in the real window, never less than 30% of it */
+function fitShot(wide){
+  const img = hero.querySelector('.shot img');
+  if(wide){ img.style.height = ''; return; }
+  img.style.height = '0px';
+  const left = innerHeight - hero.getBoundingClientRect().top - window.scrollY - hero.offsetHeight;
+  img.style.height = Math.max(innerHeight * .3, left) + 'px';
+}
 function fit(){
   const l1 = h1.querySelector('.l1'), l2 = h1.querySelector('.l2');
   const wide = matchMedia('(min-width:900px)').matches;
@@ -515,7 +537,8 @@ function fit(){
   /* offsets, not on-screen boxes: the hero may be scaled down while it is being covered */
   const w = wide ? l2.offsetLeft + l2.offsetWidth - l1.offsetLeft : l1.offsetWidth;
   const box = hero.clientWidth - (wide ? 96 : 36);
-  hero.style.setProperty('--h1', Math.min(100 * box / w, wide ? innerHeight * .21 : 130) + 'px');
+  hero.style.setProperty('--h1', Math.min(100 * box / w * (wide ? 1 : .8), wide ? innerHeight * .21 : innerHeight * .09) + 'px');
+  fitShot(wide);
   stick();
 }
 
