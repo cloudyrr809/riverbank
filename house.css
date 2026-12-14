@@ -329,6 +329,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 /* even lines everywhere: short paragraphs are balanced, long ones avoid a lonely last word; the smiley never wraps alone */
 p,li,dd,blockquote{text-wrap:pretty}
 .lead,.note,.grp p,.cell p,.info p,.txt p,.faq p,.h-hero .lead{text-wrap:balance}
+p,li,dd,figcaption,summary span{text-wrap:balance}
 .nw{white-space:nowrap}
 
 /* phone: the house's first screen fits the window — the photo takes whatever height is left (svh does not jump while scrolling) */

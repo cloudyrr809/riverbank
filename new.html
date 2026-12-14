@@ -338,6 +338,8 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 /* even lines everywhere: short paragraphs are balanced, long ones avoid a lonely last word; the smiley never wraps alone */
 p,li,dd,blockquote{text-wrap:pretty}
 .lead,.note,.grp p,.cell p,.info p,.txt p,.faq p,.h-hero .lead{text-wrap:balance}
+/* every paragraph: lines of nearly equal length (browsers balance up to ~6 lines; longer ones fall back to pretty) */
+p,li,dd,figcaption,summary span{text-wrap:balance}
 .nw{white-space:nowrap}
 
 /* A: a postcard — the New Year photo, the owners' words, the free dates and a clear «open the calendar» button */
@@ -423,13 +425,48 @@ p,li,dd,blockquote{text-wrap:pretty}
   .cta .arrow{width:24px}
 }
 /* phone: the free dates in the same size and look as the text above */
-@media (max-width:899px){.cta-d{font-size:15px;line-height:1.45;opacity:1;padding-top:40px}}
+@media (max-width:899px){.cta-d{font-size:15px;line-height:1.45;opacity:1}}
 /* phone: the full text, readable size; the button is coral so it never looks like the badge */
 @media (max-width:899px){
   .hero .lead,.cta-d{font-size:16px;line-height:1.45}
-  .cta-d{padding-top:16px}
+  .cta-d{padding-top:28px}
   .cta{background:var(--coral);color:var(--navy);white-space:nowrap;gap:10px;padding:0 12px 0 14px}
   .cta .arrow{width:20px;flex:none}
+}
+
+/* our «Хорошее место» badge. Same height and width as «выбрать даты», square corners like every block on the
+   site; the heading line is set like the button label (Bounded, capitals, the same size), the second line like the
+   free dates (Stetica). The icon is as tall as both lines together */
+.rb{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;box-sizing:border-box;height:calc(46px * var(--k,1) + 2px);padding:0 8px;background:var(--cream);color:var(--navy);transition:background .25s}
+.rb:hover{background:#fff}
+.rb-i{flex:none;width:38px;height:22px}
+.rb-t{display:flex;flex-direction:column;gap:6px;white-space:nowrap;min-width:0}
+.rb-t b{font-family:Bounded,sans-serif;font-weight:600;font-size:9.8px;line-height:1;letter-spacing:0;text-transform:uppercase}
+.rb-r{display:flex;align-items:center;gap:4px;font-size:12.5px;line-height:1}
+.rb-r em{font-style:normal;font-weight:500}
+.rb-r span{margin-left:3px;opacity:.6}
+.rb-s{flex:none;width:13px;height:13px;margin-left:-1px;fill:#FFB800;stroke:#FFB800;stroke-width:1.5;stroke-linejoin:round;margin-top:-1px}
+@media (max-width:899px){
+  .ybs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .cta{min-width:0;padding:0 14px;letter-spacing:.04em;font-size:11px}
+  .cta .arrow{width:18px}
+}
+@media (max-width:899px){.cta-d{visibility:hidden;padding-top:36px}}
+@media (max-width:379px){.rb{gap:6px;padding:0 8px}.rb-i{width:32px;height:18.5px}.rb-t b{font-size:9.5px}.rb-r{font-size:12px}}
+
+.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 86%,transparent 86%);padding:0 .1em;margin:0 -.04em}
+.fx i{font-style:normal;padding:0 .07em;margin:0 .02em;background:linear-gradient(transparent var(--xt),var(--sq) var(--xt),var(--sq) var(--xb),transparent var(--xb));color:var(--sqc)}
+.fx{--xt:27%;--xb:84%}
+.fx b{font-weight:inherit;color:var(--lc)}
+.f10{--hl:var(--sage);--sq:var(--sage);--sqc:var(--cream);--lc:var(--coral)}
+/* desktop: the badge grows with the row like the old one did (--k), next to «написать» */
+@media (min-width:900px){
+  .rb{gap:14px;padding:0 22px}
+  .rb-i{width:56px;height:32px}
+  .rb-t{gap:9px}
+  .rb-t b{font-size:14px;letter-spacing:.02em}
+  .rb-r{font-size:17px;gap:6px}
+  .rb-s{width:18px;height:18px}
 }
 </style>
 </head>
@@ -437,7 +474,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 <header class="top">
   <a class="brand" href="#" aria-label="RiverBank"><img class="mark" src="web/logo-mark.png" alt=""><img class="word" src="web/logo-word.png" alt="RiverBank"></a>
   <div class="tools">
-    <button class="chat" id="chat" type="button" aria-label="Написать или позвонить" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9l-4 3.5v-3.5h-2z"/></svg></button>
+    <a class="chat" href="tel:+79160700107" aria-label="Позвонить +7 916 070-01-07"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg></a>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
   </div>
   <nav class="menu" id="menu" aria-label="Разделы">
@@ -465,8 +502,8 @@ p,li,dd,blockquote{text-wrap:pretty}
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
   <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
-  <p class="lead">Два барнхауса на&nbsp;берегу Вори. Чан и&nbsp;баня на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдвоём на&nbsp;годовщину, семьёй на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
-  <div class="ybs"><span class="ybw"><iframe class="yb" src="https://yandex.ru/sprav/widget/rating-badge/205876874361?type=award" title="Хорошее место 2026 на&nbsp;Яндекс Картах" frameborder="0"></iframe></span><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
+  <p class="lead fx f10">Два барнхауса на&nbsp;берегу <mark>Вори</mark> в&nbsp;35&nbsp;км от&nbsp;Москвы. <span class="nw"><mark>Чан</mark> и&nbsp;баня</span> на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдво<b>ё</b>м на&nbsp;годовщину, семь<b>ё</b>й на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
+  <div class="ybs"><a class="rb" href="https://yandex.ru/maps/org/205876874361/reviews/" target="_blank" rel="noopener" aria-label="Хорошее место 2026 на Яндекс Картах, рейтинг 5,0"><svg class="rb-i" viewBox="-2 -2 52 30" aria-hidden="true"><defs><linearGradient id="rbw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD42A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient><linearGradient id="rbp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B2C"/><stop offset="1" stop-color="#F23A1C"/></linearGradient></defs><g fill="url(#rbw)"><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(33.30 7.49) rotate(-20.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(14.70 7.49) rotate(20.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(36.27 11.81) rotate(11.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(11.73 11.81) rotate(-11.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(36.59 17.04) rotate(42.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(11.41 17.04) rotate(-42.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(34.17 21.68) rotate(73.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(13.83 21.68) rotate(-73.0) scale(1.1)"/></g><path d="M24 25.6c-.5 0-.8-.3-1.1-.8-1-1.9-2.4-3.4-3.8-4.9A7.6 7.6 0 1 1 31.6 12.5a7.6 7.6 0 0 1-2.7 7.4c-1.4 1.5-2.8 3-3.8 4.9-.3.5-.6.8-1.1.8Z" fill="url(#rbp)"/><circle cx="24" cy="12.5" r="3" fill="#fff"/></svg><span class="rb-t"><b>хорошее место</b><span class="rb-r"><svg class="rb-s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.15 4.5 4.95.7-3.6 3.45.88 4.9L10 14l-4.38 2.35.88-4.9L2.9 8l4.95-.7z"/></svg><em>5,0</em><span>на&nbsp;Яндексе</span></span></span></a><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
   <small class="cta-d" id="cta-d"></small>
   <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в RiverBank</i><b>Готовы сбежать в зимнюю сказку?</b><small id="pc-d"></small><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
 </section>
@@ -475,7 +512,6 @@ p,li,dd,blockquote{text-wrap:pretty}
   <div class="sheet">
     <div class="head">
       <h2>свободные <em>даты</em></h2>
-      <p>Нажмите дату заезда и&nbsp;дату выезда, посчитаем сумму и&nbsp;откроем WhatsApp с&nbsp;готовым сообщением</p>
     </div>
     <figure class="ny"><img src="web/v2/ny-tree.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="1200" height="1600" loading="lazy"><figcaption><b>Готовы сбежать в&nbsp;зимнюю сказку?</b></figcaption></figure>
     <div class="c-cal">
@@ -534,8 +570,8 @@ p,li,dd,blockquote{text-wrap:pretty}
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
     <div class="i-meet">
       <h3>когда приедете</h3>
-      <p><em>Стараемся, чтобы&nbsp;вы&nbsp;чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></em> Вас встретят, всё покажут, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
-      <p class="occ">К&nbsp;нам приезжают на&nbsp;день рождения, молодожёны и&nbsp;пары, на&nbsp;гендер-пати, семьями и&nbsp;компаниями друзей</p>
+      <p><em>Стараемся, чтобы&nbsp;вы чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></em> Вас встретят, всё покажут, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
+      <p class="occ">К&nbsp;нам приезжают на&nbsp;день рождения, молодожёны и&nbsp;пары, на&nbsp;<span class="nw">гендер-пати</span>, семьями и&nbsp;компаниями друзей</p>
     </div>
   </div>
 </section>
@@ -543,7 +579,7 @@ p,li,dd,blockquote{text-wrap:pretty}
 <section class="faq-s" id="faq" aria-labelledby="faq-h">
   <div class="f-l">
     <h2 id="faq-h">частые <em>вопросы</em></h2>
-    <p>Не&nbsp;нашли ответ? Напишите в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a>, ответим</p>
+    <p>Не&nbsp;нашли ответ? Напишите <span class="nw">в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a>,</span> ответим</p>
   </div>
   <div class="faq">
       <details><summary><span>Чем отличаются два дома?</span><i aria-hidden="true"></i></summary><p>Оба дома по&nbsp;50&nbsp;м², до&nbsp;четырёх гостей, у&nbsp;каждого свой&nbsp;двор, чан, беседка с&nbsp;мангалом и&nbsp;костровая чаша. Баня только у&nbsp;<a href="house-1.html">барнхауса&nbsp;1</a>. У&nbsp;<a href="house-2.html">барнхауса&nbsp;2</a> гамак под&nbsp;берёзой</p></details>
@@ -616,7 +652,6 @@ addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); setSu
 /* contact tiles: open from the menu button, close on the cross, on the blurred page or Escape */
 const reach = document.getElementById('reach');
 document.getElementById('contact').onclick = () => reach.showModal();
-document.getElementById('chat').onclick = () => reach.showModal();
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
 /* calendar, sample occupancy */
@@ -657,8 +692,8 @@ function render(){
 /* the total is shown as a bill: each night with its own price */
 function summary(){
   wa.setAttribute('aria-disabled', !(a && b));
-  if(!a){ sum.textContent = 'Нажмите на дату заезда.'; return; }
-  if(!b){ sum.textContent = `Заезд ${a.getDate()} ${gen[a.getMonth()]}. Теперь нажмите дату выезда.`; return; }
+  if(!a){ sum.textContent = 'Выберите дату заезда'; return; }
+  if(!b){ sum.textContent = `Заезд ${a.getDate()} ${gen[a.getMonth()]}. Теперь выберите дату выезда`; return; }
   const g = +guests.value, extra = 1500*Math.max(0, g-2), nights = [];
   for(let d = new Date(a); d < b; d = plus(d,1)) nights.push(d);
   let rows;
@@ -724,5 +759,6 @@ if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' +
 render();
 </script>
 <script src="anim.js"></script>
+<script src="even.js"></script>
 </body>
 </html>
