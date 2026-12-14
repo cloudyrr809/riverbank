@@ -330,3 +330,21 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 p,li,dd,blockquote{text-wrap:pretty}
 .lead,.note,.grp p,.cell p,.info p,.txt p,.faq p,.h-hero .lead{text-wrap:balance}
 .nw{white-space:nowrap}
+
+/* phone: the house's first screen fits the window — the photo takes whatever height is left (svh does not jump while scrolling) */
+@media (max-width:899px){
+  .h-hero{height:calc(100svh - 72px);min-height:520px;padding-top:18px}
+  .ttl .kick{margin-bottom:8px}
+  .h-hero .lead{padding-top:12px}
+  .h-hero figure{flex:1;min-height:180px;aspect-ratio:auto;margin-top:16px;position:relative}
+  .h-hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .facts p{padding:10px var(--pad) 11px;font-size:14px}
+  .h-hero .go{min-height:52px}
+}
+/* phone: every block fits one screen — photos are never taller than about half of it */
+@media (max-width:899px){
+  .head{padding:24px var(--pad) 18px}
+  .acc{height:clamp(240px,calc(100svh - 330px),420px)}
+  .tabs button{padding:13px 16px}
+  .ph,.ph.w{aspect-ratio:auto;height:min(118vw,52svh)}
+}

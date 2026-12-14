@@ -49,16 +49,16 @@
      (there 116%) and slides down through it while the frame goes up, so the photo lags behind the page.
      Each photo gets its own depth, so neighbours move at different speeds — that is what makes it alive.
      The extra height is cut only top and bottom, never at the sides. */
-  const DEPTH = [.08, .045, .1, .06, .09, .05];              // share of the frame height the photo travels each way
+  const DEPTH = [.05, .03, .06, .04, .055, .035];              // share of the frame height the photo travels each way
   const pics = [...document.querySelectorAll('.ph img, .pic img, .h-hero figure img')];
   pics.forEach((img, i) => {
-    const a = img.closest('.h-hero') ? .06 : DEPTH[i % DEPTH.length];
+    const a = (img.closest('.h-hero') ? .04 : DEPTH[i % DEPTH.length]) * (fine ? 1 : .5);   // phones: half the travel
     img.dataset.a = a;
     img.classList.add('drift');
     img.style.height = ((1 + 2 * a) * 100).toFixed(1) + '%';
   });
   // headings and the big words in the cards drift a few pixels against the photos, so the text seems to float
-  const floats = [...document.querySelectorAll('section h2, .cell .big, .txt .big')];
+  const floats = fine ? [...document.querySelectorAll('section h2, .cell .big, .txt .big')] : [];   // phones: text stays still
   function drift() {
     const vh = innerHeight;
     for (const img of pics) {
@@ -72,7 +72,7 @@
       const r = el.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) continue;
       const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2)));
-      el.style.transform = `translate3d(0,${(p * (el.tagName === 'H2' ? 24 : 10)).toFixed(2)}px,0)`;   // less inside the tight cards
+      el.style.transform = `translate3d(0,${(p * (el.tagName === 'H2' ? 12 : 5)).toFixed(2)}px,0)`;   // less inside the tight cards
     }
   }
 
@@ -118,6 +118,7 @@
     drift();
     for (const el of wait) if (el.getBoundingClientRect().bottom < 0) show(el);
   }, { passive: true });
-  addEventListener('resize', drift);
+  let dw = innerWidth;
+  addEventListener('resize', () => { if (fine || innerWidth !== dw) { dw = innerWidth; drift(); } });
   drift();
 })();

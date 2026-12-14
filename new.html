@@ -390,6 +390,10 @@ p,li,dd,blockquote{text-wrap:pretty}
   .pc small{font-size:12.5px}
   .pc-btn{height:32px;font-size:10.5px}
 }
+/* phones: the first screen only slides away a little while the next one covers it */
+@media (max-width:899px){.hero{transform:translate3d(0,calc(var(--p,0) * -10%),0)}}
+/* phone: the wide photo in «о нас» is no taller than about half the screen */
+@media (max-width:899px){.i-inside{aspect-ratio:auto;height:min(118vw,50svh)}}
 </style>
 </head>
 <body>
@@ -526,7 +530,7 @@ function fitShot(wide){
   if(wide){ img.style.height = ''; return; }
   img.style.height = '0px';
   const left = innerHeight - hero.getBoundingClientRect().top - window.scrollY - hero.offsetHeight;
-  img.style.height = Math.max(innerHeight * .3, left) + 'px';
+  img.style.height = Math.max(innerHeight * .28, left) + 'px';
 }
 function fit(){
   const l1 = h1.querySelector('.l1'), l2 = h1.querySelector('.l2');
@@ -537,7 +541,7 @@ function fit(){
   /* offsets, not on-screen boxes: the hero may be scaled down while it is being covered */
   const w = wide ? l2.offsetLeft + l2.offsetWidth - l1.offsetLeft : l1.offsetWidth;
   const box = hero.clientWidth - (wide ? 96 : 36);
-  hero.style.setProperty('--h1', Math.min(100 * box / w * (wide ? 1 : .8), wide ? innerHeight * .21 : innerHeight * .09) + 'px');
+  hero.style.setProperty('--h1', Math.min(100 * box / w, wide ? innerHeight * .21 : 130) + 'px');
   fitShot(wide);
   stick();
 }
@@ -555,7 +559,8 @@ function cover(){
 // in the same frame as the scroll, not one frame later: a late update is what makes the hero shake
 addEventListener('scroll', cover, {passive:true});
 document.fonts.load('800 100px Bounded','домики').then(fit); fit();
-addEventListener('resize', fit);
+let fitW = innerWidth;
+addEventListener('resize', () => { if(innerWidth !== fitW || matchMedia('(min-width:900px)').matches){ fitW = innerWidth; fit(); } });
 addEventListener('load', fit);
 
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
