@@ -394,13 +394,50 @@ p,li,dd,blockquote{text-wrap:pretty}
 @media (max-width:899px){.hero{transform:translate3d(0,calc(var(--p,0) * -10%),0)}}
 /* phone: the wide photo in «о нас» is no taller than about half the screen */
 @media (max-width:899px){.i-inside{aspect-ratio:auto;height:min(118vw,50svh)}}
+/* phone, variant 1: photo to the right edge, one action — «выбрать даты» with the free dates under it, the badge small below */
+.cta,.cta-d,.ny{display:none}
+@media (max-width:899px){
+  .shot{margin-right:0}
+  .pc,.hc{display:none}
+  .cta{display:flex;align-items:center;justify-content:space-between;margin:20px var(--pad) 0;height:56px;padding:0 20px;background:var(--cream);color:var(--navy);font-family:Bounded,sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .cta .arrow{width:34px;height:11px;stroke:var(--navy)}
+  .cta-d{display:block;margin:10px var(--pad) 0;font-size:14px;opacity:.85}
+  .ybs{order:9;margin-top:18px;--k:.85}
+  .ny{display:block;grid-column:1/-1;margin:0;border-bottom:1px solid var(--line)}
+  .ny img{display:block;width:100%;height:min(80vw,46svh);object-fit:cover;object-position:50% 60%}
+  .ny figcaption{padding:14px var(--pad) 16px;font-size:15px;line-height:1.4}
+  .ny b{display:block;font-family:Bounded,sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;color:var(--coral);text-wrap:balance}
+}
+/* phone: the badge goes up under the text, the free dates and «выбрать даты» close the screen at the very bottom */
+@media (max-width:899px){
+  .ybs{order:0;margin-top:16px}
+  .cta-d{order:1;margin-top:auto;padding-top:16px}
+  .cta{order:2;margin-top:8px}
+  .hero{display:flex;flex-direction:column}
+}
+/* phone: the free dates, then the badge and «выбрать даты» side by side in one row at the bottom */
+@media (max-width:899px){
+  .cta-d{order:1}
+  .ybs{order:2;margin-top:8px;--k:1.05;gap:10px}
+  .cta{flex:1;margin:0;height:calc(46px * var(--k,1) + 2px);padding:0 14px 0 16px;font-size:12px}
+  .cta .arrow{width:24px}
+}
+/* phone: the free dates in the same size and look as the text above */
+@media (max-width:899px){.cta-d{font-size:15px;line-height:1.45;opacity:1;padding-top:40px}}
+/* phone: the full text, readable size; the button is coral so it never looks like the badge */
+@media (max-width:899px){
+  .hero .lead,.cta-d{font-size:16px;line-height:1.45}
+  .cta-d{padding-top:16px}
+  .cta{background:var(--coral);color:var(--navy);white-space:nowrap;gap:10px;padding:0 12px 0 14px}
+  .cta .arrow{width:20px;flex:none}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#" aria-label="RiverBank"><img class="mark" src="web/logo-mark.png" alt=""><img class="word" src="web/logo-word.png" alt="RiverBank"></a>
   <div class="tools">
-    <a class="tel" href="tel:+79160700107" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z"/></svg><span>+7 916 070-01-07</span></a>
+    <button class="chat" id="chat" type="button" aria-label="Написать или позвонить" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9l-4 3.5v-3.5h-2z"/></svg></button>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
   </div>
   <nav class="menu" id="menu" aria-label="Разделы">
@@ -428,8 +465,9 @@ p,li,dd,blockquote{text-wrap:pretty}
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
   <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
-  <p class="lead">Два барнхауса на&nbsp;берегу Вори. Чан и&nbsp;баня на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом.<span class="lead-x"> Сюда едут вдвоём на&nbsp;годовщину, семьёй на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</span></p>
-  <div class="ybs"><span class="ybw"><iframe class="yb" src="https://yandex.ru/sprav/widget/rating-badge/205876874361?type=award" title="Хорошее место 2026 на&nbsp;Яндекс Картах" frameborder="0"></iframe></span><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button></div>
+  <p class="lead">Два барнхауса на&nbsp;берегу Вори. Чан и&nbsp;баня на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдвоём на&nbsp;годовщину, семьёй на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
+  <div class="ybs"><span class="ybw"><iframe class="yb" src="https://yandex.ru/sprav/widget/rating-badge/205876874361?type=award" title="Хорошее место 2026 на&nbsp;Яндекс Картах" frameborder="0"></iframe></span><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
+  <small class="cta-d" id="cta-d"></small>
   <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в RiverBank</i><b>Готовы сбежать в зимнюю сказку?</b><small id="pc-d"></small><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
 </section>
 
@@ -439,6 +477,7 @@ p,li,dd,blockquote{text-wrap:pretty}
       <h2>свободные <em>даты</em></h2>
       <p>Нажмите дату заезда и&nbsp;дату выезда, посчитаем сумму и&nbsp;откроем WhatsApp с&nbsp;готовым сообщением</p>
     </div>
+    <figure class="ny"><img src="web/v2/ny-tree.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="1200" height="1600" loading="lazy"><figcaption><b>Готовы сбежать в&nbsp;зимнюю сказку?</b></figcaption></figure>
     <div class="c-cal">
       <div class="houses" role="group" aria-label="Какой дом"><button type="button" data-h="0" aria-pressed="true">барнхаус 1</button><button type="button" data-h="1" aria-pressed="false">барнхаус 2</button></div>
       <div class="month"><button type="button" id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M29 7H2M8 1 2 7l6 6"/></svg></button><b id="mname" aria-live="polite"></b><button type="button" id="next" aria-label="Следующий месяц"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M1 7h27M22 1l6 6-6 6"/></svg></button></div>
@@ -577,6 +616,7 @@ addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); setSu
 /* contact tiles: open from the menu button, close on the cross, on the blurred page or Escape */
 const reach = document.getElementById('reach');
 document.getElementById('contact').onclick = () => reach.showModal();
+document.getElementById('chat').onclick = () => reach.showModal();
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
 /* calendar, sample occupancy */
@@ -680,7 +720,7 @@ guests.onchange = summary;
   link.querySelector('b').textContent = span(d, e);
   link.onclick = pick;
 })();
-if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + '<span class="pc-x"> — гирлянды уже горят</span>'; document.getElementById('pc').onclick = RB.pick; }
+if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + ''; document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
 render();
 </script>
 <script src="anim.js"></script>
