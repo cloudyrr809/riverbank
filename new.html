@@ -232,7 +232,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   .sun{grid-column:1;grid-row:4;align-self:end;align-items:flex-start;gap:14px;margin:0 0 30px;text-shadow:none}
   .sun .clock{font-size:calc(var(--h1) * .6)}
   .sun .sun-k,.sun .sun-n{display:block;font-size:15px;font-weight:400;white-space:nowrap}
-  .lead{grid-column:1;grid-row:2;padding:56px 0 0;font-size:clamp(18px,1.55vw,26px);line-height:1.4;text-wrap:balance}
+  .lead{grid-column:1;grid-row:2;padding:56px 0 0;font-size:clamp(15px,1.55vw,26px);line-height:1.4;text-wrap:balance}
   .next{grid-column:1;grid-row:5;margin:0;border-color:rgba(245,241,232,.4)}
   .next b{font-size:18px}
 
@@ -303,7 +303,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 .emo{display:inline-block;width:auto;height:1.1em;vertical-align:-.2em}
 /* official Yandex Business badge «Хорошее место»: a live 150×50 widget that links to the reviews; scaled as a whole */
 .ybs{display:flex;margin:18px var(--pad) 0;--k:1.25}
-.ybw{width:calc(150px * var(--k,1));height:calc(50px * var(--k,1));overflow:hidden}
+.ybw{flex:none;width:calc(150px * var(--k,1));height:calc(50px * var(--k,1));overflow:hidden}
 .yb{display:block;border:0;width:150px;height:50px;transform:scale(var(--k,1));transform-origin:0 0}
 @media (min-width:900px){.ybs{grid-column:1;grid-row:3;margin:36px 0 0;--k:1.5}}
 
@@ -327,6 +327,55 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 .ybw{box-sizing:content-box;border:1px solid rgba(245,241,232,.4);background:#F6F6F6;width:calc(142px * var(--k,1));height:calc(46px * var(--k,1));margin:0}
 .yb{transform:scale(var(--k,1)) translate(-4px,-2px)}
 .hc{height:calc(46px * var(--k,1) + 2px)}
+/* narrow laptops (900–1279px): the text column gets a little more room, badge and button stay side by side */
+@media (min-width:900px) and (max-width:1279px){
+  .shot{width:min(calc(100vw - var(--pad) - var(--edge) - 380px), calc(var(--ph) * 1.3 + var(--pad) - var(--edge)))}
+  .ybs{--k:1;gap:12px}
+  .hc{flex:1;width:auto;padding:0 14px 0 18px;font-size:12px}
+  .hc .arrow{width:26px}
+}
+
+/* even lines everywhere: short paragraphs are balanced, long ones avoid a lonely last word; the smiley never wraps alone */
+p,li,dd,blockquote{text-wrap:pretty}
+.lead,.note,.grp p,.cell p,.info p,.txt p,.faq p,.h-hero .lead{text-wrap:balance}
+.nw{white-space:nowrap}
+
+/* A: a postcard — the New Year photo, the owners' words, the free dates and a clear «open the calendar» button */
+.pc{display:flex;align-items:stretch;gap:18px;margin:22px var(--pad) 0;padding:12px;border:1px solid rgba(245,241,232,.4);transition:border-color .25s}
+.pc img{width:96px;height:auto;flex:none;object-fit:cover}
+.pc>span{flex:1;display:flex;flex-direction:column;gap:6px;padding:4px 6px 2px 0}
+.pc i{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.pc b{font-family:Bounded,sans-serif;font-weight:600;font-size:16px;line-height:1.2;text-transform:uppercase;text-wrap:balance}
+.pc small{font-size:14px;opacity:.85}
+.pc-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:6px;height:40px;padding:0 14px 0 16px;background:var(--cream);color:var(--navy);font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background .25s}
+.pc-btn .arrow{width:26px;height:9px;stroke:var(--navy);transition:transform .3s}
+.pc:hover{border-color:var(--cream)}
+.pc:hover .pc-btn{background:var(--coral)}
+.pc:hover .pc-btn .arrow{transform:translateX(4px)}
+@media (min-width:900px){.pc{grid-column:1;grid-row:5;margin:0}.pc img{width:110px}.pc b{font-size:18px}}
+@media (max-width:899px){
+  .shot img{height:max(170px,calc(100svh - 72px - var(--h1,15vw) * 1.46 - 392px))}
+  .pc{margin-top:14px;gap:14px;padding:10px}
+  .pc img{width:84px}
+  .pc>span{gap:5px;padding:2px 0 0;min-width:0}
+  .pc i{font-size:11px}
+  .pc b{font-size:15px}
+  .pc small{font-size:13px}
+  .pc-x{display:none}
+  .pc-btn{align-self:stretch;justify-content:space-between;gap:8px;height:36px;margin-top:auto;padding:0 12px;font-size:10.5px;white-space:nowrap}
+  .pc-btn .arrow{width:22px}
+}
+/* low laptop screens: a more compact postcard so it never touches the badge */
+@media (min-width:900px) and (max-height:800px){
+  .hero .lead{padding-top:24px}
+  .ybs{margin-top:20px}
+  .pc{margin-top:18px;padding:10px;gap:14px}
+  .pc img{width:72px}
+  .pc>span{gap:4px}
+  .pc b{font-size:15px}
+  .pc-x{display:none}
+  .pc-btn{height:34px;margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -363,7 +412,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
   <p class="lead">Два барнхауса на&nbsp;берегу Вори. Чан и&nbsp;баня на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. Сюда едут вдвоём на&nbsp;годовщину, семьёй на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
   <div class="ybs"><span class="ybw"><iframe class="yb" src="https://yandex.ru/sprav/widget/rating-badge/205876874361?type=award" title="Хорошее место 2026 на&nbsp;Яндекс Картах" frameborder="0"></iframe></span><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button></div>
-  <a class="next" id="near" href="#dates"><span><small>ближайшие свободные выходные</small><b>смотреть даты</b></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a>
+  <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в RiverBank</i><b>Готовы сбежать в зимнюю сказку?</b><small id="pc-d"></small><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
 </section>
 
 <section class="dates" id="dates">
@@ -428,7 +477,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
     <div class="i-meet">
       <h3>когда приедете</h3>
-      <p><em>Стараемся, чтобы&nbsp;вы&nbsp;чувствовали себя как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></em> Вас встретят, всё покажут, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
+      <p><em>Стараемся, чтобы&nbsp;вы&nbsp;чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></em> Вас встретят, всё покажут, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
       <p class="occ">К&nbsp;нам приезжают на&nbsp;день рождения, молодожёны и&nbsp;пары, на&nbsp;гендер-пати, семьями и&nbsp;компаниями друзей</p>
     </div>
   </div>
@@ -507,7 +556,7 @@ const months = ['январь','февраль','март','апрель','ма�
 const gen = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const wd = ['вс','пн','вт','ср','чт','пт','сб'];
 const busy = [['2026-12-04','2026-12-05','2026-12-12','2026-12-13','2026-12-19','2026-12-30','2026-12-31','2027-01-01','2027-01-02'],
-              ['2026-12-05','2026-12-06','2026-12-13','2026-12-26','2026-12-31','2027-01-04','2027-01-05']];
+              ['2026-12-05','2026-12-06','2026-12-13','2026-12-26','2026-12-31','2027-01-01','2027-01-04','2027-01-05']];
 const price = d => [9000,9000,9000,9000,9000,10000,12000][d.getDay()];
 const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const money = n => n.toLocaleString('ru-RU');
@@ -568,19 +617,42 @@ document.getElementById('prev').onclick = () => { view.setMonth(view.getMonth()-
 document.getElementById('next').onclick = () => { view.setMonth(view.getMonth()+1); render(); };
 guests.onchange = summary;
 
-/* nearest weekend (Friday and Saturday nights) that is free in either house */
+/* the line under the badge is a small advert that follows the season: a reason to come and the nearest free
+   dates for it (two nights in either house); a click picks those dates in the calendar.
+   Outside the holidays it offers the nearest free weekend. Holiday windows are rough, to be checked with the owners */
 (function(){
-  for(let i=0;i<180;i++){
-    const fri = plus(today, i); if(fri.getDay() !== 5) continue;
-    for(const h of [0,1]) if(free(h, fri, plus(fri,2))){
-      const link = document.getElementById('near');
-      link.querySelector('small').textContent = `свободные выходные · ${money(price(fri) + price(plus(fri,1)))} ₽`;
-      link.querySelector('b').textContent = span(fri, plus(fri,2));
-      link.onclick = () => { house = h; a = fri; b = plus(fri,2); view = new Date(fri.getFullYear(), fri.getMonth(), 1); render(); };
-      return;
+  const Y = today.getFullYear(), D = (m, d, y = Y) => new Date(y, m-1, d);
+  const ny = today.getMonth() === 11 ? Y + 1 : Y;
+  const offers = [
+    {show:[D(12,1,ny-1), D(1,8,ny)], look:[D(12,29,ny-1), D(1,8,ny)], call:'успейте на новогодние праздники'},
+    {show:[D(1,20), D(2,14)], look:[D(2,13), D(2,15)], call:'14 февраля вдвоём у реки'},
+    {show:[D(2,15), D(3,8)], look:[D(3,6), D(3,9)], call:'8 марта за городом'},
+    {show:[D(4,1), D(5,11)], look:[D(5,1), D(5,11)], call:'майские праздники у реки'},
+    {show:[D(5,12), D(8,31)], look:null, call:'летние выходные у реки'},
+  ];
+  const fits = (from, to, test) => {
+    for(let d = new Date(from); d <= to; d = plus(d,1)){
+      if(d < today || (test && !test(d))) continue;
+      for(const h of [0,1]) if(free(h, d, plus(d,2))) return [h, d];
     }
+  };
+  let call = 'ближайшие свободные выходные', hit;
+  for(const o of offers){
+    if(today < o.show[0] || today > o.show[1]) continue;
+    hit = o.look ? fits(o.look[0], o.look[1]) : fits(today, plus(today,90), d => d.getDay() === 5);
+    if(hit){ call = o.call; break; }
   }
+  if(!hit) hit = fits(today, plus(today,180), d => d.getDay() === 5);
+  if(!hit) return;
+  const [h, d] = hit, e = plus(d,2), link = document.getElementById('near');
+  const pick = () => { house = h; a = d; b = e; view = new Date(d.getFullYear(), d.getMonth(), 1); render(); };
+  window.RB = {h, d, e, call, pick};
+  if(!link) return;
+  link.querySelector('small').textContent = call;
+  link.querySelector('b').textContent = span(d, e);
+  link.onclick = pick;
 })();
+if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + '<span class="pc-x"> — гирлянды уже горят</span>'; document.getElementById('pc').onclick = RB.pick; }
 render();
 </script>
 <script src="anim.js"></script>

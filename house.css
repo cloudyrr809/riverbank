@@ -325,3 +325,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 }
 /* smile after «как дома»: system colour emoji, a little smaller than the text */
 .emo{display:inline-block;width:auto;height:1.1em;vertical-align:-.2em}
+
+/* even lines everywhere: short paragraphs are balanced, long ones avoid a lonely last word; the smiley never wraps alone */
+p,li,dd,blockquote{text-wrap:pretty}
+.lead,.note,.grp p,.cell p,.info p,.txt p,.faq p,.h-hero .lead{text-wrap:balance}
+.nw{white-space:nowrap}
