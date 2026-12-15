@@ -120,7 +120,9 @@
       } else if (n.nodeType === 1 && !n.classList.contains('rw')) wrap(n);
     }
   }
-  for (const el of document.querySelectorAll('section h2, .cell .big, .head .hook, .info .lead, .f-l p')) {
+  // computer only: on a phone the words cut into pieces wrapped differently on iPhone and the text jumped
+  // from three lines to two while you read (and the rule is: nothing moves on a phone when you scroll)
+  for (const el of fine ? document.querySelectorAll('section h2, .cell .big, .head .hook, .info .lead, .f-l p') : []) {
     // headings already in view when the page opens are shown as they are
     if (el.getBoundingClientRect().top < innerHeight) continue;
     wrap(el); wait.add(el); io.observe(el);

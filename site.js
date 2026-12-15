@@ -32,16 +32,26 @@ document.querySelectorAll('.in').forEach(box => {
     if(mouse) el.addEventListener('pointerenter', () => show(k));
   }));
   if(!calm) tabs.forEach(li => li.querySelector('.bar').addEventListener('animationend', () => show(cur + 1)));
-  /* a finger swipe across the photos goes to the next or previous room; up-down swipes still scroll the page */
-  const acc = box.querySelector('.acc'); let x0 = null, y0 = 0;
-  acc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  /* a finger swipe across the photos goes to the next or previous room. The first ~10px decide the direction:
+     sideways — only the photos react, the page is held still until the finger lifts; up-down — the page scrolls
+     as usual and the photos stay */
+  const acc = box.querySelector('.acc'); let x0 = null, y0 = 0, axis = '', swiped = false;
+  acc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; axis = ''; }, {passive: true});
+  acc.addEventListener('touchmove', e => {
+    if(x0 === null) return;
+    const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if(!axis && Math.hypot(dx, dy) > 10) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if(axis === 'x' && e.cancelable) e.preventDefault();
+  }, {passive: false});
   acc.addEventListener('touchend', e => {
     if(x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); }
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if(axis === 'x' && Math.abs(dx) > 40) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); }
   });
-  let swiped = false;
+  acc.addEventListener('touchcancel', () => { x0 = null; });
+  // the tap that ends a swipe must not also open the photo under the finger
   acc.addEventListener('click', e => { if(swiped) { e.stopPropagation(); swiped = false; } }, true);
+
   /* waits only when the whole block is off screen, not while you read the text under the photos */
   new IntersectionObserver(([e]) => box.classList.toggle('hold', !e.isIntersecting), {threshold: 0}).observe(box);
 });
