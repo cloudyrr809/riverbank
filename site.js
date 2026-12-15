@@ -32,6 +32,16 @@ document.querySelectorAll('.in').forEach(box => {
     if(mouse) el.addEventListener('pointerenter', () => show(k));
   }));
   if(!calm) tabs.forEach(li => li.querySelector('.bar').addEventListener('animationend', () => show(cur + 1)));
+  /* a finger swipe across the photos goes to the next or previous room; up-down swipes still scroll the page */
+  const acc = box.querySelector('.acc'); let x0 = null, y0 = 0;
+  acc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  acc.addEventListener('touchend', e => {
+    if(x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); }
+  });
+  let swiped = false;
+  acc.addEventListener('click', e => { if(swiped) { e.stopPropagation(); swiped = false; } }, true);
   /* waits only when the whole block is off screen, not while you read the text under the photos */
   new IntersectionObserver(([e]) => box.classList.toggle('hold', !e.isIntersecting), {threshold: 0}).observe(box);
 });
@@ -66,3 +76,7 @@ const setBar = () => {
 };
 setBar(); addEventListener('resize', setBar); addEventListener('load', setBar);
 document.fonts && document.fonts.ready.then(setBar);
+
+/* the small logo in the menu line shows once the big one has scrolled out of sight (computer) */
+(() => { const top = document.querySelector('.top'), big = top && top.querySelector('.brand');
+  if(big) new IntersectionObserver(([e]) => top.classList.toggle('stuck', !e.isIntersecting), {threshold: 0, rootMargin: '-10px 0px 0px 0px'}).observe(big); })();
