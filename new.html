@@ -505,7 +505,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 @media (min-width:900px){.dates.picked .c-price{display:none}.dates.picked .c-book{grid-row:2/4}.dates .c-book{display:flex;flex-direction:column}.dates .act{margin-top:auto;padding-top:18px}}
 /* touch screens: the hero is still covered by the page like a sheet (the browser does that itself, smoothly),
    but it no longer drifts up — that drift was set by the script a moment behind the finger and made it shake */
-@media (hover:none){.hero{position:relative;transform:none;will-change:auto}.hero::after{display:none}}
+@media (hover:none){.hero{transform:none;will-change:auto}.hero::after{display:none}}   /* phones: the hero stays sticky (pure CSS, the browser does it), the next block slides over it; nothing is moved or darkened by the script */
 /* phone: the first screen reaches the bottom of the window as it is when the page opens (svh — the window with
    the browser bars shown). Not dvh: dvh changes while you scroll, as the bars fold away, and the photo jumped */
 @media (max-width:899px){
@@ -924,7 +924,7 @@ tg.onclick = () => {
 if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + ''; document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
 render();
 </script>
-<script src="anim.js?v=1ab12279"></script>
+<script src="anim.js?v=85636bb7"></script>
 <script src="even.js?v=e86bb2f4"></script>
 </body>
 </html>

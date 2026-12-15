@@ -15,11 +15,14 @@
   .drift{will-change:transform;backface-visibility:hidden}`;
   document.head.append(css);
 
-  /* 1. smooth scroll with the mouse wheel */
-  /* a computer is anything with a mouse or a touchpad (it can hover). A laptop with a touch screen still counts as
-     a computer: asking for the main pointer (pointer:fine) called such laptops phones and took the motion away */
-  const fine = matchMedia('(hover:hover)').matches;
-  let target = scrollY, current = scrollY, running = false, last = 0, ours = false;
+  /* 1. smooth scroll with the mouse wheel, done the way Lenis (the library domekwbrzozach.pl uses) does it:
+     the wheel only moves a target; every frame the page moves a share of the way there (lerp 0.1 at 60 fps,
+     the same share at any screen rate), and the photos are moved in that same frame, right after the page,
+     so nothing lags a frame behind. A wheel the browser will not let us take over (not cancelable) is left
+     to the browser whole, so the page never moves twice */
+  const fine = matchMedia('(hover:hover)').matches;   // mouse or touchpad; a touch-screen laptop counts too
+  const LERP = 0.1, LINE = 100 / 6;
+  let target = scrollY, animated = scrollY, running = false, last = 0;
   const max = () => document.documentElement.scrollHeight - innerHeight;
   // a wheel over something that scrolls by itself (a list, a carousel) is left to it
   function inner(el) {
@@ -29,21 +32,23 @@
     }
     return false;
   }
-  function step(t) {
-    const dt = last ? Math.min(64, t - last) : 16; last = t;
-    current += (target - current) * (1 - Math.exp(-dt / 110));      // eases out: fast at first, soft at the end
-    if (Math.abs(target - current) < 0.4) current = target;
-    ours = true; window.scrollTo({ top: current, behavior: 'instant' });
-    if (current !== target) requestAnimationFrame(step); else { running = false; last = 0; }
+  function frame(t) {
+    const dt = last ? Math.min(0.1, (t - last) / 1000) : 1 / 60; last = t;
+    animated += (target - animated) * (1 - Math.exp(-LERP * 60 * dt));
+    if (Math.abs(target - animated) < 0.5) animated = target;
+    window.scrollTo(0, animated);
+    drift();
+    if (animated !== target) requestAnimationFrame(frame); else { running = false; last = 0; }
   }
   if (fine) {
+    document.documentElement.style.scrollBehavior = 'auto';
     addEventListener('wheel', e => {
-      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || inner(e.target)) return;
+      if (!e.cancelable || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || inner(e.target)) return;
       e.preventDefault();
-      const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
-      if (!running) target = current = scrollY;
+      const d = e.deltaY * (e.deltaMode === 1 ? LINE : e.deltaMode === 2 ? innerHeight : 1);
+      if (!running) target = animated = scrollY;
       target = Math.max(0, Math.min(max(), target + d));
-      if (!running) { running = true; requestAnimationFrame(step); }
+      if (!running) { running = true; requestAnimationFrame(frame); }
     }, { passive: false });
   }
 
@@ -117,8 +122,8 @@
 
   // updated in the same frame as the scroll itself, so nothing trails behind by a frame (that was the jitter)
   addEventListener('scroll', () => {
-    if (!ours) target = current = scrollY;        // keys, the scroll bar, a link: follow them
-    ours = false;
+    // the page is where the glide put it: fine. Anywhere else: keys, the scroll bar, a link moved it, so follow
+    if (Math.abs(scrollY - animated) > 2) { target = animated = scrollY; running = false; last = 0; }
     drift();
     for (const el of wait) if (el.getBoundingClientRect().bottom < 0) show(el);
   }, { passive: true });
