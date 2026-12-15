@@ -189,6 +189,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 .i-meet h3{font-size:19px;margin-bottom:14px}
 .i-meet p{font-size:24px;line-height:1.35;max-width:26ch}
 .i-meet em{font-style:normal;color:var(--navy)}
+.i-meet p{text-wrap:pretty}   /* the last line never holds one lonely word */
 .i-meet p.occ{margin-top:18px;font-size:17px;line-height:1.45;max-width:40ch}
 
 @media (min-width:900px){
@@ -504,7 +505,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 @media (min-width:900px){.dates.picked .c-price{display:none}.dates.picked .c-book{grid-row:2/4}.dates .c-book{display:flex;flex-direction:column}.dates .act{margin-top:auto;padding-top:18px}}
 /* touch screens: the hero is still covered by the page like a sheet (the browser does that itself, smoothly),
    but it no longer drifts up — that drift was set by the script a moment behind the finger and made it shake */
-@media (pointer:coarse){.hero{position:relative;transform:none;will-change:auto}.hero::after{display:none}}
+@media (hover:none){.hero{position:relative;transform:none;will-change:auto}.hero::after{display:none}}
 /* phone: the first screen reaches the bottom of the window as it is when the page opens (svh — the window with
    the browser bars shown). Not dvh: dvh changes while you scroll, as the bars fold away, and the photo jumped */
 @media (max-width:899px){
@@ -567,7 +568,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .about .sheet{grid-template-rows:auto minmax(600px,auto) minmax(500px,auto) auto auto}
   .i-meet{display:block;padding:56px 32px 64px}
   .i-meet h3{margin:0 0 16px}
-  .i-meet p{max-width:none}
+  .i-meet p{max-width:none;text-wrap:balance}
 }
 @media (min-width:900px) and (max-width:1199px){.i-bath p{font-size:16px}}
 /* phone: big photos, less text — kitchen almost a full screen, the tub and the fire full width, short texts */
@@ -584,19 +585,6 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .i-river{grid-column:1/-1;grid-row:7}
   .i-meet{grid-row:8}
   .i-bank img{object-position:45% 70%}
-}
-/* touch screens: the same drift as on the computer — photos lag behind the page inside their frames, headings
-   float a little — but run by the browser itself (scroll-driven CSS animation), never by a script, so it cannot
-   trail the finger and shake. The timeline is the frame's own pass through the window (a frame that clips its
-   photo counts as a scroll box of its own, so the photo cannot use view() directly). Browsers that do not know it simply show still photos */
-@keyframes rb-drift{from{transform:translate3d(0,-12%,0)}to{transform:translate3d(0,0,0)}}
-@keyframes rb-float{from{transform:translate3d(0,14px,0)}to{transform:translate3d(0,-14px,0)}}
-@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .sheet .pic,.ph{view-timeline:--pic block}
-    .sheet .pic img,.ph img{bottom:auto;height:114%;animation:rb-drift linear both;animation-timeline:--pic}
-    section h2{animation:rb-float linear both;animation-timeline:view()}
-  }
 }
 </style>
 </head>
@@ -704,8 +692,8 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
     </div>
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
     <div class="i-meet">
-      <h3>когда приедете</h3>
-      <p><em>Стараемся, чтобы&nbsp;вы чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></em> Вас встретят, всё покажут, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
+      <h3>ждём в&nbsp;гости</h3>
+      <p><em>Стараемся, чтобы&nbsp;вы чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></em> Встретим, всё покажем, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
     </div>
   </div>
 </section>
@@ -936,7 +924,7 @@ tg.onclick = () => {
 if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + ''; document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
 render();
 </script>
-<script src="anim.js?v=5bfdf4c9"></script>
+<script src="anim.js?v=1ab12279"></script>
 <script src="even.js?v=e86bb2f4"></script>
 </body>
 </html>

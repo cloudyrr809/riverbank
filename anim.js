@@ -16,7 +16,9 @@
   document.head.append(css);
 
   /* 1. smooth scroll with the mouse wheel */
-  const fine = matchMedia('(pointer:fine)').matches;
+  /* a computer is anything with a mouse or a touchpad (it can hover). A laptop with a touch screen still counts as
+     a computer: asking for the main pointer (pointer:fine) called such laptops phones and took the motion away */
+  const fine = matchMedia('(hover:hover)').matches;
   let target = scrollY, current = scrollY, running = false, last = 0, ours = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
   // a wheel over something that scrolls by itself (a list, a carousel) is left to it

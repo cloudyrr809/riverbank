@@ -349,16 +349,3 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .tabs button{padding:13px 16px}
   .ph,.ph.w{aspect-ratio:auto;height:min(118vw,52svh)}
 }
-/* touch screens: the same drift as on the computer — photos lag behind the page inside their frames, headings
-   float a little — but run by the browser itself (scroll-driven CSS animation), never by a script, so it cannot
-   trail the finger and shake. The timeline is the frame's own pass through the window (a frame that clips its
-   photo counts as a scroll box of its own, so the photo cannot use view() directly). Browsers that do not know it simply show still photos */
-@keyframes rb-drift{from{transform:translate3d(0,-12%,0)}to{transform:translate3d(0,0,0)}}
-@keyframes rb-float{from{transform:translate3d(0,14px,0)}to{transform:translate3d(0,-14px,0)}}
-@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .sheet .pic,.ph{view-timeline:--pic block}
-    .sheet .pic img,.ph img{bottom:auto;height:114%;animation:rb-drift linear both;animation-timeline:--pic}
-    section h2{animation:rb-float linear both;animation-timeline:view()}
-  }
-}
