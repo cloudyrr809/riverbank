@@ -498,4 +498,11 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 
 /* labels on the navy cards («у дома», «во дворе», «на террасе»): the same muted label as «доставка еды» on the
    green card — 11px, 60% — but light, because dark on navy cannot be read */
-.blk.dark .cell:not(.sage) h3,.blk.dark .cell:not(.sage) .note b{font-size:11px;letter-spacing:normal;color:var(--cream);opacity:.6}
+.blk.dark .cell:not(.sage) h3,.blk.dark .cell:not(.sage) .note b{color:var(--cream);opacity:.6}
+
+/* one size per role across both houses. Every cell label («у дома», «вечером», «баня, минимум», «на террасе»,
+   «доставка еды») is 12px; on the navy cards they stay light at 60%. Text in «цены и даты» is the cell text size */
+.cell h3,.cell .note b{font-size:12px;letter-spacing:.02em}
+.book p,.book dl div,.book a{font-size:19px}
+@media (min-width:900px){ .book p,.book dl div,.book a{font-size:clamp(17px,1.25vw,21px)} }
+@media (max-width:899px){ .book p,.book dl div,.book a{font-size:16px} }
