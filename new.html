@@ -596,6 +596,15 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 .top{position:sticky;top:calc(var(--hide,0px) * -1);background:var(--cream)}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
 html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
+/* the header that stays on screen stands apart from the page: a firm line and a soft shadow under it (no blur, no
+   see-through). Computer: the menu line is centred in its strip, equal air above and below the words and the button */
+.top::after{height:1px;background:rgba(29,57,120,.35)}
+.top{box-shadow:0 8px 24px rgba(29,57,120,.10)}
+@media (min-width:900px){
+  .menu,.menu.open{padding:9px 0}
+  .menu>ul{align-items:center}
+  .menu .contact{margin-top:0}
+}
 /* phone: big photos, less text — kitchen almost a full screen, the tub and the fire full width, short texts */
 .about .txt p.on-ph{display:none}
 @media (max-width:899px){
@@ -643,6 +652,9 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 </dialog>
 
 <main>
+<!-- the first screen sticks only while the calendar slides over it, then both scroll away together: a hero stuck
+     under the whole page showed through on iPhone wherever the next block was not drawn yet -->
+<div class="stage">
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
   <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
@@ -687,6 +699,7 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
     <figure class="c-pic pic"><img src="web/v2/yard.jpg" alt="Костровая чаша на снегу, за берёзами оба дома с гирляндами" loading="lazy"></figure>
   </div>
 </section>
+</div>
 
 <section class="about" id="about">
   <div class="sheet">

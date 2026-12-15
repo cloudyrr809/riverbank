@@ -40,16 +40,18 @@ document.querySelectorAll('.in').forEach(box => {
 const ttl = document.querySelector('.ttl .main');
 const fitTitle = () => {
   if(!ttl) return;
-  /* both houses get the size that makes house 1's headline fill the width, so the page doesn't jump when switching */
+  // like the main page, the headline fills the width: one line on a computer, two big lines on a phone, sized by
+  // this page's own widest line (measured, not counted in letters)
+  const ls = [...ttl.querySelectorAll('.l')].map(l => l.textContent);
   const ref = ttl.cloneNode();
-  // the longer of the two headlines: one line on a computer, two big lines on a phone (sized by the longer line)
-  ref.textContent = innerWidth < 900 ? 'и\u00a0гамаком' : 'с\u00a0чаном и\u00a0гамаком';
   ref.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;--fit:100px';
   ttl.parentElement.append(ref);
-  const cs = getComputedStyle(ttl.parentElement), w = ttl.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  // set on the whole first screen: the photo uses it too, to slide up under half of the headline
-  ttl.closest('.h-hero').style.setProperty('--fit', 100 * w / ref.scrollWidth + 'px');
+  let widest = 0;
+  for (const t of innerWidth < 900 ? ls : [ls.join(' ')]) { ref.textContent = t; widest = Math.max(widest, ref.scrollWidth); }
   ref.remove();
+  const cs = getComputedStyle(ttl.parentElement), w = ttl.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  // set on the whole first screen: the photo uses it too, to slide up under a fifth of the headline
+  ttl.closest('.h-hero').style.setProperty('--fit', 100 * w / widest + 'px');
 };
 fitTitle();
 addEventListener('resize', fitTitle);

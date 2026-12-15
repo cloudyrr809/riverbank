@@ -395,3 +395,31 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
   .deal{border:0}
   .h-hero .go{min-height:64px}
 }
+
+.h-hero .more{display:none}
+/* first screen, round 2: the headline only just touches the photo (a fifth of a line, as on the main page), and on
+   a computer the photo keeps the same 15px from the window edge as the photo on the main page, mirrored */
+@media (max-width:899px){.h-hero figure{margin-top:calc(var(--fit,40px) * -.2)}}
+@media (min-width:900px){
+  .h-hero figure{margin:calc(var(--fit,100px) * -.2) 0 0 calc(15px - var(--pad))}
+  .deal{display:flex;flex-direction:column;gap:12px}
+  .h-hero .more{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:0 22px;border:1px solid rgba(245,241,232,.4);font-family:Bounded,sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transition:border-color .2s}
+  .h-hero .more .arrow{stroke:var(--cream)}
+  .h-hero .more:hover{border-color:var(--cream)}
+}
+/* computer, block heads («в доме» and the rest): heading on the left edge, its text mirrored on the right edge, both
+   centred on one middle line (the text used to hang lower than the heading); a little more air above and below */
+@media (min-width:900px){
+  .head{align-items:center;padding:44px 32px 40px}
+  .head .hook{line-height:1.45}
+}
+
+/* the header that stays on screen stands apart from the page: a firm line and a soft shadow under it (no blur, no
+   see-through). Computer: the menu line is centred in its strip, equal air above and below the words and the button */
+.top::after{height:1px;background:rgba(29,57,120,.35)}
+.top{box-shadow:0 8px 24px rgba(29,57,120,.10)}
+@media (min-width:900px){
+  .menu,.menu.open{padding:9px 0}
+  .menu>ul{align-items:center}
+  .menu .contact{margin-top:0}
+}
