@@ -657,6 +657,12 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 .menu .sub-btn::after{content:"";width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .menu .sub.open .sub-btn::after{content:"";transform:translateY(2px) rotate(-135deg)}
 @media (min-width:900px){ .menu .sub-btn::after,.menu .sub.open .sub-btn::after{content:none} }
+
+/* phone: the header never comes off the top. Two causes on an iPhone: the page «bounces» past its top edge on a fast
+   flick and drags the sticky header down with it (overscroll-behavior stops the bounce), and overflow-x:hidden on
+   body can make Safari treat body as its own scroll box, which loosens sticky; clip cuts the overflow without that */
+html,body{overscroll-behavior-y:none}
+body{overflow-x:clip}
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -787,20 +793,20 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
 <section class="faq-s" id="faq" aria-labelledby="faq-h">
   <div class="f-l">
     <h2 id="faq-h">частые <em>вопросы</em></h2>
-    <p>Не&nbsp;нашли ответ? Напишите <span class="nw">в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a>,</span> отвечу</p>
+    <p>Не&nbsp;нашли ответ? Напишите или&nbsp;позвоните, отвечу</p>
   </div>
   <div class="faq">
-      <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Почти ничем: оба по&nbsp;50&nbsp;м², до&nbsp;четырёх гостей, у&nbsp;каждого свой&nbsp;двор с&nbsp;чаном, беседкой и&nbsp;костровой зоной. Разница одна. У <a href="house-1.html">барнхауса 1</a> есть русская баня на&nbsp;дровах, у <a href="house-2.html">барнхауса 2</a> гамак под&nbsp;берёзой. Хотите баню, берите первый</p></details>
-      <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Посмотрите свободные даты в <a href="#dates">календаре</a> и&nbsp;напишите мне в <a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a> или&nbsp;позвоните. Я подтвержу даты и&nbsp;пришлю реквизиты для&nbsp;предоплаты, после неё дом ваш</p></details>
-      <details><summary><span>Сколько стоит ночь?</span><i aria-hidden="true"></i></summary><p>За&nbsp;весь дом на&nbsp;двоих: с&nbsp;воскресенья по&nbsp;четверг 9&nbsp;000 ₽, в&nbsp;пятницу 10&nbsp;000 ₽, в&nbsp;субботу 12&nbsp;000 ₽. Третий и&nbsp;четвёртый гость по&nbsp;1 500 ₽. Бельё, полотенца, Wi‑Fi, чай и&nbsp;кофе уже&nbsp;в&nbsp;цене, чан и&nbsp;баня оплачиваются отдельно</p></details>
-      <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом до&nbsp;или&nbsp;после вас свободен, с&nbsp;радостью пущу раньше или&nbsp;отпущу позже, просто спросите</p></details>
-      <details><summary><span>Можно с&nbsp;детьми?</span><i aria-hidden="true"></i></summary><p>Конечно. Ребёнок без&nbsp;отдельного спального места живёт бесплатно</p></details>
-      <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, приезжайте вместе. Только напишите заранее, кто с&nbsp;вами едет</p></details>
-      <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, здесь отмечают дни рождения, годовщины и <span class="nw">гендер-пати</span>. Могу украсить чан розами и&nbsp;свечами за&nbsp;2&nbsp;000 ₽. После 23:00 прошу потише, вокруг соседи</p></details>
+      <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Баня есть только у&nbsp;<a href="house-1.html">первого дома</a>. Остальное одинаково: 50&nbsp;м², до&nbsp;четырёх гостей, свой&nbsp;чан, беседка и&nbsp;костёр</p></details>
+      <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите мне. Пришлю реквизиты для&nbsp;предоплаты домика</p></details>
+      <details><summary><span>Сколько стоят сутки?</span><i aria-hidden="true"></i></summary><p>Вс–чт 9&nbsp;000 ₽, пятница 10&nbsp;000 ₽, суббота 12&nbsp;000 ₽ за&nbsp;весь домик. Чан и&nbsp;баня оплачиваются отдельно</p></details>
+      <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом свободен, можно приехать раньше или&nbsp;уехать позже, уточните заранее</p></details>
+      <details><summary><span>Дети живут бесплатно?</span><i aria-hidden="true"></i></summary><p>Да, если&nbsp;ребёнку не&nbsp;нужно отдельное спальное место</p></details>
+      <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, только предупредите заранее</p></details>
+      <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, у&nbsp;нас отмечают дни рождения, годовщины и <span class="nw">гендер-пати</span>. Украшаем чан розами и&nbsp;свечами за&nbsp;2&nbsp;000 ₽. После 23:00 шуметь нельзя</p></details>
       <details><summary><span>Что&nbsp;с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите с&nbsp;собой или&nbsp;закажите: сюда возят СберМаркет, Додо Пицца, Delivery и&nbsp;Яндекс Еда</p></details>
-      <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря прямо у&nbsp;домов, летом можно взять байдарку за&nbsp;2&nbsp;000 ₽. Вечером костёр в&nbsp;своём дворе, зимой горячий чан на&nbsp;снегу</p></details>
-      <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ. Около&nbsp;часа от&nbsp;МКАД по&nbsp;Ярославскому шоссе, если&nbsp;без&nbsp;пробок. Машину оставите прямо у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
-      <details><summary><span>А&nbsp;если&nbsp;планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите мне как&nbsp;можно раньше, постараюсь перенести даты. Условия возврата предоплаты расскажу при&nbsp;брони</p></details>
+      <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря прямо у&nbsp;домов, летом можно взять байдарку за&nbsp;2&nbsp;000 ₽. Вечером костёр в&nbsp;своём дворе, зимой горячий чан под&nbsp;открытым небом</p></details>
+      <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ, 35&nbsp;км от&nbsp;МКАД по&nbsp;Ярославскому шоссе. Машину оставите прямо у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
+      <details><summary><span>А&nbsp;если&nbsp;планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите как&nbsp;можно раньше, постараюсь перенести даты. Про&nbsp;возврат предоплаты расскажу при&nbsp;брони</p></details>
   </div>
 </section>
 </main>

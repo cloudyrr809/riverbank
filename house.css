@@ -531,3 +531,9 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 .menu .sub-btn::after{content:"";width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .menu .sub.open .sub-btn::after{content:"";transform:translateY(2px) rotate(-135deg)}
 @media (min-width:900px){ .menu .sub-btn::after,.menu .sub.open .sub-btn::after{content:none} }
+
+/* phone: the header never comes off the top. Two causes on an iPhone: the page «bounces» past its top edge on a fast
+   flick and drags the sticky header down with it (overscroll-behavior stops the bounce), and overflow-x:hidden on
+   body can make Safari treat body as its own scroll box, which loosens sticky; clip cuts the overflow without that */
+html,body{overscroll-behavior-y:none}
+body{overflow-x:clip}
