@@ -166,8 +166,9 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .lead2{font-size:19px;line-height:1.45;max-width:30ch;margin-top:16px}
 .txt{display:flex;flex-direction:column;padding:22px var(--pad) 24px}
 .txt p{font-size:16px}
-.txt .note{margin-top:auto;padding-top:18px;font-size:14px}
-.txt .note b{font-family:Bounded,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;margin-right:6px}
+.txt .note{margin-top:auto;padding-top:18px}
+/* the note label («терраса», «цены», «весной») is the same size as the cell heading («в доме»), its text the same as the cell text: equal parts, equal sizes */
+.txt .note b{font-family:Bounded,sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin-right:6px}
 /* colour after the calendar: «о нас» in coral like «даты», a coral marker under the view in the large lead,
    the bath cell in coral, and one large fact per text cell */
 mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;background:linear-gradient(transparent 30%,var(--mk) 30%,var(--mk) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -504,10 +505,10 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 /* touch screens: the hero is still covered by the page like a sheet (the browser does that itself, smoothly),
    but it no longer drifts up — that drift was set by the script a moment behind the finger and made it shake */
 @media (pointer:coarse){.hero{position:relative;transform:none;will-change:auto}.hero::after{display:none}}
-/* phone: the first screen always reaches the bottom of the window, also after the browser bars fold away
-   (dvh follows them); the extra room goes into the gap between the text and the buttons */
+/* phone: the first screen reaches the bottom of the window as it is when the page opens (svh — the window with
+   the browser bars shown). Not dvh: dvh changes while you scroll, as the bars fold away, and the photo jumped */
 @media (max-width:899px){
-  .hero{min-height:calc(100dvh - var(--top,72px))}
+  .hero{min-height:calc(100svh - var(--top,72px))}
   .hero .shot{flex:1 0 auto}
   .hero .shot picture{position:relative;display:block;flex:1 0 auto;min-height:var(--shotH,300px)}
   .hero .shot img{position:absolute;inset:0;width:100%;height:100%}
@@ -526,14 +527,30 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .txt p{font-size:15px;line-height:1.5}
   .txt h3{margin-bottom:6px}
   .txt .big{margin:0 0 8px;font-size:34px;line-height:1}
-  .txt .note{padding-top:14px;font-size:13px}
-  .i-steam,.i-sauna{height:170px}
-  .i-river{grid-column:1/-1;min-height:0}
-  .i-bank{grid-column:1/-1;height:min(56vw,32svh)}
+  .txt .note{padding-top:14px}
   .i-meet{padding:28px var(--pad) 30px}
   .i-meet h3{font-size:16px;margin-bottom:10px}
   .i-meet p{font-size:19px;line-height:1.4}
   .i-meet p.occ{margin-top:14px;font-size:15px}
+}
+/* phone: «о нас» keeps the woven grid of the computer instead of a stack — six columns, a zigzag:
+   kitchen photo across, the house text under it; the coral bath cell on the left (4/6) with the tub and the
+   sauna stacked on its right (2/6); mirrored below, a tall narrow fire photo on the left (2/6) and the river
+   text on the right (4/6); the green band across. Text never narrower than 4/6, so lines stay even */
+@media (max-width:899px){
+  .about .sheet{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .i-head{grid-row:1}
+  .i-inside{grid-column:1/-1;grid-row:2}
+  .i-house{grid-column:1/-1;grid-row:3}
+  .i-bath{grid-column:1/5;grid-row:4/6}
+  .i-steam{grid-column:5/7;grid-row:4;height:auto;min-height:150px}
+  .i-sauna{grid-column:5/7;grid-row:5;height:auto;min-height:150px}
+  .i-bank{grid-column:1/3;grid-row:6;height:auto;min-height:220px}
+  .i-river{grid-column:3/7;grid-row:6;min-height:0}
+  .i-meet{grid-column:1/-1;grid-row:7}
+  .i-steam img{object-position:40% 70%}
+  .i-sauna img{object-position:35% 50%}
+  .i-bank img{object-position:46% 72%}
 }
 </style>
 </head>
@@ -873,6 +890,6 @@ if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' +
 render();
 </script>
 <script src="anim.js?v=5bfdf4c9"></script>
-<script src="even.js?v=1e75e318"></script>
+<script src="even.js?v=e86bb2f4"></script>
 </body>
 </html>

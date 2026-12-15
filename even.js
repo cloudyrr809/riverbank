@@ -6,6 +6,13 @@
   const pick = () => [...document.querySelectorAll('main p, main li, main dd, main figcaption, section p, section li, section dd, section figcaption')]
     .filter(el => !el.closest('nav, dialog, .menu') && !el.querySelector('p, li, dd, ul, ol, div'));
   const lines = (el, lh) => Math.round(el.getBoundingClientRect().height / lh);
+  // the shortest line as a share of the longest (1 = all lines equal)
+  const evenness = el => {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const row = {};
+    for (const x of r.getClientRects()) { const k = Math.round(x.top); row[k] = (row[k] || 0) + x.width; }
+    const w = Object.values(row); return w.length ? Math.min(...w) / Math.max(...w) : 1;
+  };
   const fit = () => {
     for (const el of pick()) {
       el.style.maxWidth = '';
@@ -16,14 +23,17 @@
       if (!full) continue;
       const n = lines(el, lh);
       if (n < 6) continue;                       // short ones are balanced by the browser itself
+      el.style.maxWidth = ''; const plain = evenness(el);
       let lo = full * .6, hi = full;
       for (let i = 0; i < 9; i++) {
         const mid = (lo + hi) / 2;
         el.style.maxWidth = mid + 'px';
         if (lines(el, lh) > n) lo = mid; else hi = mid;
       }
+      const was = plain;
       el.style.maxWidth = Math.ceil(hi + 1) + 'px';
-      if (lines(el, lh) > n) el.style.maxWidth = '';
+      // keep the narrower width only if it really evens the lines out (a middle line can come out short)
+      if (lines(el, lh) > n || evenness(el) < was) el.style.maxWidth = '';
     }
   };
   let w = innerWidth;
