@@ -612,7 +612,9 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
   .menu{position:relative;top:auto;left:auto;right:auto}
   /* the drop-down starts right under the menu strip's line, not across it, and stands apart: a line around and the
      same soft shadow as the strip (the clip leaves room for the shadow once open) */
-  .menu .sub-list{top:63px;border:1px solid rgba(29,57,120,.35);border-top:0;box-shadow:0 14px 28px rgba(29,57,120,.14)}
+  /* one piece with the header: it starts 1px higher, over the header's bottom line, so no line between «домики» and the list */
+  .top::after{z-index:1}
+  .menu .sub-list{z-index:2;top:62px;border:1px solid rgba(29,57,120,.35);border-top:0;box-shadow:0 14px 28px rgba(29,57,120,.14)}
   .menu .sub:hover .sub-list,.menu .sub:focus-within .sub-list,.menu .sub.open .sub-list{clip-path:inset(0 -40px -40px -40px)}
 }
 /* phone: big photos, less text — kitchen almost a full screen, the tub and the fire full width, short texts */

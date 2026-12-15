@@ -431,7 +431,9 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
   .menu{position:relative;top:auto;left:auto;right:auto}
   /* the drop-down starts right under the menu strip's line, not across it, and stands apart: a line around and the
      same soft shadow as the strip (the clip leaves room for the shadow once open) */
-  .menu .sub-list{top:63px;border:1px solid rgba(29,57,120,.35);border-top:0;box-shadow:0 14px 28px rgba(29,57,120,.14)}
+  /* one piece with the header: it starts 1px higher, over the header's bottom line, so no line between «домики» and the list */
+  .top::after{z-index:1}
+  .menu .sub-list{z-index:2;top:62px;border:1px solid rgba(29,57,120,.35);border-top:0;box-shadow:0 14px 28px rgba(29,57,120,.14)}
   .menu .sub:hover .sub-list,.menu .sub:focus-within .sub-list,.menu .sub.open .sub-list{clip-path:inset(0 -40px -40px -40px)}
 }
 
@@ -446,4 +448,30 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
   .tabs b{font-family:Bounded,sans-serif;font-weight:600;font-size:min(12px,3.05vw);text-transform:none;letter-spacing:0;line-height:1.2}
   .tabs button{padding:14px 4px 14px 6px}
   .acc{touch-action:pan-y}
+}
+
+/* phone, 2026-12-15: shorter screens.
+   «в доме»: the room name and «уже в доме» are one size (they are equal parts), lists one size, less air.
+   «правила пребывания»: about one screen — tight rows, the two lists side by side.
+   Photos marked for a computer only are not shown; the fire card is just the label and «своя костровая зона» */
+.pc-only{display:inline}
+@media (max-width:899px){
+  .ph.ph-off{display:none}
+  .pc-only{display:none}
+  .fire .big{display:none}
+  .pane h3,.about .key{font-size:22px}
+  .panes{padding:18px var(--pad) 18px}
+  .about{padding:18px var(--pad) 20px}
+  .pane ul,.about .two{margin-top:8px}
+  .pane li,.about .two li{font-size:16px;padding:3px 0;grid-template-columns:22px 1fr}
+  .grp{margin-top:14px}
+  .info{margin-top:48px}
+  .info h2{font-size:28px}
+  .g-rules{margin-top:16px}
+  .g-rules div{grid-template-columns:92px 1fr;gap:10px;padding:7px 0}
+  .g-rules dt{font-size:10px}
+  .g-rules dd{font-size:15px;line-height:1.35}
+  .g-lists{grid-template-columns:1fr 1fr;column-gap:16px;gap:16px;margin-top:20px}
+  .g-lists h3{font-size:12px;padding-bottom:6px}
+  .g-lists li{padding:5px 0;font-size:14px;line-height:1.35;text-wrap:pretty}
 }
