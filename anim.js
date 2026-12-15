@@ -3,7 +3,7 @@
       and slows down softly (the same idea as the Lenis library that site uses);
    2) photos drift a little inside their frames while the page moves, so the frames feel like windows;
    3) headings rise into place line by line, once, when they first come into view.
-   Phones keep their own scroll (it is already smooth there). Nothing moves for people who asked for less motion. */
+   Phones keep their own scroll (it is already smooth there) and their photos stay still (see 2). Nothing moves for people who asked for less motion. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -50,9 +50,11 @@
      Each photo gets its own depth, so neighbours move at different speeds — that is what makes it alive.
      The extra height is cut only top and bottom, never at the sides. */
   const DEPTH = [.05, .03, .06, .04, .055, .035];              // share of the frame height the photo travels each way
-  const pics = [...document.querySelectorAll('.ph img, .pic img, .h-hero figure img')];
+  /* phones: photos stand still. A phone scrolls on its own thread and tells the page late, so a photo moved by
+     the script trails the finger, then catches up — that is the flicker and the jumps people saw there */
+  const pics = fine ? [...document.querySelectorAll('.ph img, .pic img, .h-hero figure img')] : [];
   pics.forEach((img, i) => {
-    const a = (img.closest('.h-hero') ? .04 : DEPTH[i % DEPTH.length]) * (fine ? 1 : .5);   // phones: half the travel
+    const a = img.closest('.h-hero') ? .04 : DEPTH[i % DEPTH.length];
     img.dataset.a = a;
     img.classList.add('drift');
     img.style.height = ((1 + 2 * a) * 100).toFixed(1) + '%';

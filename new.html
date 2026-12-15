@@ -490,16 +490,10 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 .act a{font-family:Bounded,sans-serif;font-weight:500;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
 .tg-note{font-size:13px;line-height:1.4}
 .tg-note:not(:empty){margin-top:10px}
-/* phone: the terms under the calendar as two rows of three cells — a small label over a big value, like a ticket */
-.c-terms{padding:6px var(--pad) 22px}
-.ct-h{font-family:Bounded,sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.ct div{padding:10px 0 11px}
-.ct div+div{padding-left:12px;border-left:1px solid var(--line)}
-.ct dt{font-size:13px;opacity:.65;margin-bottom:3px}
-.ct dd{font-family:Bounded,sans-serif;font-weight:600;font-size:17px;white-space:nowrap}
-.ct-s{border-bottom:1px solid var(--line)}
-.ct-s dd{font-size:14px;font-weight:500}
+/* phone: the terms under the calendar are three plain lines; only the check-in and check-out times are coloured */
+.c-terms{padding:8px var(--pad) 24px}
+.c-terms p{font-size:16px;line-height:1.5}
+.c-terms b{font-weight:600;color:var(--coral)}
 @media (max-width:899px){.c-price,.c-pic{display:none}.legend{padding-bottom:8px}}
 @media (min-width:900px){.c-terms{display:none}.dates .act{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* hero, phone: the badge only as wide as it needs, «выбрать даты» takes the rest */
@@ -507,6 +501,9 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 /* computer: once dates are picked, the bill (with the real prices of those nights) replaces the price table, so the
    left column — and with it the calendar — keeps its height instead of jumping */
 @media (min-width:900px){.dates.picked .c-price{display:none}.dates.picked .c-book{grid-row:2/4}.dates .c-book{display:flex;flex-direction:column}.dates .act{margin-top:auto;padding-top:18px}}
+/* touch screens: the hero is still covered by the page like a sheet (the browser does that itself, smoothly),
+   but it no longer drifts up — that drift was set by the script a moment behind the finger and made it shake */
+@media (pointer:coarse){.hero{transform:none;will-change:auto}}
 </style>
 </head>
 <body>
@@ -559,9 +556,8 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
       <div class="days" id="days"></div>
       <div class="legend"><span><i style="background:color-mix(in srgb,var(--navy) 12%,var(--cream))"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span></div>
       <div class="c-terms">
-        <p class="ct-h">цена за&nbsp;ночь, дом на&nbsp;двоих</p>
-        <dl class="ct"><div><dt>вс–чт</dt><dd>9&nbsp;000&nbsp;₽</dd></div><div><dt>пятница</dt><dd>10&nbsp;000&nbsp;₽</dd></div><div><dt>суббота</dt><dd>12&nbsp;000&nbsp;₽</dd></div></dl>
-        <dl class="ct ct-s"><div><dt>заезд</dt><dd>с&nbsp;15:00</dd></div><div><dt>выезд</dt><dd>до&nbsp;12:00</dd></div><div><dt>ещё гость</dt><dd>+1&nbsp;500&nbsp;₽</dd></div></dl>
+        <p>Ещё один гость +1500&nbsp;₽</p>
+        <p>Заезд с&nbsp;<b>15:00</b>, выезд до&nbsp;<b>12:00</b></p>
       </div>
     </div>
     <div class="c-book">
@@ -842,7 +838,7 @@ tg.onclick = () => {
 if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + ''; document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
 render();
 </script>
-<script src="anim.js"></script>
-<script src="even.js"></script>
+<script src="anim.js?v=5bfdf4c9"></script>
+<script src="even.js?v=1e75e318"></script>
 </body>
 </html>
