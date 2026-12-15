@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RiverBank — домики у&nbsp;реки</title>
 <style>
-@font-face{font-family:Bounded;src:url(fonts/bounded/Bounded-Variable.ttf);font-weight:200 900;font-display:swap}
-@font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Regular.otf");font-weight:400;font-display:swap}
-@font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Medium.otf");font-weight:500;font-display:swap}
+@font-face{font-family:Bounded;src:url(fonts/web/bounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Stetica;src:url(fonts/web/stetica-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Stetica;src:url(fonts/web/stetica-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--sage:#668F80;--deep:#14295A;--line:rgba(29,57,120,.2);--bg:var(--cream);--pad:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--navy);font:16px/1.55 Stetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -632,7 +632,40 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
   .i-meet{grid-row:8}
   .i-bank img{object-position:45% 70%}
 }
+
+/* questions: one open at a time, opening and closing slide smoothly (script below); on a phone the closed list fits one screen */
+.faq details p{overflow:hidden}
+@media (max-width:899px){
+  .faq{margin-top:16px}
+  .faq summary{padding:13px 0;font-size:16px}
+  .faq details p{font-size:15px;line-height:1.5;padding-bottom:16px}
+}
+
+/* phone menu: the «домики» list slides open instead of popping */
+@media (max-width:899px){
+  .menu .sub-list{display:block;max-height:0;overflow:hidden;transition:max-height .32s cubic-bezier(.2,.8,.2,1)}
+  .menu .sub.open .sub-list{max-height:240px}
+}
+
+/* questions: a small coral chevron instead of a plus; it turns up when the answer is open */
+.faq summary i{width:16px;height:16px}
+.faq summary i::after{display:none}
+.faq summary i::before{width:9px;height:9px;top:1px;left:3px;background:none;border-right:2px solid var(--coral);border-bottom:2px solid var(--coral);transform:rotate(45deg);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.faq details[open] summary i::before{transform:translateY(5px) rotate(-135deg)}
+
+/* phone menu «домики»: the same chevron as in the questions, instead of + and – */
+.menu .sub-btn::after{content:"";width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.menu .sub.open .sub-btn::after{content:"";transform:translateY(2px) rotate(-135deg)}
+@media (min-width:900px){ .menu .sub-btn::after,.menu .sub.open .sub-btn::after{content:none} }
 </style>
+<link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/web/stetica-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>html.fl body{opacity:0}body{transition:opacity .2s}</style>
+<script>/* the page waits for its fonts (at most 2.5 s): otherwise it first shows a stand-in font, the titles and lines are
+   laid out for it, and when the real font arrives everything re-wraps and jumps */
+(()=>{const h=document.documentElement;h.classList.add('fl');let done=0;const show=()=>{if(done++)return;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('fl')))};
+if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f))).then(show,show);setTimeout(show,2500)})()</script>
 </head>
 <body>
 <header class="top">
@@ -724,7 +757,7 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
       <h3>в&nbsp;доме</h3>
       <p class="big">4&nbsp;гостя</p>
       <p class="on-pc">50&nbsp;м², до&nbsp;четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на&nbsp;месте</p>
-      <p class="on-ph">До&nbsp;четырёх гостей. Двуспальная кровать с&nbsp;ортопедическим матрасом, кухня с&nbsp;посудой, полотенца, тапочки и&nbsp;зубные наборы уже на&nbsp;месте</p>
+      <p class="on-ph">До&nbsp;четырёх гостей. Двуспальная кровать с&nbsp;ортопедическим матрасом, кухня с&nbsp;посудой, полотенца, тапочки и&nbsp;зубные наборы уже&nbsp;на&nbsp;месте</p>
       <nav class="to" aria-label="Дома"><a href="house-1.html"><span>барнхаус 1<small>с&nbsp;баней и&nbsp;чаном</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a><a href="house-2.html"><span>барнхаус 2<small>с&nbsp;чаном и&nbsp;гамаком</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
       <p class="note"><b>терраса</b>Подвесное кресло и&nbsp;сетка-гамак прямо в&nbsp;настиле</p>
     </div>
@@ -754,19 +787,20 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 <section class="faq-s" id="faq" aria-labelledby="faq-h">
   <div class="f-l">
     <h2 id="faq-h">частые <em>вопросы</em></h2>
-    <p>Не&nbsp;нашли ответ? Напишите <span class="nw">в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a>,</span> ответим</p>
+    <p>Не&nbsp;нашли ответ? Напишите <span class="nw">в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a>,</span> отвечу</p>
   </div>
   <div class="faq">
-      <details><summary><span>Чем отличаются два дома?</span><i aria-hidden="true"></i></summary><p>Оба дома по&nbsp;50&nbsp;м², до&nbsp;четырёх гостей, у&nbsp;каждого свой&nbsp;двор, чан, беседка с&nbsp;мангалом и&nbsp;костровая чаша. Баня только у&nbsp;<a href="house-1.html">барнхауса&nbsp;1</a>. У&nbsp;<a href="house-2.html">барнхауса&nbsp;2</a> гамак под&nbsp;берёзой</p></details>
-      <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите в&nbsp;<a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a> или&nbsp;позвоните. Подтвердим даты и&nbsp;пришлём реквизиты для&nbsp;предоплаты. После неё дом ваш</p></details>
-      <details><summary><span>Сколько стоит и&nbsp;что&nbsp;входит?</span><i aria-hidden="true"></i></summary><p>Ночь за&nbsp;весь дом на&nbsp;двоих: с&nbsp;воскресенья по&nbsp;четверг 9&nbsp;000&nbsp;₽, в&nbsp;пятницу 10&nbsp;000&nbsp;₽, в&nbsp;субботу 12&nbsp;000&nbsp;₽. Третий и&nbsp;четвёртый гость по&nbsp;1500&nbsp;₽ за&nbsp;ночь. Бельё, полотенца, Wi-Fi, чай и&nbsp;кофе входят. Чан и&nbsp;баня оплачиваются отдельно</p></details>
-      <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом накануне или&nbsp;после вас свободен, время подвинем, спросите при&nbsp;брони</p></details>
-      <details><summary><span>Можно с&nbsp;детьми и&nbsp;с&nbsp;собакой?</span><i aria-hidden="true"></i></summary><p>Да. Ребёнок без&nbsp;отдельного спального места живёт бесплатно. Собаку или&nbsp;кошку берите с&nbsp;собой, только предупредите заранее</p></details>
-      <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, у&nbsp;нас отмечают дни рождения, годовщины и&nbsp;<span class="nw">гендер-пати</span>. Чан с&nbsp;розами и&nbsp;свечами подготовим за&nbsp;2&nbsp;000&nbsp;₽. После 23:00 просим потише</p></details>
-      <details><summary><span>Что&nbsp;с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите или&nbsp;закажите: доставляют Купер, Яндекс Еда, Додо Пицца</p></details>
-      <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря у&nbsp;самых домов, летом байдарка за&nbsp;2&nbsp;000&nbsp;₽. Вечером костёр в&nbsp;своём дворе, зимой чан на&nbsp;снегу</p></details>
-      <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ. Около&nbsp;часа от&nbsp;МКАД по&nbsp;Ярославскому шоссе, без&nbsp;пробок. Парковка у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
-      <details><summary><span>А&nbsp;если&nbsp;планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите как&nbsp;можно раньше. Постараемся перенести даты, условия возврата предоплаты расскажем при&nbsp;брони</p></details>
+      <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Почти ничем: оба по&nbsp;50&nbsp;м², до&nbsp;четырёх гостей, у&nbsp;каждого свой&nbsp;двор с&nbsp;чаном, беседкой и&nbsp;костровой зоной. Разница одна. У <a href="house-1.html">барнхауса 1</a> есть русская баня на&nbsp;дровах, у <a href="house-2.html">барнхауса 2</a> гамак под&nbsp;берёзой. Хотите баню, берите первый</p></details>
+      <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Посмотрите свободные даты в <a href="#dates">календаре</a> и&nbsp;напишите мне в <a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a> или&nbsp;позвоните. Я подтвержу даты и&nbsp;пришлю реквизиты для&nbsp;предоплаты, после неё дом ваш</p></details>
+      <details><summary><span>Сколько стоит ночь?</span><i aria-hidden="true"></i></summary><p>За&nbsp;весь дом на&nbsp;двоих: с&nbsp;воскресенья по&nbsp;четверг 9&nbsp;000 ₽, в&nbsp;пятницу 10&nbsp;000 ₽, в&nbsp;субботу 12&nbsp;000 ₽. Третий и&nbsp;четвёртый гость по&nbsp;1 500 ₽. Бельё, полотенца, Wi‑Fi, чай и&nbsp;кофе уже&nbsp;в&nbsp;цене, чан и&nbsp;баня оплачиваются отдельно</p></details>
+      <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом до&nbsp;или&nbsp;после вас свободен, с&nbsp;радостью пущу раньше или&nbsp;отпущу позже, просто спросите</p></details>
+      <details><summary><span>Можно с&nbsp;детьми?</span><i aria-hidden="true"></i></summary><p>Конечно. Ребёнок без&nbsp;отдельного спального места живёт бесплатно</p></details>
+      <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, приезжайте вместе. Только напишите заранее, кто с&nbsp;вами едет</p></details>
+      <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, здесь отмечают дни рождения, годовщины и <span class="nw">гендер-пати</span>. Могу украсить чан розами и&nbsp;свечами за&nbsp;2&nbsp;000 ₽. После 23:00 прошу потише, вокруг соседи</p></details>
+      <details><summary><span>Что&nbsp;с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите с&nbsp;собой или&nbsp;закажите: сюда возят СберМаркет, Додо Пицца, Delivery и&nbsp;Яндекс Еда</p></details>
+      <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря прямо у&nbsp;домов, летом можно взять байдарку за&nbsp;2&nbsp;000 ₽. Вечером костёр в&nbsp;своём дворе, зимой горячий чан на&nbsp;снегу</p></details>
+      <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ. Около&nbsp;часа от&nbsp;МКАД по&nbsp;Ярославскому шоссе, если&nbsp;без&nbsp;пробок. Машину оставите прямо у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
+      <details><summary><span>А&nbsp;если&nbsp;планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите мне как&nbsp;можно раньше, постараюсь перенести даты. Условия возврата предоплаты расскажу при&nbsp;брони</p></details>
   </div>
 </section>
 </main>
@@ -986,6 +1020,34 @@ tg.onclick = () => {
 })();
 if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + ''; document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
 render();
+</script>
+<script>
+/* questions: a click slides the answer open and slides the open one shut, so only one is open; the question
+   that was clicked stays where it is on the screen while the one above it closes */
+(() => {
+  const all = [...document.querySelectorAll('.faq details')];
+  const ease = 'cubic-bezier(.2,.8,.2,1)', T = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+  const slide = (d, open) => {
+    const p = d.querySelector('p');
+    if (d._a) d._a.cancel();
+    if (open) d.open = true;
+    const h = p.scrollHeight;
+    const a = p.animate(open ? [{height: '0px', opacity: 0}, {height: h + 'px', opacity: 1}] : [{height: h + 'px', opacity: 1}, {height: '0px', opacity: 0}], {duration: T, easing: ease});
+    d._a = a;
+    a.onfinish = () => { d._a = null; if (!open) d.open = false; };
+  };
+  all.forEach(d => d.querySelector('summary').addEventListener('click', e => {
+    e.preventDefault();
+    const s = d.querySelector('summary'), y0 = s.getBoundingClientRect().top;
+    if (d.open && !d._closing) { d._closing = 1; slide(d, false); setTimeout(() => d._closing = 0, T); return; }
+    all.forEach(o => { if (o !== d && o.open) slide(o, false); });
+    slide(d, true);
+    // keep the clicked question still while answers above it shrink
+    const t0 = performance.now();
+    const hold = () => { const dy = s.getBoundingClientRect().top - y0; if (Math.abs(dy) > .5) scrollBy(0, dy); if (performance.now() - t0 < T + 40) requestAnimationFrame(hold); };
+    requestAnimationFrame(hold);
+  }));
+})();
 </script>
 <script src="anim.js?v=abe76d8c"></script>
 <script src="even.js?v=e1f83043"></script>

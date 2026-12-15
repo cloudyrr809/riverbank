@@ -1,6 +1,6 @@
-@font-face{font-family:Bounded;src:url(fonts/bounded/Bounded-Variable.ttf);font-weight:200 900;font-display:swap}
-@font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Regular.otf");font-weight:400;font-display:swap}
-@font-face{font-family:Stetica;src:url("fonts/stetica/AA Stetica Medium.otf");font-weight:500;font-display:swap}
+@font-face{font-family:Bounded;src:url(fonts/web/bounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Stetica;src:url(fonts/web/stetica-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Stetica;src:url(fonts/web/stetica-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--sage:#668F80;--deep:#14295A;--line:rgba(29,57,120,.2);--bg:var(--cream);--pad:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--navy);font:16px/1.55 Stetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -506,3 +506,28 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 .book p,.book dl div,.book a{font-size:19px}
 @media (min-width:900px){ .book p,.book dl div,.book a{font-size:clamp(17px,1.25vw,21px)} }
 @media (max-width:899px){ .book p,.book dl div,.book a{font-size:16px} }
+
+/* text under a lower label («доставка еды», «на террасе») is the same size as the cell's main text */
+.cell .note{font-size:19px;line-height:1.4}
+@media (min-width:900px){ .cell .note{font-size:clamp(17px,1.25vw,21px)} }
+@media (max-width:899px){ .cell .note,.fire .note{font-size:16px;line-height:1.4} }
+
+/* one visible gap, 12px from the label's letters to the letters under it, in every cell (measured with gaps.js) */
+.cell:not(.sm) .big{margin-top:7px}
+.cell .note b{margin-bottom:2px}
+@media (max-width:899px){
+  .cell .note b{margin-bottom:3px}
+  .fire .note b{margin-bottom:6px}
+  .fire .lead{margin-top:6px}
+}
+
+/* phone menu: the «домики» list slides open instead of popping */
+@media (max-width:899px){
+  .menu .sub-list{display:block;max-height:0;overflow:hidden;transition:max-height .32s cubic-bezier(.2,.8,.2,1)}
+  .menu .sub.open .sub-list{max-height:240px}
+}
+
+/* phone menu «домики»: the same chevron as in the questions, instead of + and – */
+.menu .sub-btn::after{content:"";width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.menu .sub.open .sub-btn::after{content:"";transform:translateY(2px) rotate(-135deg)}
+@media (min-width:900px){ .menu .sub-btn::after,.menu .sub.open .sub-btn::after{content:none} }

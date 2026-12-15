@@ -11,8 +11,16 @@
 <meta property="og:site_name" content="RiverBank">
 <meta property="og:title" content="Барнхаус 2 с чаном и гамаком у реки Воря — RiverBank, Щёлково">
 <meta property="og:description" content="Дом 50 м² до 4 гостей на берегу Вори, 35 км от МКАД. Чан на дровах, гамак во дворе, беседка с мангалом. От 9 000 ₽ за ночь.">
-<link rel="stylesheet" href="house.css?v=88f7f468">
+<link rel="stylesheet" href="house.css?v=25f5e4db">
 <script>document.documentElement.className = 'js'</script>
+<link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/web/stetica-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>html.fl body{opacity:0}body{transition:opacity .2s}</style>
+<script>/* the page waits for its fonts (at most 2.5 s): otherwise it first shows a stand-in font, the titles and lines are
+   laid out for it, and when the real font arrives everything re-wraps and jumps */
+(()=>{const h=document.documentElement;h.classList.add('fl');let done=0;const show=()=>{if(done++)return;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('fl')))};
+if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f))).then(show,show);setTimeout(show,2500)})()</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -194,7 +202,7 @@
     <div class="txt cell fire sm" style="--c:10/13;--r:2/6;--m:1/-1">
       <h3>во&nbsp;дворе</h3>
       <p class="big">костёр</p>
-      <p class="lead">Своя костровая зона<span class="pc-only">: чаша и&nbsp;лавки вокруг, у&nbsp;самого дома</span></p>
+      <p class="lead">Своя костровая зона<span class="pc-only"> в&nbsp;двух шагах от&nbsp;дома: чаша для&nbsp;огня и&nbsp;деревянные лавки</span></p>
       <p class="note"><b>под&nbsp;берёзой</b>Гамак из&nbsp;макраме, над&nbsp;двором вечером горит гирлянда</p>
     </div>
     <figure class="ph w" style="--c:1/4;--r:6/10;--m:1/-1"><img width="1200" height="1600" src="web/h/h2-hammock2.jpg" alt="Гамак из макраме у террасы, под берёзой" loading="lazy" style="object-position:50% 60%"></figure>
@@ -230,8 +238,8 @@
 <footer>
   <p>RiverBank, посёлок «Сады на&nbsp;реке», Щёлковский округ, около&nbsp;часа от&nbsp;МКАД по&nbsp;Ярославскому шоссе. <a href="tel:+79160700107">+7&nbsp;916&nbsp;070-01-07</a> · <a href="https://t.me/riverrbank" rel="noopener">Telegram</a> · <a href="https://wa.me/79160700107" rel="noopener">WhatsApp</a></p>
 </footer>
-<script src="site.js?v=88f7f468"></script>
-<script src="anim.js?v=88f7f468"></script>
-<script src="even.js?v=88f7f468"></script>
+<script src="site.js?v=25f5e4db"></script>
+<script src="anim.js?v=25f5e4db"></script>
+<script src="even.js?v=25f5e4db"></script>
 </body>
 </html>
