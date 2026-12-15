@@ -571,11 +571,17 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .i-meet p{max-width:none;text-wrap:balance}
 }
 @media (min-width:900px) and (max-width:1199px){.i-bath p{font-size:16px}}
-/* phone: big photos, less text — kitchen almost a full screen, the tub and the fire full width, short texts */
-.about .txt p.ph{display:none}
+/* phone: a note label («цены») is a heading equal to the cell heading — on its own line above its text,
+   with more air above it (it starts a new group) than between it and its text */
 @media (max-width:899px){
-  .about .txt p.pc{display:none}
-  .about .txt p.ph{display:block}
+  .txt .note{margin-top:24px;padding-top:0}
+  .txt .note b{display:block;margin:0 0 4px;line-height:1}   /* same line height as the cell heading, so the gap below matches */
+}
+/* phone: big photos, less text — kitchen almost a full screen, the tub and the fire full width, short texts */
+.about .txt p.on-ph{display:none}
+@media (max-width:899px){
+  .about .txt p.on-pc{display:none}
+  .about .txt p.on-ph{display:block}
   .i-house .note,.i-river .note{display:none}
   .i-inside{height:min(125vw,64svh)}
   .i-steam{grid-column:1/-1;grid-row:4;height:min(100vw,52svh);min-height:0}
@@ -672,8 +678,8 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
     <div class="i-house txt">
       <h3>в&nbsp;доме</h3>
       <p class="big">4&nbsp;гостя</p>
-      <p class="pc">50&nbsp;м², до&nbsp;четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на&nbsp;месте</p>
-      <p class="ph">До&nbsp;четырёх гостей. Двуспальная кровать с&nbsp;ортопедическим матрасом, кухня с&nbsp;посудой, полотенца, тапочки и&nbsp;зубные наборы уже на&nbsp;месте</p>
+      <p class="on-pc">50&nbsp;м², до&nbsp;четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на&nbsp;месте</p>
+      <p class="on-ph">До&nbsp;четырёх гостей. Двуспальная кровать с&nbsp;ортопедическим матрасом, кухня с&nbsp;посудой, полотенца, тапочки и&nbsp;зубные наборы уже на&nbsp;месте</p>
       <p class="note"><b>терраса</b>Подвесное кресло и&nbsp;сетка-гамак прямо в&nbsp;настиле</p>
     </div>
     <div class="i-bath txt">
