@@ -68,8 +68,14 @@
   });
   // headings and the big words in the cards drift a few pixels against the photos, so the text seems to float
   const floats = fine ? [...document.querySelectorAll('section h2, .cell .big, .txt .big')] : [];   // phones: text stays still
+  // house pages: how much of the first screen the page has covered (0…1), for its drift and darkening
+  const hh = fine && document.querySelector('.h-hero'), over = hh && document.querySelector('.over');
   function drift() {
     const vh = innerHeight;
+    if (over) {
+      const h = hh.offsetHeight, top = hh.getBoundingClientRect().top - new DOMMatrix(getComputedStyle(hh).transform).m42;
+      hh.style.setProperty('--p', Math.min(1, Math.max(0, (top + h - over.getBoundingClientRect().top) / h)).toFixed(3));
+    }
     for (const img of pics) {
       const r = img.parentElement.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50 || !r.height) continue;

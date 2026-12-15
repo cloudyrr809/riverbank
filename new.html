@@ -296,7 +296,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
 .faq details p{padding:0 0 22px;max-width:60ch;font-size:16px;line-height:1.6}
 @media (min-width:900px){
   .faq-s{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;padding:0 calc(var(--pad) + 32px) 120px}
-  .f-l{grid-column:1/5;position:sticky;top:40px;align-self:start}
+  .f-l{grid-column:1/5;position:sticky;top:calc(var(--bar,72px) + 32px);align-self:start}
   .f-l h2{font-size:40px}
   .faq{grid-column:6/13;margin-top:0}
   .faq summary{padding:22px 0;font-size:clamp(18px,1.4vw,22px)}
@@ -577,6 +577,25 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .txt .note{margin-top:24px;padding-top:0}
   .txt .note b{display:block;margin:0 0 4px;line-height:1}   /* same line height as the cell heading, so the gap below matches */
 }
+/* «о нас»: the way on is right where people read — links to each house in «в доме», to the calendar in «у реки».
+   Same look as «выбрать даты» on the house pages: caps, a long arrow, thin lines above and below */
+.to{display:flex;flex-direction:column;margin-top:20px;border-top:1px solid var(--line)}
+.to a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:8px 0;border-bottom:1px solid var(--line);font-family:Bounded,sans-serif;font-weight:600;font-size:15px;line-height:1.2;text-transform:uppercase}
+.to small{display:block;margin-top:3px;font-family:Stetica,sans-serif;font-weight:400;font-size:14px;text-transform:none;opacity:.75}
+.to .arrow{width:40px;height:12px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.to a:hover .arrow{transform:translateX(5px)}
+@media (min-width:900px){
+  .to a{font-size:16px;min-height:64px}
+  .to small{font-size:15px}
+  .i-bank{aspect-ratio:1.65}
+  .i-bank img{object-position:50% 62%}
+}
+/* the header stays on screen, so «связаться» and the menu are always at hand. Pure CSS (sticky): the browser keeps
+   it in place, no script runs while you scroll. Computer: the logo line scrolls away, the menu line stays (--hide =
+   the logo line's height, measured once on load and on resize). Phone: the whole 72px strip stays */
+.top{position:sticky;top:calc(var(--hide,0px) * -1);background:var(--cream)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 /* phone: big photos, less text — kitchen almost a full screen, the tub and the fire full width, short texts */
 .about .txt p.on-ph{display:none}
 @media (max-width:899px){
@@ -609,6 +628,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
       <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как&nbsp;добраться</a></li>
       <li class="m-only"><a href="https://t.me/riverrbank" target="_blank" rel="noopener">telegram-канал</a></li>
       <li class="m-only"><a href="https://wa.me/79160700107" target="_blank" rel="noopener">whatsapp</a></li>
+      <li class="d-only"><button class="contact" id="contact-m" type="button" aria-haspopup="dialog">связаться</button></li>
     </ul>
   </nav>
 </header>
@@ -680,6 +700,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
       <p class="big">4&nbsp;гостя</p>
       <p class="on-pc">50&nbsp;м², до&nbsp;четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на&nbsp;месте</p>
       <p class="on-ph">До&nbsp;четырёх гостей. Двуспальная кровать с&nbsp;ортопедическим матрасом, кухня с&nbsp;посудой, полотенца, тапочки и&nbsp;зубные наборы уже на&nbsp;месте</p>
+      <nav class="to" aria-label="Дома"><a href="house-1.html"><span>барнхаус 1<small>с&nbsp;баней и&nbsp;чаном</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a><a href="house-2.html"><span>барнхаус 2<small>с&nbsp;чаном и&nbsp;гамаком</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
       <p class="note"><b>терраса</b>Подвесное кресло и&nbsp;сетка-гамак прямо в&nbsp;настиле</p>
     </div>
     <div class="i-bath txt">
@@ -694,6 +715,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
       <h3>у&nbsp;реки</h3>
       <p class="big">костёр</p>
       <p>Летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽. У&nbsp;каждого дома своя костровая зона и&nbsp;беседка с&nbsp;мангалом</p>
+      <nav class="to" aria-label="Даты"><a href="#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
       <p class="note"><b>весной</b>Поют птицы, на&nbsp;реку прилетают утки</p>
     </div>
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
@@ -742,6 +764,7 @@ function fit(){
   const wide = matchMedia('(min-width:900px)').matches;
   /* the hero ends exactly at the bottom of the window: take the real header height, not a guess */
   document.documentElement.style.setProperty('--top', document.querySelector('.top').getBoundingClientRect().height + 'px');
+  setBar();
   hero.style.setProperty('--h1','100px');
   /* offsets, not on-screen boxes: the hero may be scaled down while it is being covered */
   const w = wide ? l2.offsetLeft + l2.offsetWidth - l1.offsetLeft : l1.offsetWidth;
@@ -754,7 +777,15 @@ function fit(){
 /* the hero sticks once its bottom reaches the bottom of the window (so a tall phone hero is seen in full),
    then the next section slides over it; --p is how much of it is covered */
 const after = hero.nextElementSibling;
-function stick(){ hero.style.top = getComputedStyle(hero).position === 'sticky' ? Math.min(0, innerHeight - hero.offsetHeight) + 'px' : ''; cover(); }
+/* the header stays on screen: --hide is the part of it that scrolls away (the logo line on a computer), --bar is the
+   strip that stays. Measured on load and resize only, never while scrolling */
+function setBar(){
+  const top = document.querySelector('.top'), menu = document.getElementById('menu'), r = document.documentElement.style;
+  const hide = matchMedia('(min-width:900px)').matches ? menu.offsetTop : 0;
+  r.setProperty('--hide', hide + 'px'); r.setProperty('--bar', (top.offsetHeight - hide) + 'px');
+}
+function stick(){ const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0;
+  hero.style.top = getComputedStyle(hero).position === 'sticky' ? Math.min(bar, innerHeight - hero.offsetHeight) + 'px' : ''; cover(); }
 function cover(){
   /* the hero's own drift is taken out, so it does not feed back into how covered it is */
   const top = hero.getBoundingClientRect().top - new DOMMatrix(getComputedStyle(hero).transform).m42, hh = hero.offsetHeight;
@@ -782,6 +813,7 @@ addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); setSu
 /* contact tiles: open from the menu button, close on the cross, on the blurred page or Escape */
 const reach = document.getElementById('reach');
 document.getElementById('contact').onclick = () => reach.showModal();
+document.getElementById('contact-m').onclick = () => reach.showModal();   // the same tiles from the menu line, which stays on screen
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
 /* calendar, sample occupancy */
@@ -930,7 +962,7 @@ tg.onclick = () => {
 if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + ''; document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
 render();
 </script>
-<script src="anim.js?v=85636bb7"></script>
-<script src="even.js?v=e86bb2f4"></script>
+<script src="anim.js?v=727fcedd"></script>
+<script src="even.js?v=e1f83043"></script>
 </body>
 </html>

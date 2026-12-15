@@ -349,3 +349,49 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .tabs button{padding:13px 16px}
   .ph,.ph.w{aspect-ratio:auto;height:min(118vw,52svh)}
 }
+
+/* the first screen stays put and the page slides over it like a sheet, as on the main page. Phones: pure CSS
+   (the browser does it, nothing is moved by a script). Computers: as it gets covered it also drifts up a little
+   and darkens (--p, set in anim.js in the same frame as the scroll) */
+.h-hero{position:sticky;top:0;z-index:0}
+.over{position:relative;z-index:1;display:flow-root;background:var(--cream)}
+@media (hover:hover){
+  .h-hero{transform:translate3d(0,calc(var(--p,0) * -25%),0)}
+  .h-hero::after{content:"";position:absolute;inset:0;z-index:3;background:#0B1736;opacity:calc(var(--p,0) * var(--p,0) * .6);pointer-events:none}
+}
+
+/* house pages, first screen: the key words of the lead get the same sage marker as on the main page; the lead
+   wraps «pretty», not «balance», so «как дома 😊» stays on the line while there is room */
+@media (min-width:900px){.h-hero .lead{text-wrap:pretty}}
+.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--sage) 38%,var(--sage) 86%,transparent 86%);padding:0 .1em;margin:0 -.04em}
+/* «в доме» slides right up to the first screen: no empty strip above it, and no frame round the whole block */
+.over>section.blk:first-child{margin-top:0}
+.over>section.blk:first-child .sheet{border:0}
+
+/* the header stays on screen, so «связаться» and the menu are always at hand. Pure CSS (sticky): the browser keeps
+   it in place, no script runs while you scroll. Computer: the logo line scrolls away, the menu line stays (--hide =
+   the logo line's height, measured once on load and on resize). Phone: the whole 72px strip stays */
+.top{position:sticky;top:calc(var(--hide,0px) * -1);background:var(--cream)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
+.h-hero{top:var(--bar,72px)}
+
+/* first screen, like the main page: the headline runs half onto the photo, the text sits under the photo, the
+   way on is one coral button (no fact squares). Phone: photo from the text's left edge to the right edge of the
+   screen. Heights are fixed by svh and measured once, so nothing jumps while scrolling */
+.h-hero h1{position:relative;z-index:2}
+.deal{border-top:0}
+.h-hero .go{background:var(--coral);color:var(--navy);letter-spacing:.06em}
+.h-hero .go .arrow{stroke:var(--navy)}
+.h-hero .go:hover{background:var(--cream)}
+@media (max-width:899px){
+  .h-hero figure{margin:calc(var(--fit,40px) * -.5) 0 0 var(--pad);flex:1;min-height:180px}
+  .h-hero .lead{padding-top:16px}
+  .deal{margin:18px var(--pad) 20px}
+  .h-hero .go{min-height:56px;padding:0 18px 0 20px;font-size:14px}
+  .h-hero .go .arrow{width:34px;height:11px}
+}
+@media (min-width:900px){
+  .deal{border:0}
+  .h-hero .go{min-height:64px}
+}

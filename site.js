@@ -42,14 +42,25 @@ const fitTitle = () => {
   if(!ttl) return;
   /* both houses get the size that makes house 1's headline fill the width, so the page doesn't jump when switching */
   const ref = ttl.cloneNode();
-  /* computer: one line; phone: two lines, sized by the longer one */
-  ref.textContent = innerWidth < 900 ? 'с\u00a0баней и\u00a0чаном' : 'Дом у\u00a0реки с\u00a0баней и\u00a0чаном';
+  // the longer of the two headlines: one line on a computer, two big lines on a phone (sized by the longer line)
+  ref.textContent = innerWidth < 900 ? 'и\u00a0гамаком' : 'с\u00a0чаном и\u00a0гамаком';
   ref.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;--fit:100px';
   ttl.parentElement.append(ref);
   const cs = getComputedStyle(ttl.parentElement), w = ttl.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  ttl.style.setProperty('--fit', 100 * w / ref.scrollWidth + 'px');
+  // set on the whole first screen: the photo uses it too, to slide up under half of the headline
+  ttl.closest('.h-hero').style.setProperty('--fit', 100 * w / ref.scrollWidth + 'px');
   ref.remove();
 };
 fitTitle();
 addEventListener('resize', fitTitle);
 document.fonts && document.fonts.ready.then(fitTitle);
+
+/* the header stays on screen (CSS sticky): --hide is the logo line that scrolls away on a computer, --bar the strip
+   that stays. Measured on load and resize only, never while scrolling */
+const setBar = () => {
+  const top = document.querySelector('.top'), r = document.documentElement.style;
+  const hide = matchMedia('(min-width:900px)').matches ? menu.offsetTop : 0;
+  r.setProperty('--hide', hide + 'px'); r.setProperty('--bar', (top.offsetHeight - hide) + 'px');
+};
+setBar(); addEventListener('resize', setBar); addEventListener('load', setBar);
+document.fonts && document.fonts.ready.then(setBar);
