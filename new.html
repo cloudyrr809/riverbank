@@ -608,16 +608,8 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 /* «костёр» is all small letters: they start .15em lower than the tall digits of «4 гостя» and «38°», so the gap
    under the label looked bigger. Lift it by that difference, so the visible gap is the same in all three cells */
 .about .i-river p.big{margin-top:calc(6px - .15em)}
-/* computer: once the big logo scrolls away, a small one shows at the left of the menu line, so one click takes you to
-   the main page (on the main page: to the top) */
-.menu .up{display:none}
 @media (min-width:900px){
   .menu{position:relative;top:auto;left:auto;right:auto}
-  .menu .up{display:flex;align-items:center;gap:8px;position:absolute;left:32px;top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
-  .menu .up img{width:30px;height:auto}
-  .menu .up span{font-family:Bounded,sans-serif;font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
-  .top.stuck .menu .up{opacity:1;visibility:visible;transition:opacity .25s}
-  .menu .up:hover span{color:var(--coral)}
   /* the drop-down starts right under the menu strip's line, not across it, and stands apart: a line around and the
      same soft shadow as the strip (the clip leaves room for the shadow once open) */
   .menu .sub-list{top:63px;border:1px solid rgba(29,57,120,.35);border-top:0;box-shadow:0 14px 28px rgba(29,57,120,.14)}
@@ -812,7 +804,7 @@ const after = hero.nextElementSibling;
    strip that stays. Measured on load and resize only, never while scrolling */
 function setBar(){
   const top = document.querySelector('.top'), menu = document.getElementById('menu'), r = document.documentElement.style;
-  const hide = matchMedia('(min-width:900px)').matches ? menu.offsetTop : 0;
+  const hide = 0;   // the whole header, logo included, stays on screen (computer and phone)
   r.setProperty('--hide', hide + 'px'); r.setProperty('--bar', (top.offsetHeight - hide) + 'px');
 }
 function stick(){ const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0;
@@ -996,9 +988,6 @@ render();
 <script src="anim.js?v=727fcedd"></script>
 <script src="even.js?v=e1f83043"></script>
 <script>
-/* the small logo in the menu line shows once the big one has scrolled out of sight (computer) */
-(() => { const top = document.querySelector('.top'), big = top && top.querySelector('.brand');
-  if(big) new IntersectionObserver(([e]) => top.classList.toggle('stuck', !e.isIntersecting), {threshold: 0, rootMargin: '-10px 0px 0px 0px'}).observe(big); })();
 </script>
 </body>
 </html>

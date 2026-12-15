@@ -427,16 +427,8 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 @media (max-width:899px){.h-hero figure{margin-top:calc(var(--fit,40px) * -.32)}}
 @media (min-width:900px){.h-hero figure{margin-top:calc(var(--fit,100px) * -.32)}}
 
-/* computer: once the big logo scrolls away, a small one shows at the left of the menu line, so one click takes you to
-   the main page (on the main page: to the top) */
-.menu .up{display:none}
 @media (min-width:900px){
   .menu{position:relative;top:auto;left:auto;right:auto}
-  .menu .up{display:flex;align-items:center;gap:8px;position:absolute;left:32px;top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
-  .menu .up img{width:30px;height:auto}
-  .menu .up span{font-family:Bounded,sans-serif;font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
-  .top.stuck .menu .up{opacity:1;visibility:visible;transition:opacity .25s}
-  .menu .up:hover span{color:var(--coral)}
   /* the drop-down starts right under the menu strip's line, not across it, and stands apart: a line around and the
      same soft shadow as the strip (the clip leaves room for the shadow once open) */
   .menu .sub-list{top:63px;border:1px solid rgba(29,57,120,.35);border-top:0;box-shadow:0 14px 28px rgba(29,57,120,.14)}

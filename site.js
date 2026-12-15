@@ -71,12 +71,9 @@ document.fonts && document.fonts.ready.then(fitTitle);
    that stays. Measured on load and resize only, never while scrolling */
 const setBar = () => {
   const top = document.querySelector('.top'), r = document.documentElement.style;
-  const hide = matchMedia('(min-width:900px)').matches ? menu.offsetTop : 0;
+  const hide = 0;   // the whole header, logo included, stays on screen (computer and phone)
   r.setProperty('--hide', hide + 'px'); r.setProperty('--bar', (top.offsetHeight - hide) + 'px');
 };
 setBar(); addEventListener('resize', setBar); addEventListener('load', setBar);
 document.fonts && document.fonts.ready.then(setBar);
 
-/* the small logo in the menu line shows once the big one has scrolled out of sight (computer) */
-(() => { const top = document.querySelector('.top'), big = top && top.querySelector('.brand');
-  if(big) new IntersectionObserver(([e]) => top.classList.toggle('stuck', !e.isIntersecting), {threshold: 0, rootMargin: '-10px 0px 0px 0px'}).observe(big); })();
