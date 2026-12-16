@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="RiverBank">
 <meta property="og:title" content="Барнхаус 1 с баней и чаном у реки Воря — RiverBank, Щёлково">
 <meta property="og:description" content="Дом 50 м² до 4 гостей на берегу Вори, 35 км от МКАД. Русская баня на дровах, чан, беседка с мангалом. От 9 000 ₽ за ночь.">
-<link rel="stylesheet" href="house.css?v=93b21c09">
+<link rel="stylesheet" href="house.css?v=ab9073fb">
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,7 +90,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
   </nav>
 </header>
 
-<dialog class="reach" id="reach" aria-label="Связаться с нами">
+<dialog class="reach" id="reach" aria-label="Связаться с нами" autofocus tabindex="-1">
   <ul>
     <li><a href="https://t.me/+79160700107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.5 11 9 13.5l10-7-8 8.5v5l3.5-3.5 5 3.5z"/></svg><span>telegram</span></a></li>
     <li><a href="https://t.me/riverrbank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5h3l7.5 4.5v-14L6.5 9.5z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>telegram-канал</span></a></li>
@@ -252,14 +252,14 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 .ft :where(p,ul){margin:0}
 .ft ul{list-style:none;padding:0}
 .ft h3,.ft-copy{font-family:Bounded,sans-serif;font-weight:500;font-size:12px;letter-spacing:.02em;text-transform:uppercase;line-height:1;opacity:.6}
-.ft h3{margin:0 0 4.5px}
+.ft h3{margin:0 0 4px}
 .ft h3+ul{margin-top:-2px}
 .ft li a{display:block;width:fit-content;padding:2px 0}
 .ft a{transition:color .2s}
 .ft a:hover{color:var(--coral)}
 /* columns: two side by side on a phone; a new row of columns is a new group, far from the lines inside it */
 .ft-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:40px}
-.ft-cols .ft-adr{grid-column:1/-1}
+
 .ft-mid{display:flex;flex-direction:column;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--ln)}
 .ft-copy{margin-top:12px}
 .ft-soc{display:flex;gap:12px}
@@ -276,7 +276,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 @media (min-width:900px){
   footer.ft{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,72px));padding:72px calc(var(--pad) + 32px) 0;font-size:20px}
   .ft h3,.ft-copy{font-size:13px}
-  .ft h3{margin-bottom:3.7px}
+  .ft h3{margin-bottom:3.5px}
   .ft h3+ul{margin-top:-3px}
   .ft li a{padding:3px 0}
   .ft-cols{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
@@ -294,7 +294,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
   <div class="ft-cols">
     <div><h3>домики</h3><ul><li><a href="house-1.html">барнхаус 1</a></li><li><a href="house-2.html">барнхаус 2</a></li><li><a href="new.html#dates">свободные даты</a></li></ul></div>
     <div><h3>RiverBank</h3><ul><li><a href="new.html#about">о&nbsp;нас</a></li><li><a href="new.html#reviews">отзывы</a></li><li><a href="new.html#faq">вопросы</a></li></ul></div>
-    <div><h3>связаться</h3><ul><li><a href="tel:+79160700107">+7&nbsp;916&nbsp;070-01-07</a></li><li><a href="https://t.me/+79160700107" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://t.me/riverrbank" target="_blank" rel="noopener">телеграм-канал</a></li></ul></div>
+    <div><h3>связаться</h3><ul><li><a href="tel:+79160700107">+7&nbsp;916&nbsp;070-01-07</a></li><li><a href="https://t.me/+79160700107" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://t.me/riverrbank" target="_blank" rel="noopener">телеграм-канал</a></li><li><a href="https://wa.me/79160700107" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://vk.ru/riverbank2" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
     <div class="ft-adr"><h3>адрес</h3><p>Щёлковский округ, посёлок «Сады на&nbsp;реке», 35&nbsp;км от&nbsp;МКАД</p><ul><li><a href="new.html#way">как&nbsp;добраться</a></li></ul></div>
   </div>
   <div class="ft-mid">
@@ -320,8 +320,8 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 </article>
 </main>
 
-<script src="site.js?v=93b21c09"></script>
-<script src="anim.js?v=93b21c09"></script>
-<script src="even.js?v=93b21c09"></script>
+<script src="site.js?v=ab9073fb"></script>
+<script src="anim.js?v=ab9073fb"></script>
+<script src="even.js?v=ab9073fb"></script>
 </body>
 </html>

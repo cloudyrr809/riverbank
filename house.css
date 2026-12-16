@@ -18,7 +18,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .tools svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tools a:hover svg{stroke:var(--coral)}
 .tools .tel span{display:none}
-.menu{display:none;position:absolute;left:0;right:0;top:72px;background:var(--cream);border-block:1px solid var(--line);padding:4px var(--pad) 18px}
+.menu{display:none;position:absolute;left:0;right:0;top:72px;background:var(--cream);border-block:1px solid var(--line);padding:0 var(--pad)}
 .menu.open{display:block}
 .menu li{list-style:none;border-bottom:1px solid var(--line)}
 .menu li:last-child{border:0}
@@ -37,7 +37,8 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
    Phone: one column of rows, icon then label, on the page's left line. Computer: equal columns in one row, icon centred over its label */
 .reach{margin:auto 0;width:100%;border:0;padding:0 var(--pad);background:none;color:var(--navy);max-width:none;max-height:none;overflow:visible}
 .reach::backdrop{background:rgba(245,241,232,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.reach ul{list-style:none;display:flex;flex-direction:column}
+.reach:focus{outline:none}
+.reach ul{list-style:none;display:flex;flex-direction:column;width:fit-content;margin:0 auto}
 .reach a{display:flex;align-items:center;gap:20px;padding:12px 0}
 .reach a:hover svg,.reach a:focus-visible svg{stroke:var(--coral)}
 .reach a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
@@ -47,7 +48,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .reach .x svg{width:28px;height:28px;stroke-width:1.6}
 @media (min-width:900px){
   .reach{margin:auto;width:fit-content;padding:0}
-  .reach ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
+  .reach ul{margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
   .reach a{flex-direction:column;gap:22px;padding:14px 10px}
   .reach svg{width:72px;height:72px;stroke-width:1.1}
   .reach span{font-size:14px}

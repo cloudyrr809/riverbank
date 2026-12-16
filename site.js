@@ -9,7 +9,7 @@ subBtn.onclick = () => setSub(!sub.classList.contains('open'));
 sub.addEventListener('mouseleave', () => setSub(false));
 addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); setSub(false); } });
 const reach = document.getElementById('reach');
-document.getElementById('contact').onclick = e => { e.preventDefault(); setMenu(false); reach.showModal(); };
+document.getElementById('contact').onclick = e => { e.preventDefault(); setMenu(false); reach.showModal(); reach.focus(); };
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
 /* «в доме»: one photo is wide and its room tab is bright; a line under the tab fills in 4.5 s, then the next
