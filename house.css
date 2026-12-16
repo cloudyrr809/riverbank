@@ -660,3 +660,8 @@ body{overflow-x:clip}
   .fire .big+.lead{margin-top:4px}
 }
 @media (min-width:900px){ .g-lists ul{margin-top:5px} }
+
+/* «как добраться»: a phone keeps the block on the page; a computer has it in the footer (2026-12-16), so the menu line
+   leads to the block on a phone and to the footer on a computer */
+.menu .d-way{display:none}
+@media (min-width:900px){ .menu .m-way{display:none}.menu .d-way{display:flex} }
