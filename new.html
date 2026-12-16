@@ -663,6 +663,22 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
    body can make Safari treat body as its own scroll box, which loosens sticky; clip cuts the overflow without that */
 html,body{overscroll-behavior-y:none}
 body{overflow-x:clip}
+
+/* computer: the fire photo shows its lower part — the fire, the benches and the snow field, not empty snow (2026-12-15) */
+@media (min-width:900px){ .i-bank img{object-position:50% 85%} }
+
+/* New Year card: no «свободно …» line; «новый год в RiverBank» in the same letters as «открыть календарь» (2026-12-16) */
+.pc i{font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em}
+
+/* phone: the header is pinned (fixed), not sticky. On an iPhone a fast flick up from the very bottom brings the
+   browser bars back, and a sticky header can trail the page for a moment and leave a gap above it. A fixed one is
+   held by the browser itself; the page starts under it (padding = its height, measured once on load). Should any
+   gap still open, it shows the same cream as the header, never the page sliding behind it (2026-12-16) */
+@media (max-width:899px){
+  .top{position:fixed;top:0;left:0;right:0}
+  body{padding-top:var(--bar,72px)}
+  .top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--cream)}
+}
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -712,7 +728,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
   <p class="lead fx f10">Два барнхауса на&nbsp;берегу <mark>Вори</mark> в&nbsp;35&nbsp;км от&nbsp;Москвы. <span class="nw"><mark>Чан</mark> и&nbsp;баня</span> на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдво<b>ё</b>м на&nbsp;годовщину, семь<b>ё</b>й на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
   <div class="ybs"><a class="rb" href="https://yandex.ru/maps/org/205876874361/reviews/" target="_blank" rel="noopener" aria-label="Хорошее место 2026 на Яндекс Картах, рейтинг 5,0"><svg class="rb-i" viewBox="4.2 -1.2 39.6 26.9" aria-hidden="true"><defs><linearGradient id="rbw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD42A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient><linearGradient id="rbp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B2C"/><stop offset="1" stop-color="#F23A1C"/></linearGradient></defs><g fill="url(#rbw)"><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(33.30 7.49) rotate(-20.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(14.70 7.49) rotate(20.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(36.27 11.81) rotate(11.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(11.73 11.81) rotate(-11.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(36.59 17.04) rotate(42.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(11.41 17.04) rotate(-42.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(34.17 21.68) rotate(73.0) scale(1.1)"/><path d="M0 0C-2.3-1.5-2.5-5-.7-7.2C-.25-7.75.25-7.75.7-7.2C2.5-5 2.3-1.5 0 0Z" transform="translate(13.83 21.68) rotate(-73.0) scale(1.1)"/></g><path d="M24 25.6c-.5 0-.8-.3-1.1-.8-1-1.9-2.4-3.4-3.8-4.9A7.6 7.6 0 1 1 31.6 12.5a7.6 7.6 0 0 1-2.7 7.4c-1.4 1.5-2.8 3-3.8 4.9-.3.5-.6.8-1.1.8Z" fill="url(#rbp)"/><circle cx="24" cy="12.5" r="3" fill="#fff"/></svg><span class="rb-t"><b>хорошее место</b><span class="rb-r"><svg class="rb-s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.15 4.5 4.95.7-3.6 3.45.88 4.9L10 14l-4.38 2.35.88-4.9L2.9 8l4.95-.7z"/></svg><em>5,0</em><span>на&nbsp;Яндексе</span></span></span></a><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
   <small class="cta-d" id="cta-d"></small>
-  <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в&nbsp;RiverBank</i><b>Готовы сбежать в&nbsp;зимнюю сказку?</b><small id="pc-d"></small><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
+  <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в&nbsp;RiverBank</i><b>Готовы сбежать в&nbsp;зимнюю сказку?</b><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
 </section>
 
 <section class="dates" id="dates">
@@ -1024,7 +1040,7 @@ tg.onclick = () => {
   link.querySelector('b').textContent = span(d, e);
   link.onclick = pick;
 })();
-if(window.RB){ document.getElementById('pc-d').innerHTML = 'свободно ' + span(RB.d, RB.e) + ''; document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
+if(window.RB){ document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
 render();
 </script>
 <script>

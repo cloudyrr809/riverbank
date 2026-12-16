@@ -537,3 +537,37 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
    body can make Safari treat body as its own scroll box, which loosens sticky; clip cuts the overflow without that */
 html,body{overscroll-behavior-y:none}
 body{overflow-x:clip}
+
+/* computer: the headline lies on the photo by the same share of its letters as «домики у реки» on the main page
+   (about a fifth of the capitals), whatever the font size; «барнхаус 1» starts on the same line as the ink of «С»
+   (the big letter has a side gap of .031 of its size, the small one .047) — 2026-12-16 */
+@media (min-width:900px){
+  .h-hero figure{margin-top:calc(var(--fit,100px) * -.26)}
+  .ttl .kick{margin-left:calc(var(--fit,100px) * .031 - .047em)}
+}
+
+/* phone: a long room list is two columns, each running on its own — a two-line item on the right no longer pushes
+   the next item on the left down. Up to three items stay one column; the first three always fill the left one */
+@media (max-width:899px){
+  .pane ul:has(>li:nth-child(4)){display:block;columns:2;column-gap:16px}
+  .pane ul:has(>li:nth-child(4))>li{break-inside:avoid}
+  .pane ul:has(>li:nth-child(4))>li:nth-child(3){break-after:column;-webkit-column-break-after:always}
+}
+
+/* phone: «уже в доме» — the same independent columns as the room lists: half the list on the left, half on the right,
+   a two-line item no longer leaves a hole under its neighbour (2026-12-16) */
+@media (max-width:899px){
+  .about .two{display:block;columns:2;column-gap:16px}
+  .about .two li{break-inside:avoid}
+  .about .two li:nth-child(4){break-after:column;-webkit-column-break-after:always}
+}
+
+/* phone: the header is pinned (fixed), not sticky. On an iPhone a fast flick up from the very bottom brings the
+   browser bars back, and a sticky header can trail the page for a moment and leave a gap above it. A fixed one is
+   held by the browser itself; the page starts under it (padding = its height, measured once on load). Should any
+   gap still open, it shows the same cream as the header, never the page sliding behind it (2026-12-16) */
+@media (max-width:899px){
+  .top{position:fixed;top:0;left:0;right:0}
+  body{padding-top:var(--bar,72px)}
+  .top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--cream)}
+}
