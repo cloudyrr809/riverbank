@@ -575,7 +575,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
    with more air above it (it starts a new group) than between it and its text */
 @media (max-width:899px){
   .txt .note{margin-top:24px;padding-top:0}
-  .txt .note b{display:block;margin:0 0 6px;line-height:1}   /* same line height as the cell heading, so the gap below matches */
+  .txt .note b{display:block;margin:0 0 4.5px;line-height:1}   /* same line height as the cell heading, so the gap below matches */
 }
 /* «о нас»: the way on is right where people read — links to each house in «в доме», to the calendar in «у реки».
    Same look as «выбрать даты» on the house pages: caps, a long arrow, thin lines above and below */
@@ -709,11 +709,6 @@ body{overflow-x:clip}
   .i-banya{grid-column:1/-1;grid-row:6;height:min(110vw,56svh)}
   .i-banya img{object-position:50% 55%}
   .about .i-bath .big{display:block;margin:10px 0 18px;font-size:56px;line-height:.9;color:var(--cream)}
-  .i-bath .note{display:none}
-  .i-bath .rows{margin-top:18px}
-  .i-bath .rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dotted rgba(29,57,120,.5);font-size:17px;line-height:1.3}
-  .i-bath .rows dd{font-family:Bounded,sans-serif;font-weight:700;white-space:nowrap}
-  .i-bath .more{display:inline-block;margin-top:22px;font-family:Bounded,sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
   .i-meet{padding:40px var(--pad) 36px}
   .about .i-meet p{margin-top:16px}
 }
@@ -723,6 +718,34 @@ body{overflow-x:clip}
   .about .i-meet p{margin-top:20px;max-width:none;text-wrap:wrap}
   /* the kitchen photo: the top strip of ceiling cut off, the bottom stays where it was */
   .i-inside{height:min(46.4vw,800px)} .i-inside img{object-position:40% 79%}
+}
+
+/* «чан и баня» on a phone: the same two paragraphs as on a computer (text, then «цены»), and under them our
+   link row «выбрать даты» — lines and arrow navy, the coral arrow would vanish on coral (2026-12-16) */
+@media (max-width:899px){
+  .about .i-bath .to{display:flex;margin-top:24px;border-top-color:rgba(29,57,120,.35)}
+  .i-bath .to a{border-bottom-color:rgba(29,57,120,.35)}
+  .i-bath .to .arrow{stroke:var(--navy)}
+}
+/* a note label («цены», «весной», «терраса») is a small heading: on its own line above its text on a computer too */
+@media (min-width:900px){
+  .txt .note b{display:block;margin:0 0 var(--nb,3.7px);line-height:1}
+  .txt .note{padding-top:32px}   /* a new group: at least 3x the line gap above it */
+}
+
+/* the link rows (барнхаус 1 / 2, выбрать даты): the same space from the line above to the capitals as from the
+   text's baseline to the line below — the label's line-height left the top 7px tighter (2026-12-16) */
+.to a{padding:calc(8px + var(--sh,3.4px)) 0 calc(8px - var(--sh,3.4px))}
+@media (max-width:899px){ .to a{--sh:3.75px} }
+
+/* every label in «о нас» stands 12px (measured on the letters) above what follows: big word or text (2026-12-16) */
+@media (max-width:899px){
+  .about .txt h3{margin-bottom:4px}
+  .about .i-bath .big{margin-top:2px}
+}
+@media (min-width:900px){
+  .about .i-house p.big,.about .i-bath p.big{margin-top:-.1em}
+  .about .i-river p.big{margin-top:calc(4px - .15em)}
 }
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -833,8 +856,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <p class="big">38°</p>
       <p>Чан топим дровами и&nbsp;держим около&nbsp;38°, если&nbsp;нужно, подкинем ещё&nbsp;дров. У&nbsp;первого дома русская баня с&nbsp;комнатой отдыха и&nbsp;душем</p>
       <p class="note"><b>цены</b>Чан 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час, минимум три часа, чан и&nbsp;баня вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё&nbsp;2&nbsp;000&nbsp;₽</p>
-      <dl class="rows ph-only"><div><dt>чан</dt><dd>5&nbsp;000&nbsp;₽</dd></div><div><dt>баня, час, от&nbsp;3&nbsp;часов</dt><dd>2&nbsp;000&nbsp;₽</dd></div><div><dt>чан и&nbsp;баня</dt><dd>10&nbsp;000&nbsp;₽</dd></div><div><dt>розы, свечи и&nbsp;цитрус</dt><dd>2&nbsp;000&nbsp;₽</dd></div></dl>
-      <a class="more ph-only" href="#dates">выбрать даты →</a>
+      <nav class="to ph-only" aria-label="Даты"><a href="#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
     </div>
     <figure class="i-steam pic"><img src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy"></figure>
     <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
