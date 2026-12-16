@@ -625,3 +625,14 @@ body{overflow-x:clip}
 /* «уже в доме», phone: «бельё» and «специи» both go to the second line, so the two columns stay level (2026-12-16) */
 .ph-br{display:none}
 @media (max-width:899px){ .ph-br{display:inline} }
+
+/* computer scrollbar: thin rounded navy thumb on cream, no arrows (2026-12-16); phones keep their own */
+@media (hover:hover){
+  @supports selector(::-webkit-scrollbar){
+    ::-webkit-scrollbar{width:14px;height:14px}
+    ::-webkit-scrollbar-button{display:none}
+    ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:#F5F1E8}
+    ::-webkit-scrollbar-thumb{background:#1D3978;border:4px solid #F5F1E8;border-radius:9px}
+  }
+  @supports not selector(::-webkit-scrollbar){ html{scrollbar-width:thin;scrollbar-color:#1D3978 #F5F1E8} }
+}
