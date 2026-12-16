@@ -1042,6 +1042,40 @@ html{overflow-anchor:none}
 @media (min-width:900px){
   .hero .lead,.hero .cta-d,.faq details p,.pc b{font-size:20px}
   .rb-t b,.rb-r,.pc i,.pc-btn{font-size:13px}
+  /* one column on the first screen (2026-12-16): the badge with «написать» and the New Year card are exactly as wide
+     as the text above them, and the same air stands before each of the two */
+  .hero{padding-bottom:32px}
+  .hero .ybs{margin-top:min(36px,3svh);gap:12px}
+  .hero .rb{padding:0 14px}
+  .hero .rb-i{width:44px}
+  .hero .hc{flex:1;width:auto;min-width:0;padding:0 18px}
+  .hero .hc .arrow{flex:0 1 36px;min-width:18px}
+  .hero .pc{margin-top:min(36px,3svh);gap:14px}
+  .hero .pc img{width:80px}
+}
+@media (min-width:900px) and (max-height:760px){
+  .hero{padding-bottom:20px}
+  .hero .lead{font-size:17px;max-width:24.5em;padding-top:12px}
+  .hero .ybs{--k:1.15;margin-top:14px}
+  .hero .pc{margin-top:14px;padding:8px}
+  .hero .pc b{font-size:17px}
+  .hero .pc>span{gap:4px;padding-top:0}
+  .hero .pc-btn{height:34px}
+}
+/* a narrow laptop: the column is about 350, so the badge and the card get smaller to stay left of the photo */
+@media (min-width:900px) and (max-width:1150px){
+  .hero .ybs{gap:8px}
+  .hero .rb{padding:0 8px;gap:8px}
+  .hero .rb-i{width:32px}
+  .hero .rb-t b{font-size:12px}
+  .hero .hc{padding:0 10px;gap:6px}
+  .hero .hc .arrow{display:none}
+  .hero .hc{justify-content:center}
+  .hero .pc{gap:10px;padding:8px}
+  .hero .pc img{width:60px}
+  .hero .pc b{font-size:17px}
+  .hero .pc-btn{white-space:nowrap;padding:0 10px;justify-content:center}
+  .hero .pc-btn .arrow{display:none}
 }
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -1676,20 +1710,27 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
 <script>
 </script>
 <script>
-/* computer: «написать» ends exactly where the word «каждого» above it ends (2026-12-16) */
+/* computer: the badge with «написать» and the New Year card end where the text above them ends — at the word
+   «каждого» while it is the end of the longest line, else at the longest line itself (2026-12-16) */
 (() => {
-  const btn = document.getElementById('contact'), lead = document.querySelector('.hero .lead');
+  const lead = document.querySelector('.hero .lead'), card = document.getElementById('pc');
+  const row = document.getElementById('contact').parentElement;
   const fit = () => {
-    btn.style.width = '';
+    row.style.width = card.style.width = '';
     if (innerWidth < 900) return;
+    const all = document.createRange(); all.selectNodeContents(lead);
+    let edge = Math.max(...[...all.getClientRects()].map(r => r.right));
     const walk = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode());) {
       const i = n.data.indexOf('каждого');
       if (i < 0) continue;
       const r = document.createRange(); r.setStart(n, i + 6); r.setEnd(n, i + 7);
-      const w = r.getBoundingClientRect().right - btn.getBoundingClientRect().left;
-      if (w >= 170 && w <= 320) btn.style.width = w + 'px';
+      const end = r.getBoundingClientRect().right;
+      if (edge - end <= 16) edge = end;
     }
+    const left = lead.getBoundingClientRect().left;
+    const room = document.querySelector('.hero .shot').getBoundingClientRect().left - 24 - left;   // up to the photo
+    row.style.width = card.style.width = Math.min(room, Math.max(innerWidth > 1150 ? 390 : 310, edge - left)) + 'px';
   };
   document.fonts.ready.then(fit);
   addEventListener('load', fit);
