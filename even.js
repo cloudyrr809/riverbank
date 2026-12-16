@@ -5,7 +5,7 @@
 (() => {
   const pick = () => [...document.querySelectorAll('main p, main li, main dd, main figcaption, section p, section li, section dd, section figcaption')]
     // text only: a gallery item holding a photo looked like a 20-line paragraph and got squeezed, so the photos stopped opening
-    .filter(el => !el.closest('nav, dialog, .menu') && !el.querySelector('p, li, dd, ul, ol, div, img:not(.emo), picture, figure') && el.textContent.trim());
+    .filter(el => !el.closest('nav, dialog, .menu, .rev-strip, .rev-quote') && !el.querySelector('p, li, dd, ul, ol, div, img:not(.emo), picture, figure') && el.textContent.trim());
   const lines = (el, lh) => Math.round(el.getBoundingClientRect().height / lh);
   // the shortest line as a share of the longest (1 = all lines equal)
   const evenness = el => {

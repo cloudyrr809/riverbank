@@ -1,48 +1,65 @@
-"""Once a day takes the fresh reviews from the Yandex reviews widget and writes reviews.json.
-If Yandex changes the page or asks for a robot check, the old file stays and the run fails."""
-import html, json, re, sys, urllib.request
+"""Once a day takes all reviews from the RiverBank page on Yandex Maps and writes reviews.json:
+rating, the pinned quote, every review with real text (4-5 stars), its photos and the owner's reply.
+If Yandex changes the page or asks for a robot check, the run fails and the old file stays."""
+import json, re, sys, urllib.request
 
-URL = 'https://yandex.ru/maps-reviews-widget/205876874361?comments'
-LIMIT = 210
+URL = 'https://yandex.ru/maps/org/riverbank/205876874361/reviews/'
+# the big quote over the reviews: the guest's own words from one review; if that review is gone, the first good one
+QUOTE = ('часто бываю в таких местах, но сюда хочется вернуться вновь и вновь', 'Ирина С.')
+MONTHS = 'январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь'.split()
 
 
-def clean(t):
-    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', t)).split())
+def plural(n, one, few, many):
+    return one if n % 10 == 1 and n % 100 != 11 else few if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else many
 
 
-def excerpt(t):
-    """the guest's own words: whole sentences from the start, never rewritten"""
-    if len(t) <= LIMIT:
-        return t.rstrip('. ')
-    out = ''
-    for s in re.split(r'(?<=[.!?)])\s+', t):
-        if len(out) + len(s) + 1 > LIMIT:
-            break
-        out = (out + ' ' + s).strip()
-    if len(out) < 90:
-        out = t[:LIMIT].rsplit(' ', 1)[0]
-    return out.rstrip(' .,;:-') + '…'
+def tidy(t):
+    t = re.sub(r'[ \t]+', ' ', t.replace('\r', '')).strip()
+    t = re.sub(r' +([,.!?])', r'\1', t)
+    t = re.sub(r'([,.!?])(?=[А-ЯЁа-яё])', r'\1 ', t)       # «рады,что» -> «рады, что»
+    return re.sub(r'\n\s*\n+', '\n\n', t)
 
 
 def parse(page):
-    score = clean(re.search(r'mini-badge__stars-count">(.*?)<', page).group(1))
-    total = clean(re.search(r'class="mini-badge__rating"[^>]*>(.*?)</a>', page, re.S).group(1))
+    a = page.index('class="state-view">') + len('class="state-view">')
+    org = json.loads(page[a:page.index('</script>', a)])['stack'][0]['results']['items'][0]
+    r = org['ratingData']
     items = []
-    for block in page.split('<div class="comment">')[1:]:
-        name = clean(re.search(r'comment__name">(.*?)</p>', block, re.S).group(1))
-        date = clean(re.search(r'comment__date">(.*?)</p>', block, re.S).group(1))
-        text = clean(re.search(r'comment__text">(.*?)</p>', block, re.S).group(1))
-        stars = len(re.findall(r'class="stars-list__star"', block.split('comment__text')[0]))
-        if stars >= 4 and len(text) > 60:
-            items.append({'name': name, 'date': date, 'text': excerpt(text)})
-    if len(items) < 3:
-        raise ValueError('less than 3 reviews found: the page changed or Yandex asked for a check')
-    return {'score': score, 'total': total.replace('•', 'и'), 'items': items[:3]}
+    for x in org['reviewResults']['reviews']:
+        text = tidy(x.get('text') or '')
+        if x.get('rating', 0) < 4 or len(text) < 80:
+            continue
+        y, m = int(x['updatedTime'][:4]), int(x['updatedTime'][5:7])
+        reply = (x.get('businessComment') or {}).get('text')
+        items.append({
+            'name': x['author']['name'].strip(),
+            'date': f'{MONTHS[m - 1]} {y}',
+            'time': x['updatedTime'][:10],
+            'text': text,
+            'photos': [p['urlTemplate'] for p in x.get('photos', [])
+                       if p.get('type') == 'photo' and (p.get('moderation') or {}).get('status', 'ACCEPTED') == 'ACCEPTED'][:12],
+            'reply': tidy(reply) if reply else '',
+        })
+    if len(items) < 10:
+        raise ValueError(f'only {len(items)} reviews found: the page changed or Yandex asked for a check')
+    items.sort(key=lambda x: (bool(x['photos']), x['time']), reverse=True)
+    phrase, who = QUOTE
+    if not any(x['name'] == who and phrase in x['text'] for x in items):
+        first = next(x for x in items if 40 < len(re.split(r'(?<=[.!?])\s', x['text'])[0]) < 140)
+        phrase, who = re.split(r'(?<=[.!?])\s', first['text'])[0].rstrip('.!'), first['name']
+    n, k = r['reviewCount'], r['ratingCount']
+    return {
+        'score': f"{r['ratingValue']:.1f}".replace('.', ','),
+        'total': f"{n} {plural(n, 'отзыв', 'отзыва', 'отзывов')} и {k} {plural(k, 'оценка', 'оценки', 'оценок')}",
+        'quote': {'text': phrase[0].upper() + phrase[1:], 'name': who},
+        'items': items,
+    }
 
 
 if __name__ == '__main__':
-    req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ru'})
-    data = parse(urllib.request.urlopen(req, timeout=30).read().decode('utf-8'))
+    req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36',
+                                               'Accept-Language': 'ru-RU,ru;q=0.9'})
+    data = parse(urllib.request.urlopen(req, timeout=60).read().decode('utf-8'))
     with open(sys.argv[1] if len(sys.argv) > 1 else 'reviews.json', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write('\n')
