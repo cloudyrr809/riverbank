@@ -247,10 +247,13 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
    inside its own wrapper .ft-stage; its height is measured once on load and when it changes size (questions open),
    never while scrolling. Sizes are the site's own set: 12/13 labels, 17/20 text */
 .ft-stage{position:relative}
-/* the whole page is .ft-last (2026-12-16, second try): it stops when its end reaches the bottom of the screen, so nothing
-   above it is left behind, and the footer slides over its last screen. Pure CSS; the height is measured on load and when
-   it changes (questions open, photos load), never while scrolling. Phone and computer alike, as the user asked */
-.ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
+/* computer only: the whole page is .ft-last; it stops when its end reaches the bottom of the screen and the footer
+   slides over its last screen. Pure CSS; the height is measured on load and when it changes, never while scrolling.
+   A phone has no overlap: the footer simply follows the page. On the iPhone the held page got painted over the footer
+   again and again («подвал уходит за сайт»), and only a real iPhone shows it (2026-12-16) */
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
+}
 footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflow:hidden;background:var(--navy);color:var(--cream);
   --ln:rgba(245,241,232,.25);font-size:17px;line-height:1.45}
 .ft :where(p,ul){margin:0}
@@ -352,8 +355,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 <script>
 /* the map is drawn by Yandex's JavaScript API with the owner's free key (2026-12-16): the ready-made widget and the
    map constructor both put advert banners on the map. The key is public by design and is held to the site's own
-   addresses in the Yandex console. The map is loaded only when its box is near the screen and only in the box this
-   screen shows (phone block or footer). The wheel does not zoom it, so it does not catch the page's scrolling */
+   addresses in the Yandex console. Only the box this screen shows gets a map (phone block or footer). The wheel does not zoom it, so it does not catch the page's scrolling */
 (() => {
   const SRC = 'https://api-maps.yandex.ru/2.1/?apikey=42cfb304-cc4d-4c09-8c4e-04c7f43bc085&lang=ru_RU';
   const AT = [56.008771, 38.186871];
@@ -363,18 +365,25 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
     s.src = SRC; s.async = true; s.onload = () => ymaps.ready(ok); s.onerror = fail;
     document.head.appendChild(s);
   }));
-  const io = new IntersectionObserver(list => list.forEach(e => {
-    if (!e.isIntersecting) return;
-    io.unobserve(e.target);
+  const draw = el => {
+    if (el.dataset.map) return;
+    el.dataset.map = '1';
     load().then(() => {
-      const map = new ymaps.Map(e.target, {center: AT, zoom: 15, controls: ['zoomControl']},
-        {suppressMapOpenBlock: false});
+      const map = new ymaps.Map(el, {center: AT, zoom: 15, controls: ['zoomControl']}, {suppressMapOpenBlock: false});
       map.behaviors.disable('scrollZoom');
       map.geoObjects.add(new ymaps.Placemark(AT, {iconCaption: 'RiverBank'},
         {preset: 'islands#dotIconWithCaption', iconColor: '#1D3978'}));
     });
+  };
+  /* drawn ahead of time, a moment after the page itself has loaded, so it is ready when the person gets down to it;
+     if they get there first (the menu line), it is drawn as soon as the box is near */
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) draw(e.target);
   }), {rootMargin: '600px 0px'});
-  document.querySelectorAll('.ymap').forEach(el => io.observe(el));
+  const boxes = [...document.querySelectorAll('.ymap')];
+  boxes.forEach(el => io.observe(el));
+  const early = () => setTimeout(() => boxes.forEach(el => { if (el.offsetWidth) draw(el); }), 1200);
+  if (document.readyState === 'complete') early(); else addEventListener('load', early);
 })();
 </script>
 </div>
