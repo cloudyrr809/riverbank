@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="RiverBank">
 <meta property="og:title" content="Барнхаус 1 с баней и чаном у реки Воря — RiverBank, Щёлково">
 <meta property="og:description" content="Дом 50 м² до 4 гостей на берегу Вори, 35 км от МКАД. Русская баня на дровах, чан, беседка с мангалом. От 9 000 ₽ за ночь.">
-<link rel="stylesheet" href="house.css?v=a54229e8">
+<link rel="stylesheet" href="house.css?v=93b21c09">
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -85,7 +85,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <li><a href="new.html#dates">свободные даты</a></li>
       <li><a href="new.html#about">о&nbsp;нас</a></li>
       <li><a href="new.html#reviews">отзывы</a></li><li><a href="new.html#way">как&nbsp;добраться</a></li>
-      <li class="reach-li"><button class="contact" id="contact" type="button" aria-haspopup="dialog"><span class="m-t">написать</span><span class="d-t">связаться</span></button></li>
+      <li class="reach-li"><a class="contact" id="contact" href="#reach" role="button" aria-haspopup="dialog"><span class="m-t">написать</span><span class="d-t">связаться</span></a></li>
     </ul>
   </nav>
 </header>
@@ -244,7 +244,9 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
    inside its own wrapper .ft-stage; its height is measured once on load and when it changes size (questions open),
    never while scrolling. Sizes are the site's own set: 12/13 labels, 17/20 text */
 .ft-stage{position:relative}
-.ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000vh))}
+/* computer only. On a phone the footer is an ordinary block after the page: the sticky stop slipped on iPhone (the last
+   block was drawn over the footer, «the footer went behind the site»), and on a phone nothing moves while you scroll (2026-12-16) */
+@media (min-width:900px){ .ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000vh))} }
 footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflow:hidden;background:var(--navy);color:var(--cream);
   --ln:rgba(245,241,232,.25);font-size:17px;line-height:1.45}
 .ft :where(p,ul){margin:0}
@@ -272,7 +274,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 .ft-name .w{width:80%;margin-bottom:.2%}
 
 @media (min-width:900px){
-  footer.ft{padding:72px calc(var(--pad) + 32px) 0;font-size:20px}
+  footer.ft{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,72px));padding:72px calc(var(--pad) + 32px) 0;font-size:20px}
   .ft h3,.ft-copy{font-size:13px}
   .ft h3{margin-bottom:3.7px}
   .ft h3+ul{margin-top:-3px}
@@ -280,10 +282,11 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
   .ft-cols{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
   .ft-cols>div{grid-column:span 3}
   .ft-cols .ft-adr{grid-column:span 3}
-  .ft-mid{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:64px;padding-top:32px}
+  .ft-cols{margin-bottom:64px}
+  .ft-mid{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:32px}
   .ft-soc a{width:40px;height:40px}
   .ft-soc svg{width:20px;height:20px}
-  .ft-name{margin-top:64px}
+  .ft-name{margin-top:56px}
 }
 </style>
 
@@ -308,7 +311,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 (() => {
   /* the last block's height, for its sticky stop: measured on load and when its size changes, not while scrolling */
   const last = document.querySelector('.ft-last');
-  if (!last) return;
+  if (!last || !matchMedia('(min-width:900px)').matches) return;
   const set = () => last.style.setProperty('--lh', last.offsetHeight + 'px');
   set(); new ResizeObserver(set).observe(last);
 })();
@@ -317,8 +320,8 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 </article>
 </main>
 
-<script src="site.js?v=a54229e8"></script>
-<script src="anim.js?v=a54229e8"></script>
-<script src="even.js?v=a54229e8"></script>
+<script src="site.js?v=93b21c09"></script>
+<script src="anim.js?v=93b21c09"></script>
+<script src="even.js?v=93b21c09"></script>
 </body>
 </html>
