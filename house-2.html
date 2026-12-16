@@ -253,6 +253,14 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
    («подвал уходит за сайт») (2026-12-16) */
 .ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
 footer.ft{transform:translateZ(0)}
+/* phone: the footer fills the whole screen under the menu; the spare room goes above the bottom lines. lvh is the
+   screen with the browser's bars folded away (as it is at the end of a scroll) and it does not change while scrolling,
+   unlike dvh; svh is the fallback for old phones */
+@media (max-width:899px){
+  footer.ft{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,72px) + 12px);min-height:calc(100lvh - var(--bar,72px) + 12px)}
+  .ft-mid{margin-top:auto}
+  .ft-cols{margin-bottom:40px}
+}
 footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflow:hidden;background:var(--navy);color:var(--cream);
   --ln:rgba(245,241,232,.25);font-size:17px;line-height:1.45}
 .ft :where(p,ul){margin:0}
