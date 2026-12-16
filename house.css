@@ -21,32 +21,44 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .menu{display:none;position:absolute;left:0;right:0;top:72px;background:var(--cream);border-block:1px solid var(--line);padding:4px var(--pad) 18px}
 .menu.open{display:block}
 .menu li{list-style:none;border-bottom:1px solid var(--line)}
-.menu li:last-child,.menu li:nth-last-child(2){border:0}
-.menu>ul>li>a,.menu .sub-btn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;font-family:Bounded,sans-serif;font-weight:300;font-size:16px;text-transform:uppercase;cursor:pointer}
+.menu li:last-child{border:0}
+.menu>ul>li>a,.menu .sub-btn,.menu .contact{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;font-family:Bounded,sans-serif;font-weight:300;font-size:16px;text-transform:uppercase;cursor:pointer}
 /* phone: «домики» opens as an accordion, the sign says it can open */
 .menu .sub-btn::after{content:"+";font-size:22px}
 .menu .sub.open .sub-btn::after{content:"–"}
 .menu .sub-list{display:none}
 .menu .sub.open .sub-list{display:block}
 .menu .sub-list li{border:0}
-.menu .sub-list a{display:block;padding:0 0 12px 14px;opacity:.7}
+.menu .sub-list a{display:block;padding:0 0 14px 14px;font-family:Bounded,sans-serif;font-weight:300;font-size:16px;line-height:1.3;text-transform:uppercase;opacity:.7}
+.menu .contact .d-t{display:none}
 .menu .d-only{display:none}
 
-/* contact: the page blurs behind, three large line icons drop in; equal columns, icon centred over its label */
-.reach{margin:auto;border:0;padding:0;background:none;color:var(--navy);max-width:none;max-height:none;overflow:visible}
+/* contact: the page blurs behind, large line icons drop in: Telegram, the channel, WhatsApp, VK, a call.
+   Phone: one column of rows, icon then label, on the page's left line. Computer: equal columns in one row, icon centred over its label */
+.reach{margin:auto 0;width:100%;border:0;padding:0 var(--pad);background:none;color:var(--navy);max-width:none;max-height:none;overflow:visible}
 .reach::backdrop{background:rgba(245,241,232,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.reach ul{list-style:none;display:flex;gap:24px}
-.reach a{display:flex;flex-direction:column;align-items:center;gap:22px;width:230px;padding:14px 0}
+.reach ul{list-style:none;display:flex;flex-direction:column}
+.reach a{display:flex;align-items:center;gap:20px;padding:12px 0}
 .reach a:hover svg,.reach a:focus-visible svg{stroke:var(--coral)}
 .reach a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-.reach svg{width:80px;height:80px;fill:none;stroke:var(--navy);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
-.reach span{font-family:Bounded,sans-serif;font-weight:500;font-size:15px;line-height:1;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.reach svg{width:44px;height:44px;flex:none;fill:none;stroke:var(--navy);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.reach span{font-family:Bounded,sans-serif;font-weight:500;font-size:16px;line-height:1;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 .reach .x{position:fixed;top:22px;right:22px;width:52px;height:52px;display:grid;place-items:center;color:var(--navy)}
 .reach .x svg{width:28px;height:28px;stroke-width:1.6}
+@media (min-width:900px){
+  .reach{margin:auto;width:fit-content;padding:0}
+  .reach ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
+  .reach a{flex-direction:column;gap:22px;padding:14px 10px}
+  .reach svg{width:72px;height:72px;stroke-width:1.1}
+  .reach span{font-size:14px}
+}
+@media (min-width:900px) and (max-width:1100px){ .reach span{font-size:12px}.reach a{padding-inline:4px} }
 @media (prefers-reduced-motion:no-preference){
   .reach[open] li{animation:drop .34s cubic-bezier(.2,.8,.2,1) both}
-  .reach[open] li:nth-child(2){animation-delay:.06s}
-  .reach[open] li:nth-child(3){animation-delay:.12s}
+  .reach[open] li:nth-child(2){animation-delay:.05s}
+  .reach[open] li:nth-child(3){animation-delay:.1s}
+  .reach[open] li:nth-child(4){animation-delay:.15s}
+  .reach[open] li:nth-child(5){animation-delay:.2s}
   @keyframes drop{from{opacity:0;transform:translateY(-36px)}}
 }
 @media (min-width:900px){
@@ -56,8 +68,9 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
   /* on a computer: no phone in the corner, a "связаться" button in the menu line opens the contact tiles */
   .tools,.menu .m-only{display:none}
   .menu .d-only{display:list-item}
-  .menu .contact{height:38px;margin-top:8px;padding:0 18px;background:var(--navy);color:var(--cream);font-family:Bounded,sans-serif;font-weight:500;font-size:13px;text-transform:uppercase}
+  .menu .contact{display:block;width:auto;min-height:0;height:38px;margin-top:8px;padding:0 18px;background:var(--navy);color:var(--cream);font-family:Bounded,sans-serif;font-weight:500;font-size:13px;text-transform:uppercase}
   .menu .contact:hover{background:var(--coral);color:var(--navy)}
+  .menu .contact .m-t{display:none}.menu .contact .d-t{display:inline}
   .menu,.menu.open{display:block;position:static;border:0;background:none;padding:18px 0 0;width:100%}
   .menu>ul{display:flex;justify-content:center;gap:46px}
   .menu li{border:0;position:relative}
@@ -636,3 +649,16 @@ body{overflow-x:clip}
   }
   @supports not selector(::-webkit-scrollbar){ html{scrollbar-width:thin;scrollbar-color:#1D3978 #F5F1E8} }
 }
+
+/* 2026-12-16, audit: a new group stands three times further than the lines inside it (rows → «выбрать даты»,
+   rules → «в доме есть», prices → «баня и чан отдельно»), and every label is 12px by the letters from its text */
+@media (max-width:899px){
+  .cell .to{margin-top:40px}
+  .g-lists{margin-top:40px}
+  .book>div+div>p:first-child{margin-top:36px}
+  .fire h3+.lead{margin-top:-1px}
+  .cell.sage .big,.blk.dark .cell.sage .big{margin-top:7px}
+  .cell:not(.fire) .note b{margin-bottom:4px}
+  .fire .big+.lead{margin-top:4px}
+}
+@media (min-width:900px){ .g-lists ul{margin-top:5px} }
