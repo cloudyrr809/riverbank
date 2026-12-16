@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F1E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RiverBank">
+<link rel="apple-touch-icon" href="web/logo-mark.png">
+<link rel="icon" href="web/logo-mark.png">
+<title>RiverBank · брони</title>
+<!-- The owner's admin page (2026-12-16): which nights are taken in each house and what a night costs.
+     It writes data.json in the site's repository on GitHub with the owner's key; the site reads that file.
+     The key stays on the owner's phone (localStorage) and is never sent anywhere but GitHub. No guest data is kept -->
+<style>
+@font-face{font-family:Bounded;src:url(fonts/web/bounded.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Stetica;src:url(fonts/web/stetica-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Stetica;src:url(fonts/web/stetica-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--green:#668F80;--line:rgba(29,57,120,.16);--pad:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--navy) var(--cream);scrollbar-width:thin}
+body{background:var(--cream);color:var(--navy);font:400 17px/1.45 Stetica,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.lab{font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+/* top: the logo, what this is, whether everything is saved; under it the house and the tab. It stays on screen */
+.top{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;height:56px}
+.bar img{width:30px;height:auto}
+.bar h1{font-family:Bounded,sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;text-transform:uppercase}
+.state{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.state.busy i{background:var(--coral);animation:blink 1s infinite}
+.state.err i{background:var(--coral)}
+@keyframes blink{50%{opacity:.25}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--navy)}
+.seg button{height:44px;font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.seg button+button{border-left:1px solid var(--navy)}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--cream)}
+.tabs{display:flex;gap:24px;height:48px;align-items:stretch;margin-top:4px}
+.tabs button{position:relative;font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.5}
+.tabs button[aria-selected=true]{opacity:1}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--coral)}
+
+/* calendar: months one under another, a night is a square; taken nights are navy */
+main{padding-bottom:calc(400px + env(safe-area-inset-bottom))}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:16px 0 4px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border:1px solid var(--line);flex:none}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px 40px}
+.month{padding-top:24px}
+.month h2{font-family:Bounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
+.month h2 small{font-family:Stetica,sans-serif;font-weight:400;font-size:13px;text-transform:none;letter-spacing:0;opacity:.6}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{font-size:12px;opacity:.5;padding-bottom:6px}
+.grid button{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:52px;padding:6px 5px 5px;border:1px solid var(--line);text-align:left;transition:background .15s,color .15s}
+.grid button b{font-weight:500;font-size:16px;line-height:1}
+.grid button small{font-size:10px;line-height:1;opacity:.6;white-space:nowrap}
+.grid button small.own{opacity:1;font-weight:500;color:var(--navy)}
+.grid button small.own::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:3px;vertical-align:1px}
+.grid button.we b{color:var(--navy)}
+.grid button.busy{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.grid button.busy small{opacity:.55}
+.grid button.busy small.own{color:var(--cream)}
+.grid button:disabled{opacity:.28;cursor:default}
+.grid button.today{outline:2px solid var(--green);outline-offset:-2px}
+.grid button.sel{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+.grid button.sel small{opacity:.8}
+.grid button.sel small.own{color:var(--navy)}
+/* both houses at once: two small marks, «1» and «2», filled when that house is taken; the whole night navy when both are */
+.two{display:flex;gap:3px}
+.two i{display:grid;place-items:center;width:14px;height:14px;border:1px solid currentColor;font-style:normal;font-size:9px;line-height:1;opacity:.5}
+.two i.on{background:var(--navy);color:var(--cream);border-color:var(--navy);opacity:1}
+.grid button.busy .two i{border-color:var(--cream);opacity:1}
+.grid button.busy .two i.on{background:var(--cream);color:var(--navy)}
+
+/* the panel at the bottom: what is picked and what to do with it */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--cream);border-top:1px solid var(--navy);box-shadow:0 -10px 30px rgba(29,57,120,.08);padding:16px var(--pad) calc(16px + env(safe-area-inset-bottom))}
+.sheet .in{max-width:640px}
+.s-head{display:flex;align-items:flex-start;gap:12px}
+.s-head div{flex:1;min-width:0}
+.s-head b{display:block;font-family:Bounded,sans-serif;font-weight:700;font-size:17px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.s-head span{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.x{width:44px;height:44px;margin:-10px -10px 0 0;display:grid;place-items:center;flex:none}
+.x svg{width:20px;height:20px;stroke:var(--navy);stroke-width:1.6;fill:none}
+.s-hint{font-size:13px;opacity:.6;margin-top:6px}
+.s-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btn{height:52px;padding:0 16px;border:1px solid var(--navy);font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.dark{background:var(--navy);color:var(--cream)}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+.btn:disabled{opacity:.35;cursor:default}
+.s-price{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.s-price .field{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{height:52px;width:100%;padding:0 14px;border:1px solid var(--navy);background:#fff0;font-size:17px;border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus{outline:2px solid var(--coral);outline-offset:-2px}
+.s-price .btn{padding:0 12px}
+
+.toast{position:fixed;left:var(--pad);right:var(--pad);z-index:11;display:flex;align-items:center;gap:12px;max-width:560px;padding:12px 8px 12px 16px;background:var(--navy);color:var(--cream);font-size:15px;line-height:1.3;transition:opacity .25s,transform .25s}
+.toast.off{opacity:0;transform:translateY(8px);pointer-events:none}
+.toast span{flex:1}
+.toast button{height:40px;padding:0 10px;color:var(--coral);font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+
+/* the list of stays and the month's figures */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.stats div{background:var(--cream);padding:14px 14px 16px}
+.stats div.wide{grid-column:1/-1}
+@media (min-width:900px){ .stats{grid-template-columns:1fr 1fr 2fr} .stats div.wide{grid-column:auto} }
+.stats b{display:block;font-family:Bounded,sans-serif;font-weight:800;font-size:34px;line-height:1;margin-top:10px}
+.stats span{display:block;font-size:13px;opacity:.7;margin-top:6px}
+.stays h2{font-family:Bounded,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em;margin:36px 0 4px}
+.stay{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line);text-align:left}
+.stay .h{flex:none;width:32px;height:32px;display:grid;place-items:center;background:var(--navy);color:var(--cream);font-family:Bounded,sans-serif;font-weight:700;font-size:13px}
+.stay div{flex:1}
+.stay b{display:block;font-weight:500}
+.stay span{display:block;font-size:14px;opacity:.65}
+.stay svg{width:34px;height:11px;stroke:var(--navy);stroke-width:1.4;fill:none;flex:none}
+.empty{padding:28px 0;opacity:.6}
+
+/* prices */
+.prices{max-width:640px}
+.prices h2{font-family:Bounded,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em;margin:32px 0 6px}
+.prices p.note{font-size:14px;opacity:.7}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:16px}
+.own-list .stay .h{background:var(--coral);color:var(--navy)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.foot a,.foot button{flex:1 1 200px;text-decoration:none}
+
+/* login */
+.login{max-width:460px;margin:0 auto;padding:12svh var(--pad) 40px}
+.login img{width:56px}
+.login h1{font-family:Bounded,sans-serif;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;margin:24px 0 12px}
+.login p{margin-bottom:24px}
+.login .btn{width:100%;margin-top:12px}
+.login .err{color:#b2402a;font-size:15px;margin-top:12px}
+
+@media (min-width:900px){
+  :root{--pad:32px}
+  .head2{display:flex;gap:40px;align-items:center;padding-bottom:2px}
+  .head2 .seg{width:460px}
+  .tabs{margin-top:0}
+  .sheet{left:auto;right:24px;bottom:24px;width:440px;border:1px solid var(--navy);box-shadow:0 20px 50px rgba(29,57,120,.18)}
+  .toast{left:auto;right:24px;width:440px}
+  .grid button:not(:disabled):hover{border-color:var(--navy)}
+  main{padding-bottom:80px}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login" hidden>
+  <img src="web/logo-mark.png" alt="">
+  <h1>Брони RiverBank</h1>
+  <p>Здесь отмечаются занятые ночи и цены, сайт берёт их отсюда сам. Ключ доступа даёт администратор сайта, его нужно ввести один раз на&nbsp;этом телефоне</p>
+  <form id="lform">
+    <label class="field"><span class="lab">ключ доступа</span><input id="lkey" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+    <button class="btn dark" type="submit">войти</button>
+    <p class="err" id="lerr" aria-live="polite"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar"><img src="web/logo-mark.png" alt=""><h1>Брони</h1><p class="state" id="state" aria-live="polite"><i></i><span>загрузка</span></p></div>
+      <div class="head2">
+        <div class="seg" id="houses" role="group" aria-label="Дом"><button type="button" data-h="1" aria-pressed="true">дом 1</button><button type="button" data-h="2" aria-pressed="false">дом 2</button><button type="button" data-h="both" aria-pressed="false">оба</button></div>
+        <div class="tabs" role="tablist"><button type="button" role="tab" data-t="cal" aria-selected="true">календарь</button><button type="button" role="tab" data-t="list" aria-selected="false">брони</button><button type="button" role="tab" data-t="price" aria-selected="false">цены</button></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="t-cal">
+      <div class="legend"><span><i style="background:var(--navy)"></i>занято</span><span><i></i>свободно</span><span><i style="background:var(--coral);border-color:var(--coral)"></i>выбрано</span><span><i style="border:0;width:6px;height:6px;border-radius:50%;background:var(--coral)"></i>своя цена</span></div>
+      <div class="months" id="months"></div>
+    </section>
+    <section id="t-list" hidden></section>
+    <section id="t-price" class="prices" hidden>
+      <h2>Цена за ночь</h2>
+      <p class="note">Для обоих домов, за весь дом на двоих. На сайте меняется сразу везде: в календаре, в таблице цен и в ответе «сколько стоят сутки»</p>
+      <div class="pgrid">
+        <label class="field"><span class="lab">вс–чт</span><input data-k="wd" inputmode="numeric"></label>
+        <label class="field"><span class="lab">пятница</span><input data-k="fri" inputmode="numeric"></label>
+        <label class="field"><span class="lab">суббота</span><input data-k="sat" inputmode="numeric"></label>
+        <label class="field"><span class="lab">ещё один гость</span><input data-k="guest" inputmode="numeric"></label>
+      </div>
+      <h2>Свои цены на даты</h2>
+      <p class="note">Праздники, скидки. Ставятся в календаре: выберите ночи и впишите цену</p>
+      <div class="own-list" id="own-list"></div>
+      <div class="foot">
+        <a class="btn" href="new.html" target="_blank" rel="noopener">открыть сайт</a>
+        <button class="btn" type="button" id="logout">выйти на этом телефоне</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="in">
+    <div class="s-head"><div><b id="s-title"></b><span id="s-sub"></span></div><button class="x" type="button" id="s-x" aria-label="Снять выбор"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <p class="s-hint" id="s-hint"></p>
+    <div class="s-act"><button class="btn dark" type="button" id="a-busy">занято</button><button class="btn" type="button" id="a-free">свободно</button></div>
+    <div class="s-price">
+      <label class="field"><span class="lab">своя цена за ночь</span><input id="a-p" inputmode="numeric" placeholder="например 15000"></label>
+      <button class="btn coral" type="button" id="a-pset">поставить</button>
+      <button class="btn" type="button" id="a-preset" title="Вернуть цену по дню недели">обычная</button>
+    </div>
+  </div>
+</div>
+<div class="toast off" id="toast" role="status"><span id="t-text"></span><button type="button" id="t-undo">отменить</button></div>
+
+<script>
+(() => {
+const REPO = 'cloudyrr809/riverbank', FILE = 'data.json', API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
+const $ = id => document.getElementById(id);
+const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const DEF = {wd: 9000, fri: 10000, sat: 12000, guest: 1500};
+const pad2 = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const day = s => new Date(s + 'T00:00');
+const plus = (s, n) => { const d = day(s); d.setDate(d.getDate() + n); return iso(d); };
+const sp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const word = n => n % 10 === 1 && n % 100 !== 11 ? 'ночь' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'ночи' : 'ночей';
+const dm = s => { const d = day(s); return `${d.getDate()} ${GEN[d.getMonth()]}`; };
+const range = (a, b) => { const A = day(a), B = day(b); return a === b ? dm(a) : A.getMonth() === B.getMonth() && A.getFullYear() === B.getFullYear() ? `${A.getDate()}–${B.getDate()} ${GEN[B.getMonth()]}` : `${dm(a)} — ${dm(b)}`; };
+const nightsOf = (a, b) => { const r = []; for (let s = a; s <= b; s = plus(s, 1)) r.push(s); return r; };
+const today = iso(new Date());
+const hname = h => h === 'both' ? 'оба дома' : 'барнхаус ' + h;
+
+/* ---------- the data ---------- */
+let S = null, sha = null, key = localStorage.getItem('rb-key') || '';
+const norm = d => ({
+  busy: {1: new Set((d.busy || {})['1'] || []), 2: new Set((d.busy || {})['2'] || [])},
+  price: Object.assign({}, DEF, d.price || {}),
+  special: {1: Object.assign({}, (d.special || {})['1']), 2: Object.assign({}, (d.special || {})['2'])}
+});
+const plain = () => ({
+  busy: {1: [...S.busy[1]].sort(), 2: [...S.busy[2]].sort()},
+  price: S.price,
+  special: {1: sorted(S.special[1]), 2: sorted(S.special[2])},
+  updated: new Date().toISOString()
+});
+const sorted = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
+const priceOf = (h, s) => S.special[h][s] ?? (d => d === 5 ? S.price.fri : d === 6 ? S.price.sat : S.price.wd)(day(s).getDay());
+
+/* ---------- GitHub ---------- */
+const hdr = () => ({Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'});
+const b64 = str => { const u = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+async function pull(){
+  const r = await fetch(API, {headers: hdr(), cache: 'no-store'});
+  if (r.status === 401 || r.status === 403) throw 'key';
+  if (r.status === 404) { sha = null; const c = await fetch('data.json', {cache: 'no-cache'}).catch(() => null); return c && c.ok ? c.json() : {}; }
+  if (!r.ok) throw 'net';
+  const j = await r.json(); sha = j.sha; return JSON.parse(unb64(j.content));
+}
+let notes = [], dirty = false, saving = false, timer = 0;
+function queue(note){
+  if (note) notes.push(note);
+  dirty = true; localStorage.setItem('rb-pending', JSON.stringify(plain()));
+  status('busy', 'сохраняю');
+  clearTimeout(timer); timer = setTimeout(push, 700);
+}
+async function push(){
+  if (saving || !dirty) return;
+  saving = true; dirty = false;
+  const msg = notes.splice(0).join('; ') || 'данные';
+  const body = JSON.stringify(plain(), null, 1) + '\n';
+  try {
+    for (let i = 0; i < 2; i++) {
+      const r = await fetch(API, {method: 'PUT', headers: hdr(), body: JSON.stringify({message: 'админка: ' + msg.slice(0, 300), content: b64(body), ...(sha ? {sha} : {})})});
+      if (r.ok) { sha = (await r.json()).content.sha; break; }
+      if ((r.status === 409 || r.status === 422) && i === 0) { const g = await fetch(API, {headers: hdr(), cache: 'no-store'}); sha = g.ok ? (await g.json()).sha : null; continue; }
+      throw r.status === 401 || r.status === 403 ? 'key' : 'net';
+    }
+    if (!dirty) { localStorage.removeItem('rb-pending'); status('ok', 'сохранено ' + new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'})); }
+  } catch (e) {
+    dirty = true; notes.unshift(msg);
+    status('err', e === 'key' ? 'ключ не подходит' : 'нет связи, повторю');
+    if (e !== 'key') setTimeout(push, 8000);
+  } finally { saving = false; if (dirty && navigator.onLine) clearTimeout(timer), timer = setTimeout(push, 400); }
+}
+addEventListener('online', () => dirty && push());
+addEventListener('beforeunload', e => { if (dirty || saving) { e.preventDefault(); e.returnValue = ''; } });
+function status(kind, text){ const el = $('state'); el.className = 'state' + (kind === 'busy' ? ' busy' : kind === 'err' ? ' err' : ''); el.querySelector('span').textContent = text; }
+
+/* ---------- start: the key from the link (#k=…) or from this phone ---------- */
+const m = location.hash.match(/k=([^&]+)/);
+if (m) { key = decodeURIComponent(m[1]); localStorage.setItem('rb-key', key); history.replaceState(null, '', location.pathname); }
+$('lform').onsubmit = e => { e.preventDefault(); key = $('lkey').value.trim(); start(); };
+$('logout').onclick = () => { if (confirm('Выйти? На этом телефоне нужно будет снова ввести ключ')) { localStorage.removeItem('rb-key'); location.reload(); } };
+async function start(){
+  if (!key) { $('login').hidden = false; return; }
+  $('lerr').textContent = '';
+  try {
+    const d = await pull();
+    localStorage.setItem('rb-key', key);
+    S = norm(d);
+    const p = localStorage.getItem('rb-pending');          // changes that did not reach GitHub last time
+    if (p) { S = norm(JSON.parse(p)); queue('изменения, не сохранённые в прошлый раз'); } else status('ok', 'всё сохранено');
+    $('login').hidden = true; $('app').hidden = false;
+    drawAll();
+    const cur = document.querySelector('.month');          // this month first on screen
+    if (cur) scrollTo(0, 0);
+  } catch (e) {
+    $('login').hidden = false; $('app').hidden = true;
+    $('lerr').textContent = e === 'key' ? 'Ключ не подошёл. Проверьте, что он вставлен целиком' : 'Нет связи с GitHub. Проверьте интернет и попробуйте ещё раз';
+    if (e === 'key') localStorage.removeItem('rb-key');
+  }
+}
+
+/* ---------- house and tab ---------- */
+let H = localStorage.getItem('rb-h') || '1', tab = 'cal';
+$('houses').onclick = e => { const b = e.target.closest('button'); if (!b) return; H = b.dataset.h; localStorage.setItem('rb-h', H); clearSel(); drawAll(); };
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; clearSel(); drawAll(); scrollTo(0, 0); };
+const HS = () => H === 'both' ? ['1', '2'] : [H];
+
+/* ---------- calendar ---------- */
+let sel = null;   // {a, b, n}: first and last night picked, n taps so far
+function drawCal(){
+  const box = $('months'); box.innerHTML = '';
+  const t = new Date(); t.setDate(1);
+  for (let k = 0; k < 13; k++) {
+    const y = t.getFullYear(), mo = t.getMonth(), n = new Date(y, mo + 1, 0).getDate(), first = (new Date(y, mo, 1).getDay() + 6) % 7;
+    const sec = document.createElement('section'); sec.className = 'month'; sec.dataset.m = `${y}-${pad2(mo + 1)}`;
+    let taken = 0;
+    for (let d = 1; d <= n; d++) { const s = `${y}-${pad2(mo + 1)}-${pad2(d)}`; for (const h of HS()) if (S.busy[h].has(s)) taken++; }
+    const all = n * HS().length;
+    sec.innerHTML = `<h2>${MONTHS[mo]} ${y !== new Date().getFullYear() ? y : ''}<small>занято ${taken} из ${all}</small></h2><div class="wk"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>`;
+    const g = document.createElement('div'); g.className = 'grid';
+    // this month starts with this week: the weeks already over are not drawn
+    const skip = k === 0 ? Math.floor((first + new Date().getDate() - 1) / 7) * 7 : 0;
+    for (let i = skip; i < first; i++) g.append(document.createElement('span'));
+    for (let d = 1; d <= n; d++) {
+      if (first + d - 1 < skip) continue;
+      const s = `${y}-${pad2(mo + 1)}-${pad2(d)}`, b = document.createElement('button');
+      b.type = 'button'; b.dataset.d = s;
+      const on = HS().map(h => S.busy[h].has(s)), allOn = on.every(Boolean);
+      let low;
+      if (H === 'both') low = `<span class="two"><i class="${on[0] ? 'on' : ''}">1</i><i class="${on[1] ? 'on' : ''}">2</i></span>`;
+      else { const own = s in S.special[H]; low = `<small class="${own ? 'own' : ''}">${sp(priceOf(H, s))}</small>`; }
+      b.innerHTML = `<b>${d}</b>${low}`;
+      if (s < today) b.disabled = true;
+      if (allOn) b.classList.add('busy');
+      if (s === today) b.classList.add('today');
+      if (sel && s >= sel.a && s <= sel.b) b.classList.add('sel');
+      b.setAttribute('aria-label', `${dm(s)}${allOn ? ', занято' : ''}`);
+      g.append(b);
+    }
+    sec.append(g); box.append(sec);
+    t.setMonth(mo + 1);
+  }
+}
+$('months').onclick = e => {
+  const b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
+  const s = b.dataset.d;
+  if (!sel || sel.n >= 2) {
+    // a taken night picks its whole stay at once — the usual thing to do with it is to free it
+    if (HS().every(h => S.busy[h].has(s))) {
+      let a = s, z = s; const all = x => HS().every(h => S.busy[h].has(x));
+      while (all(plus(a, -1)) && plus(a, -1) >= today) a = plus(a, -1);
+      while (all(plus(z, 1))) z = plus(z, 1);
+      sel = {a, b: z, n: a === z ? 1 : 2};
+    } else sel = {a: s, b: s, n: 1};
+  } else if (s === sel.a && sel.a === sel.b) { clearSel(); return; }
+  else { if (s < sel.a) sel.a = s; else sel.b = s; sel.n = 2; }
+  drawCal(); drawSheet();
+};
+function clearSel(){ sel = null; drawSheet(); if (tab === 'cal') drawCal(); }
+$('s-x').onclick = clearSel;
+function drawSheet(){
+  const on = !!sel && tab === 'cal'; $('sheet').hidden = !on; if (!on) return;
+  const n = nightsOf(sel.a, sel.b), cnt = n.length;
+  $('s-title').textContent = `${range(sel.a, sel.b)}, ${cnt} ${word(cnt)}`;
+  $('s-sub').textContent = `${hname(H)} · заезд ${dm(sel.a)}, выезд ${dm(plus(sel.b, 1))}`;
+  $('s-hint').textContent = sel.n < 2 ? 'Нажмите ещё один день, чтобы выбрать несколько ночей подряд' : 'Нажмите любой день, чтобы начать новый выбор';
+  const allBusy = n.every(s => HS().every(h => S.busy[h].has(s))), noneBusy = n.every(s => HS().every(h => !S.busy[h].has(s)));
+  $('a-busy').disabled = allBusy; $('a-free').disabled = noneBusy;
+  $('a-preset').disabled = !n.some(s => HS().some(h => s in S.special[h]));
+  $('a-p').value = '';
+}
+let undo = null, tt = 0;
+function act(fn, text){
+  undo = JSON.stringify(plain());
+  fn(nightsOf(sel.a, sel.b));
+  const note = `${hname(H)}: ${text} ${range(sel.a, sel.b)}`;
+  sel = null; drawAll(); queue(note);
+  toast(note[0].toUpperCase() + note.slice(1));
+}
+$('a-busy').onclick = () => act(n => n.forEach(s => HS().forEach(h => S.busy[h].add(s))), 'занято');
+$('a-free').onclick = () => act(n => n.forEach(s => HS().forEach(h => S.busy[h].delete(s))), 'свободно');
+$('a-pset').onclick = () => {
+  const v = parseInt($('a-p').value.replace(/\D/g, ''), 10);
+  if (!(v >= 500 && v <= 500000)) { $('a-p').focus(); $('a-p').placeholder = 'впишите цену, например 15000'; return; }
+  act(n => n.forEach(s => HS().forEach(h => { S.special[h][s] = v; })), `цена ${sp(v)} ₽ на`);
+};
+$('a-p').onkeydown = e => { if (e.key === 'Enter') $('a-pset').click(); };
+$('a-preset').onclick = () => act(n => n.forEach(s => HS().forEach(h => { delete S.special[h][s]; })), 'обычная цена на');
+function toast(text, canUndo = true){
+  $('t-text').textContent = text; $('t-undo').hidden = !canUndo;
+  const t = $('toast'), sh = $('sheet');
+  t.style.bottom = (sh.hidden ? 16 : sh.offsetHeight + 12) + 'px';
+  t.classList.remove('off'); clearTimeout(tt); tt = setTimeout(() => t.classList.add('off'), 6000);
+}
+$('t-undo').onclick = () => { if (!undo) return; S = norm(JSON.parse(undo)); undo = null; drawAll(); queue('отмена последнего действия'); toast('Отменено', false); };
+
+/* ---------- stays and figures ---------- */
+function stays(h){
+  const r = [], list = [...S.busy[h]].filter(s => s >= today).sort();
+  for (const s of list) { const last = r[r.length - 1]; if (last && plus(last.b, 1) === s) last.b = s; else r.push({h, a: s, b: s}); }
+  return r;
+}
+function drawList(){
+  const box = $('t-list'), hs = HS(), now = new Date();
+  const mStat = (y, mo) => { const n = new Date(y, mo + 1, 0).getDate(); let t = 0, sum = 0;
+    for (let d = 1; d <= n; d++) { const s = `${y}-${pad2(mo + 1)}-${pad2(d)}`; for (const h of hs) if (S.busy[h].has(s)) { t++; sum += priceOf(h, s); } }
+    return {t, all: n * hs.length, sum}; };
+  const a = mStat(now.getFullYear(), now.getMonth()), nx = new Date(now.getFullYear(), now.getMonth() + 1, 1), b = mStat(nx.getFullYear(), nx.getMonth());
+  const pct = x => Math.round(100 * x.t / x.all) + '%';
+  let html = `<div class="stats">
+    <div><span class="lab">${MONTHS[now.getMonth()]}</span><b>${pct(a)}</b><span>занято ${a.t} ${word(a.t)} из ${a.all}</span></div>
+    <div><span class="lab">${MONTHS[nx.getMonth()]}</span><b>${pct(b)}</b><span>занято ${b.t} ${word(b.t)} из ${b.all}</span></div>
+    <div class="wide"><span class="lab">выручка за ${MONTHS[now.getMonth()]}</span><b>${a.sum >= 1e5 ? Math.round(a.sum / 1000) + 'к' : sp(a.sum)}</b><span>₽ за занятые ночи по ценам сайта, без чана, бани и гостей сверх двух</span></div>
+  </div>`;
+  const all = hs.flatMap(stays).sort((x, y) => x.a < y.a ? -1 : x.a > y.a ? 1 : x.h - y.h);
+  let mon = '';
+  html += '<div class="stays">';
+  if (!all.length) html += '<h2>Ближайшие брони</h2><p class="empty">Пока ни одной занятой ночи впереди</p>';
+  for (const x of all) {
+    const d = day(x.a), mk = MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    if (mk !== mon) { mon = mk; html += `<h2>${mk}</h2>`; }
+    const n = nightsOf(x.a, x.b).length;
+    html += `<button class="stay" type="button" data-h="${x.h}" data-a="${x.a}" data-b="${x.b}"><span class="h">${x.h}</span><div><b>${dm(x.a)} — ${dm(plus(x.b, 1))}</b><span>${n} ${word(n)} · барнхаус ${x.h}</span></div><svg viewBox="0 0 46 14"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button>`;
+  }
+  box.innerHTML = html + '</div>';
+}
+$('t-list').onclick = e => {
+  const b = e.target.closest('.stay'); if (!b) return;
+  if (H !== 'both') H = b.dataset.h;
+  sel = {a: b.dataset.a, b: b.dataset.b, n: 2}; tab = 'cal'; drawAll();
+  const m = document.querySelector(`.month[data-m="${b.dataset.a.slice(0, 7)}"]`);
+  if (m) scrollTo({top: m.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 8, behavior: 'smooth'});
+};
+
+/* ---------- prices ---------- */
+document.querySelectorAll('.pgrid input').forEach(inp => {
+  inp.onchange = () => {
+    const v = parseInt(inp.value.replace(/\D/g, ''), 10), k = inp.dataset.k;
+    if (!(v >= 0 && v <= 500000)) { inp.value = sp(S.price[k]); return; }
+    if (v === S.price[k]) { inp.value = sp(v); return; }
+    undo = JSON.stringify(plain());
+    S.price[k] = v; inp.value = sp(v);
+    const name = inp.previousElementSibling.textContent;
+    queue(`цена «${name}» ${sp(v)} ₽`); toast(`Цена «${name}»: ${sp(v)} ₽`);
+  };
+  inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
+});
+function drawPrice(){
+  document.querySelectorAll('.pgrid input').forEach(i => { if (document.activeElement !== i) i.value = sp(S.price[i.dataset.k]); });
+  const rows = [];
+  for (const h of ['1', '2']) for (const [s, v] of Object.entries(S.special[h])) if (s >= today) rows.push({h, s, v});
+  rows.sort((x, y) => x.s < y.s ? -1 : x.s > y.s ? 1 : x.h - y.h);
+  $('own-list').innerHTML = rows.length ? rows.map(r => `<div class="stay"><span class="h">${r.h}</span><div><b>${dm(r.s)}, ${sp(r.v)} ₽</b><span>барнхаус ${r.h}</span></div><button class="x" type="button" data-h="${r.h}" data-s="${r.s}" aria-label="Убрать свою цену"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>`).join('') : '<p class="empty">Своих цен впереди нет</p>';
+}
+$('own-list').onclick = e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  undo = JSON.stringify(plain()); delete S.special[b.dataset.h][b.dataset.s]; drawAll();
+  const t = `барнхаус ${b.dataset.h}: обычная цена на ${dm(b.dataset.s)}`; queue(t); toast(t[0].toUpperCase() + t.slice(1));
+};
+
+function drawAll(){
+  document.querySelectorAll('#houses button').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === H));
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  $('t-cal').hidden = tab !== 'cal'; $('t-list').hidden = tab !== 'list'; $('t-price').hidden = tab !== 'price';
+  if (tab === 'cal') drawCal(); else if (tab === 'list') drawList(); else drawPrice();
+  drawSheet();
+}
+start();
+})();
+</script>
+</body>
+</html>

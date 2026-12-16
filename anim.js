@@ -52,6 +52,26 @@
     }, { passive: false });
   }
 
+  /* 1б. every link to a place on the same page (menu, «выбрать даты», footer…) glides there instead of jumping
+     (2026-12-16). Computer: the same glide as the wheel. Phone: the browser's own smooth scroll, one move on a tap,
+     nothing tied to scrolling. The stop leaves room for the menu line (scroll-padding-top of the page) */
+  addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    const id = a && a.getAttribute('href').slice(1);
+    const el = id && document.getElementById(decodeURIComponent(id));
+    if (!el || el.tagName === 'DIALOG') return;
+    e.preventDefault();
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const y = Math.max(0, Math.min(max(), Math.round(el.getBoundingClientRect().top + scrollY - pad)));
+    history.pushState(null, '', '#' + id);
+    if (fine) {
+      if (!running) { target = animated = scrollY; }
+      target = y;
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    } else window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
   /* 2. photos drift inside their frames, as on domekwbrzozach.pl: the photo is taller than its frame
      (there 116%) and slides down through it while the frame goes up, so the photo lags behind the page.
      Each photo gets its own depth, so neighbours move at different speeds — that is what makes it alive.

@@ -956,6 +956,7 @@ body{overflow-x:clip}
    laid out for it, and when the real font arrives everything re-wraps and jumps */
 (()=>{const h=document.documentElement;h.classList.add('fl');let done=0;const show=()=>{if(done++)return;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('fl')))};
 if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f))).then(show,show);setTimeout(show,2500)})()</script>
+<script src="rbdata.js?v=de763620"></script>
 </head>
 <body>
 <header class="top">
@@ -1012,12 +1013,12 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <div class="days" id="days"></div>
       <div class="legend"><span><i style="background:color-mix(in srgb,var(--navy) 12%,var(--cream))"></i>занято</span><span><i style="background:var(--coral)"></i>ваши даты</span></div>
       <div class="c-terms">
-        <p>Ещё&nbsp;один гость +1500&nbsp;₽</p>
+        <p>Ещё&nbsp;один гость +<span data-p="guest" data-plain>1500</span>&nbsp;₽</p>
         <p>Заезд с&nbsp;<b>15:00</b>, выезд до&nbsp;<b>12:00</b></p>
       </div>
     </div>
     <div class="c-book">
-      <div class="guests"><span id="g-l">гостей</span><div class="gsel"><button type="button" id="gbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="g-l gbtn"><span id="gval">2</span><svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><ul class="glist" id="glist" role="listbox" aria-labelledby="g-l" tabindex="-1" hidden><li role="option" data-g="1" aria-selected="false"><b>1</b></li><li role="option" data-g="2" aria-selected="true"><b>2</b></li><li role="option" data-g="3" aria-selected="false"><b>3</b><span>+1&nbsp;500&nbsp;₽ за&nbsp;ночь</span></li><li role="option" data-g="4" aria-selected="false"><b>4</b><span>+3&nbsp;000&nbsp;₽ за&nbsp;ночь</span></li></ul></div></div>
+      <div class="guests"><span id="g-l">гостей</span><div class="gsel"><button type="button" id="gbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="g-l gbtn"><span id="gval">2</span><svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><ul class="glist" id="glist" role="listbox" aria-labelledby="g-l" tabindex="-1" hidden><li role="option" data-g="1" aria-selected="false"><b>1</b></li><li role="option" data-g="2" aria-selected="true"><b>2</b></li><li role="option" data-g="3" aria-selected="false"><b>3</b><span>+<span data-p="guest">1&nbsp;500</span>&nbsp;₽ за&nbsp;ночь</span></li><li role="option" data-g="4" aria-selected="false"><b>4</b><span>+<span data-p="guest*2">3&nbsp;000</span>&nbsp;₽ за&nbsp;ночь</span></li></ul></div></div>
       <div class="sum" id="sum" aria-live="polite"></div>
       <div class="act"><a class="main" id="tg" href="https://t.me/+79160700107" target="_blank" rel="noopener">написать в&nbsp;Telegram</a><a href="tel:+79160700107">позвонить</a></div>
       <p class="tg-note" id="tg-note" aria-live="polite"></p>
@@ -1025,10 +1026,10 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
     <div class="c-price">
       <h3>цена за&nbsp;ночь, дом на&nbsp;двоих</h3>
       <dl>
-        <div><dt>вс–чт</dt><dd>9&nbsp;000 ₽</dd></div>
-        <div><dt>пятница</dt><dd>10&nbsp;000 ₽</dd></div>
-        <div><dt>суббота</dt><dd>12&nbsp;000 ₽</dd></div>
-        <div><dt>ещё&nbsp;один гость</dt><dd>+1500&nbsp;₽</dd></div>
+        <div><dt>вс–чт</dt><dd><span data-p="wd">9&nbsp;000</span> ₽</dd></div>
+        <div><dt>пятница</dt><dd><span data-p="fri">10&nbsp;000</span> ₽</dd></div>
+        <div><dt>суббота</dt><dd><span data-p="sat">12&nbsp;000</span> ₽</dd></div>
+        <div><dt>ещё&nbsp;один гость</dt><dd>+<span data-p="guest" data-plain>1500</span>&nbsp;₽</dd></div>
       </dl>
       <p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00</p>
     </div>
@@ -1128,7 +1129,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
   <div class="faq">
       <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Баня есть только у&nbsp;<a href="house-1.html">первого дома</a>. Остальное одинаково: 50&nbsp;м², до&nbsp;четырёх гостей, свой&nbsp;чан, беседка и&nbsp;костёр</p></details>
       <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите мне. Пришлю реквизиты для&nbsp;предоплаты домика</p></details>
-      <details><summary><span>Сколько стоят сутки?</span><i aria-hidden="true"></i></summary><p>Вс–чт 9&nbsp;000 ₽, пятница 10&nbsp;000 ₽, суббота 12&nbsp;000 ₽ за&nbsp;весь домик. Чан и&nbsp;баня оплачиваются отдельно</p></details>
+      <details><summary><span>Сколько стоят сутки?</span><i aria-hidden="true"></i></summary><p>Вс–чт <span data-p="wd">9&nbsp;000</span> ₽, пятница <span data-p="fri">10&nbsp;000</span> ₽, суббота <span data-p="sat">12&nbsp;000</span> ₽ за&nbsp;весь домик. Чан и&nbsp;баня оплачиваются отдельно</p></details>
       <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом свободен, можно приехать раньше или&nbsp;уехать позже, уточните заранее</p></details>
       <details><summary><span>Дети живут бесплатно?</span><i aria-hidden="true"></i></summary><p>Да, если&nbsp;ребёнку не&nbsp;нужно отдельное спальное место</p></details>
       <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, только предупредите заранее</p></details>
@@ -1322,13 +1323,21 @@ document.getElementById('contact').onclick = () => { reach.showModal(); reach.fo
 document.getElementById('contact-m').onclick = e => { e.preventDefault(); setMenu(false); reach.showModal(); reach.focus(); };   // the same tiles from the menu line, which stays on screen
 reach.addEventListener('click', e => { if(e.target === reach || e.target.closest('.x')) reach.close(); });
 
-/* calendar, sample occupancy */
+/* calendar: the nights taken and the prices are the owner's (admin.html writes data.json). D0 is data.json as it was
+   when the site was built; rbData (rbdata.js) brings the fresh one a moment later and the calendar is drawn again */
 const months = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const gen = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const wd = ['вс','пн','вт','ср','чт','пт','сб'];
-const busy = [['2026-12-04','2026-12-05','2026-12-12','2026-12-13','2026-12-19','2026-12-30','2026-12-31','2027-01-01','2027-01-02'],
-              ['2026-12-05','2026-12-06','2026-12-13','2026-12-26','2026-12-31','2027-01-01','2027-01-04','2027-01-05']];
-const price = d => [9000,9000,9000,9000,9000,10000,12000][d.getDay()];
+const D0 = /*rb-data*/{"busy": {"1": ["2026-12-04", "2026-12-05", "2026-12-12", "2026-12-13", "2026-12-19", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], "2": ["2026-12-05", "2026-12-06", "2026-12-13", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-04", "2027-01-05"]}, "price": {"wd": 9000, "fri": 10000, "sat": 12000, "guest": 1500}, "special": {"1": {}, "2": {}}}/*rb-data-end*/;
+let busy, P, special;
+function useData(d){
+  busy = [(d.busy || {})['1'] || [], (d.busy || {})['2'] || []];
+  P = Object.assign({wd: 9000, fri: 10000, sat: 12000, guest: 1500}, d.price);
+  special = [(d.special || {})['1'] || {}, (d.special || {})['2'] || {}];
+}
+useData(D0);
+/* a night's price: the owner's own price for that date, otherwise by the day of the week */
+const price = (d, h = house) => special[h][iso(d)] ?? [P.wd, P.wd, P.wd, P.wd, P.wd, P.fri, P.sat][d.getDay()];
 const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const money = n => n.toLocaleString('ru-RU');
 const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
@@ -1368,7 +1377,7 @@ function summary(){
   if(!(a && b)) msg = 'Здравствуйте! Хочу узнать про свободные даты';
   if(!a){ sum.textContent = 'Выберите дату заезда'; return; }
   if(!b){ sum.textContent = `Заезд ${a.getDate()} ${gen[a.getMonth()]}. Теперь выберите дату выезда`; return; }
-  const g = gcount, extra = 1500*Math.max(0, g-2), nights = [];
+  const g = gcount, extra = P.guest*Math.max(0, g-2), nights = [];
   for(let d = new Date(a); d < b; d = plus(d,1)) nights.push(d);
   let rows;
   if(nights.length <= 3) rows = nights.map(d => [`${wd[d.getDay()]}, ${d.getDate()} ${gen[d.getMonth()]}`, price(d)]);
@@ -1431,7 +1440,8 @@ tg.onclick = () => {
 /* the line under the badge is a small advert that follows the season: a reason to come and the nearest free
    dates for it (two nights in either house); a click picks those dates in the calendar.
    Outside the holidays it offers the nearest free weekend. Holiday windows are rough, to be checked with the owners */
-(function(){
+function offer(){
+  window.RB = null;
   const Y = today.getFullYear(), D = (m, d, y = Y) => new Date(y, m-1, d);
   const ny = today.getMonth() === 11 ? Y + 1 : Y;
   const offers = [
@@ -1458,13 +1468,17 @@ tg.onclick = () => {
   const [h, d] = hit, e = plus(d,2), link = document.getElementById('near');
   const pick = () => { house = h; a = d; b = e; view = new Date(d.getFullYear(), d.getMonth(), 1); render(); };
   window.RB = {h, d, e, call, pick};
-  if(!link) return;
-  link.querySelector('small').textContent = call;
-  link.querySelector('b').textContent = span(d, e);
-  link.onclick = pick;
-})();
-if(window.RB){ document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
+  if(link){
+    link.querySelector('small').textContent = call;
+    link.querySelector('b').textContent = span(d, e);
+    link.onclick = pick;
+  }
+  if(window.RB){ document.getElementById('pc').onclick = RB.pick; document.getElementById('cta-d').textContent = 'свободно ' + span(RB.d, RB.e); document.getElementById('cta').onclick = RB.pick; }
+}
+offer();
 render();
+/* the owner's fresh data: the nights, the prices and the nearest free dates are drawn again */
+if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() => {});
 </script>
 <script>
 /* questions (2026-12-16, redone): only one open; the answer slides open and shut together with its bottom padding,
@@ -1500,7 +1514,7 @@ render();
   }));
 })();
 </script>
-<script src="anim.js?v=abe76d8c"></script>
+<script src="anim.js?v=99bb602d"></script>
 <script src="even.js?v=c203fc49"></script>
 <script>
 </script>
