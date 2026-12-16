@@ -873,7 +873,8 @@ body{overflow-x:clip}
   .rev-foot{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:32px}
   .rev-foot .way-go{flex:0 1 420px}
   .rev-nav{display:flex;align-items:center;gap:8px}
-  .rev-count{margin-right:16px;opacity:.6}
+  .rev-count{margin-right:16px;min-width:11em;text-align:right;font-variant-numeric:tabular-nums;opacity:.6;transition:opacity .25s}
+  .rev-count.moving{opacity:0;transition-duration:.12s}
   .rev-nav button{display:grid;place-items:center;width:72px;height:56px;border:1px solid var(--line);transition:background .2s,border-color .2s}
   .rev-nav button:hover:not(:disabled){background:var(--navy);border-color:var(--navy)}
   .rev-nav button:disabled{opacity:.35;cursor:default}
@@ -882,6 +883,25 @@ body{overflow-x:clip}
   .rev-prev .arrow{transform:scaleX(-1)}
   .rd-top,.rd-body{padding-left:32px;padding-right:32px}
   .rd-body{padding-top:28px;padding-bottom:40px}
+}
+
+/* «отзывы», «как добраться», «вопросы»: three separate blocks, one and the same air between them (2026-12-16).
+   Phone: --sec, a full-width line, --sec again. Computer: the framed blocks stand --sec apart */
+:root{--sec:64px}
+.rev,.way{padding:var(--sec) 0;border-top:1px solid var(--line)}
+.rev-box,.way-box{border-block:0}
+.rev-head,.way-head{padding-top:0}
+.rev-foot{padding-bottom:0}
+.faq-s{padding-top:var(--sec);border-top:1px solid var(--line)}
+@media (min-width:900px){
+  :root{--sec:144px}
+  .about{padding-bottom:var(--sec)}
+  .rev,.way{padding:0 0 var(--sec);border-top:0}
+  .rev-box,.way-box{border-block:1px solid var(--line)}
+  .rev-head{padding-top:40px}
+  .way-head{padding-top:40px}
+  .rev-foot{padding-bottom:32px}
+  .faq-s{padding-top:0;border-top:0}
 }
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -1399,7 +1419,11 @@ render();
   dlg.querySelector('.rd-x').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => document.documentElement.style.overflow = '');
-  strip.addEventListener('scroll', count, {passive: true});
+  let still;
+  strip.addEventListener('scroll', () => {
+    cnt.classList.add('moving'); clearTimeout(still);
+    still = setTimeout(() => { count(); cnt.classList.remove('moving'); }, 140);
+  }, {passive: true});
   prev.addEventListener('click', () => strip.scrollBy({left: -strip.clientWidth, behavior: 'smooth'}));
   next.addEventListener('click', () => strip.scrollBy({left: strip.clientWidth, behavior: 'smooth'}));
   let w = innerWidth;
