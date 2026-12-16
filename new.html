@@ -1058,6 +1058,9 @@ html{overflow-anchor:none}
   .hero .pc b{font-size:14px}
   .hero .pc-btn{height:32px;font-size:11px}
 }
+/* computer: the lead is always five lines, at any window size; without this a few spare pixels of width made it four
+   (the user, 2026-12-16) */
+@media (min-width:900px){ .hero .lead{max-width:21.4em} }
 /* no thin line between photos and the blocks next to them in «о нас» (2026-12-16) */
 .about .sheet{gap:0;background:var(--cream)}
 </style>
