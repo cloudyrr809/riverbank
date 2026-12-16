@@ -562,3 +562,62 @@ body{overflow-x:clip}
   .about .two li:nth-child(4){break-after:column;-webkit-column-break-after:always}
 }
 
+
+/* one type system for the whole site, taken from «о нас» on the main page (2026-12-16).
+   phone: heading 34, big word 56, all text 17, labels and buttons 12. computer: 40 / 80 / 20 / 13. Only palette colours. */
+:root{--h:34px;--big:56px;--t:17px;--l:12px}
+@media (min-width:900px){ :root{--h:40px;--big:80px;--t:20px;--l:13px} }
+.head h2,.info h2,.book h2{font-size:var(--h);line-height:1}
+.head .hook,.info .lead,.pane li,.about .two li,.grp p,.grp li,
+.cell .lead,.cell>p,.cell .note,.cell .rows div,.fire .note,.fire .lead,.g-rules dd,.g-lists li,
+.book p,.book dl div,.other b{font-size:var(--t);line-height:1.45}
+.pane h3,.about .key,.grp h3,.cell h3,.cell .note b,.fire .note b,.g-rules dt,.g-lists h3,.tabs b,.act a,.other small{
+  font-family:Bounded,sans-serif;font-size:var(--l);font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.grp h3,.cell .note b,.fire .note b,.other small{opacity:1}
+.cell h3{margin:0}
+.cell{container-type:inline-size}
+.cell .big,.cell.sm .big,.cell:not(.sm) .big{font-size:min(var(--big),16.5cqw)}
+.cell.yr .big{font-size:min(var(--big),12cqw)}
+@media (max-width:899px){ .tabs b{font-size:min(12px,3.05vw);text-transform:none;letter-spacing:0;line-height:1.2} }
+/* colours: nothing outside the palette; on green the text is cream, as on the main page */
+.cell.sage,.blk.dark .cell.sage{color:var(--cream)}
+.cell.sage h3,.cell.sage .note b{color:var(--navy);opacity:1}
+.book{color:var(--cream)}
+.book dl div{border-bottom-color:rgba(245,241,232,.4)}
+.act a{border-color:var(--cream);min-height:54px}
+.act a.main{color:var(--navy);font-weight:700}
+.act a:not(.main):hover,.act a.main:hover{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+/* «выбрать даты»: the same link row as on the main page; a new group, so clearly more air above it */
+.cell .rows{margin-top:20px}
+.cell .to{display:flex;flex-direction:column;margin-top:32px;border-top:1px solid var(--line)}
+.cell .to a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:calc(8px + var(--sh,3.4px)) 0 calc(8px - var(--sh,3.4px));border-bottom:1px solid var(--line);text-decoration:none;font-family:Bounded,sans-serif;font-weight:700;font-size:var(--l);line-height:1.2;text-transform:uppercase}
+.cell .to small{display:block;margin-top:3px;font-family:Stetica,sans-serif;font-weight:400;font-size:var(--t);line-height:1.45;text-transform:none;opacity:.8}
+.cell .to .arrow{width:40px;height:12px}
+.cell.coral .to,.cell.coral .to a{border-color:rgba(29,57,120,.35)}
+.cell.coral .to .arrow{stroke:var(--navy)}
+.blk.dark .cell:not(.sage):not(.coral) .to,.blk.dark .cell:not(.sage):not(.coral) .to a{border-color:rgba(245,241,232,.25)}
+@media (max-width:899px){ .cell .to a{--sh:3.75px} }
+/* 12px by the letters from a label to what stands under it */
+.cell:not(.sm) .big,.cell .big{margin-top:var(--gb,7px)}
+.cell h3+.lead,.cell h3+p:not(.big),.cell h3+.rows{margin-top:var(--gt,4px)}
+.cell.sage .big,.blk.dark .cell.sage .big{font-size:min(var(--big),13.5cqw)}
+@media (max-width:899px){
+  :root{--gb:8px;--gt:5px}
+  .fire h3+.lead{margin-top:3px}
+  .cell.fire .note b,.fire .note b{margin-bottom:4px}
+  .pane ul,.about .two{margin-top:2px}
+  .g-lists ul{margin-top:5px}
+  .grp p,.grp ul{margin-top:4px}
+}
+@media (min-width:900px){
+  .cell .big,.cell.sm .big,.cell:not(.sm) .big,.blk.dark .cell.sage .big{font-size:min(var(--big),13.5cqw);margin-top:4px}
+  .cell.yr .big{font-size:min(var(--big),12cqw)}
+  .cell .note b,.fire .note b{margin-bottom:4px}
+  .cell .to{margin-top:40px}
+  .pane ul,.about .two{margin-top:0}
+  .grp p,.grp ul{margin-top:4px}
+  .g-lists h3{padding-bottom:0;border-bottom:0}
+  .g-lists ul{margin-top:4px}
+  .g-lists li:first-child{padding-top:0}
+}
+@media (max-width:899px){ .fire h3+.lead{margin-top:1px} }

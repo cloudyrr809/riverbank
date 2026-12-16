@@ -747,6 +747,17 @@ body{overflow-x:clip}
   .about .i-house p.big,.about .i-bath p.big{margin-top:-.1em}
   .about .i-river p.big{margin-top:calc(4px - .15em)}
 }
+
+/* calendar and questions use the same sizes as «о нас»: text 17 / 20, labels 12 / 13; only the calendar's own
+   numbers stay small, or seven days would not fit (2026-12-16) */
+#dates .guests,#dates .sum,#dates .bill,#dates .c-price dt,#dates .c-price dd,#dates p.c-price,
+.faq p,.faq summary,.faq summary span,.f-l p{font-size:17px;line-height:1.45}
+#dates .c-price h3{font-size:12px}
+@media (min-width:900px){
+  #dates .guests,#dates .sum,#dates .bill,#dates .c-price dt,#dates .c-price dd,#dates p.c-price,
+  .faq p,.faq summary,.faq summary span,.f-l p{font-size:20px}
+  #dates .c-price h3,#dates .week,#dates .week span,#dates .act a{font-size:13px}
+}
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
