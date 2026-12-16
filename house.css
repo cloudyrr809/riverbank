@@ -562,12 +562,3 @@ body{overflow-x:clip}
   .about .two li:nth-child(4){break-after:column;-webkit-column-break-after:always}
 }
 
-/* phone: the header is pinned (fixed), not sticky. On an iPhone a fast flick up from the very bottom brings the
-   browser bars back, and a sticky header can trail the page for a moment and leave a gap above it. A fixed one is
-   held by the browser itself; the page starts under it (padding = its height, measured once on load). Should any
-   gap still open, it shows the same cream as the header, never the page sliding behind it (2026-12-16) */
-@media (max-width:899px){
-  .top{position:fixed;top:0;left:0;right:0}
-  body{padding-top:var(--bar,72px)}
-  .top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--cream)}
-}
