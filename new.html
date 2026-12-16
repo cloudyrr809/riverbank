@@ -1247,13 +1247,12 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
    inside its own wrapper .ft-stage; its height is measured once on load and when it changes size (questions open),
    never while scrolling. Sizes are the site's own set: 12/13 labels, 17/20 text */
 .ft-stage{position:relative}
-/* computer only: the whole page is .ft-last; it stops when its end reaches the bottom of the screen and the footer
-   slides over its last screen. Pure CSS; the height is measured on load and when it changes, never while scrolling.
-   A phone has no overlap: the footer simply follows the page. On the iPhone the held page got painted over the footer
-   again and again («подвал уходит за сайт»), and only a real iPhone shows it (2026-12-16) */
-@media (min-width:900px) and (hover:hover) and (pointer:fine){
-  .ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
-}
+/* the whole page is .ft-last: it stops when its end reaches the bottom of the screen and the footer slides over its
+   last screen. Pure CSS; the height is measured on load and when it changes, never while scrolling. Phone and computer.
+   translateZ(0) gives the footer its own drawing layer: without it the iPhone painted the held page over the footer
+   («подвал уходит за сайт») (2026-12-16) */
+.ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
+footer.ft{transform:translateZ(0)}
 footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflow:hidden;background:var(--navy);color:var(--cream);
   --ln:rgba(245,241,232,.25);font-size:17px;line-height:1.45}
 .ft :where(p,ul){margin:0}
@@ -1285,7 +1284,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 .ft-name .w{width:80%;margin-bottom:.2%}
 
 @media (min-width:900px){
-  footer.ft{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,72px));padding:32px calc(var(--pad) + 32px) 0;font-size:20px}
+  footer.ft{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,72px) + 12px);padding:44px calc(var(--pad) + 32px) 0;font-size:20px}
   .ft h3,.ft-copy{font-size:13px}
   .ft h3{margin-bottom:4px}
   .ft h3+ul{margin-top:-1px}
@@ -1642,11 +1641,9 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
     /* near the end of the page the footer lies over the last block, which is held in place (.ft-last). Changing its
        height there shifted the questions. «over» is how far the footer has come onto it */
     const last = document.querySelector('.ft-last'), sec = d.closest('.faq-s');
-    if (last && getComputedStyle(last).position === 'sticky') {
+    if (last) {
       const svh = parseFloat(getComputedStyle(last).top) + last.offsetHeight;
-      last.style.position = 'static';                         // where its end would be if nothing held it
-      const over = svh - last.getBoundingClientRect().bottom;
-      last.style.position = '';
+      const over = svh - document.querySelector('footer.ft').getBoundingClientRect().top;   // the footer stands where the page would end
       if (shut) {
         /* shutting: the block keeps its height, so nothing above moves */
         if (over + d.querySelector('p').offsetHeight > 0) sec.style.minHeight = sec.offsetHeight + 'px';
