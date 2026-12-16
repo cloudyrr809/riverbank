@@ -291,7 +291,7 @@ section.blk{margin:72px 6px 0}
   .grp p,.grp li{font-size:clamp(16px,1.2vw,19px)}
   /* a row is as high as a column is wide (cqw = the block's width), so 3 columns by 4 rows is exactly 3:4 */
   section.blk{container-type:inline-size}
-  .lay{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:calc((100cqw - 13px) / 12);grid-auto-flow:row;border:1px solid var(--line)}
+  .lay{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(calc((100cqw - 13px) / 12),auto);grid-auto-flow:row;border:1px solid var(--line)}
   .lay>*{grid-column:var(--c,span 4);grid-row:var(--r,auto)}
   .lay>.head{grid-column:1/-1}
   /* four even tiles a row: each photo cell is 3:4 like the photos themselves, so a photo is seen whole */
@@ -667,5 +667,9 @@ body{overflow-x:clip}
 @media (min-width:900px){ .menu .m-way{display:none}.menu .d-way{display:flex} }
 
 /* the first screen's lead is body text of the site's set (2026-12-16): 17 phone / 20 computer */
-.h-hero .lead{font-size:17px}
-@media (min-width:900px){ .h-hero .lead{font-size:20px} }
+@media (max-width:899px){.h-hero .lead{font-size:17px}}
+
+/* no thin line between photos and the blocks next to them: photos stand edge to edge (2026-12-16) */
+.acc{gap:0;background:none}
+.lay{gap:0;background:var(--bg)}
+.sheet.in>.head,.rooms{border-top:0;border-bottom:0}

@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="web/apple-touch-icon.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="house.css?v=10de6406">
+<link rel="stylesheet" href="house.css?v=61886c52">
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -247,18 +247,24 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
    inside its own wrapper .ft-stage; its height is measured once on load and when it changes size (questions open),
    never while scrolling. Sizes are the site's own set: 12/13 labels, 17/20 text */
 .ft-stage{position:relative}
-/* the whole page is .ft-last: it stops when its end reaches the bottom of the screen and the footer slides over its
-   last screen. Pure CSS; the height is measured on load and when it changes, never while scrolling. Phone and computer.
-   translateZ(0) gives the footer its own drawing layer: without it the iPhone painted the held page over the footer
-   («подвал уходит за сайт») (2026-12-16) */
-.ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
-footer.ft{transform:translateZ(0)}
+/* computer only: the whole page is .ft-last; it stops when its end reaches the bottom of the screen and the footer
+   slides over its last screen. Pure CSS; the height is measured on load and when it changes, never while scrolling.
+   A phone has plain scrolling, the footer follows the page (the user, 2026-12-16: the overlap got in the way of
+   the questions) */
+@media (min-width:900px){
+  .ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
+  footer.ft{transform:translateZ(0)}
+}
 /* phone: the footer fills the whole screen under the menu; the spare room goes above the bottom lines. lvh is the
    screen with the browser's bars folded away (as it is at the end of a scroll) and it does not change while scrolling,
    unlike dvh; svh is the fallback for old phones */
 @media (max-width:899px){
   footer.ft{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,72px) + 12px);min-height:calc(100lvh - var(--bar,72px) + 12px)}
-  .ft-mid{margin-top:auto}
+  /* the spare room is split: above the line and above the big logo, which stands at the very bottom. «footer.ft» in
+     front: the plain .ft-mid / .ft-name rules further down would win otherwise, and all the room fell under the logo */
+  footer.ft .ft-mid,footer.ft .ft-name{margin-top:auto}
+  footer.ft .ft-mid{padding-top:28px}
+  footer.ft .ft-name{padding-top:32px}
   .ft-cols{margin-bottom:40px}
 }
 footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflow:hidden;background:var(--navy);color:var(--cream);
@@ -315,10 +321,23 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
   .ft-soc a{width:40px;height:40px}
   .ft-soc svg{width:20px;height:20px}
   .ft-name{margin-top:24px;margin-bottom:-5%}
+  /* the footer is one screen under the menu, never taller: the big logo takes only the room that is left and is cut
+     at the bottom when there is little of it (2026-12-16) */
+  .ft-name{flex:1 1 0;min-height:0;overflow:hidden;align-items:safe flex-end;margin:16px 0 0}
+  .ft-name img{margin-bottom:0}
 }
 /* a touch screen wide as a computer (a tablet): a swipe over the map scrolls the page until one tap unlocks the map */
 @media (min-width:900px) and (hover:none){
   .ft-lock{display:block}
+}
+/* a laptop screen: less air and a lower map, so everything stands in one screen */
+@media (min-width:900px) and (max-height:900px){
+  footer.ft{padding-top:30px;font-size:17px}
+  .ft-cols{row-gap:18px;margin-bottom:12px}
+  .ft-cols>.ft-way{row-gap:14px}
+  .ft-go{height:46px}
+  .ft-cols>.ft-map{min-height:260px}
+  .ft-mid{padding-top:14px}
 }
 </style>
 
@@ -397,9 +416,9 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 </article>
 </main>
 
-<script src="rbdata.js?v=10de6406"></script>
-<script src="site.js?v=10de6406"></script>
-<script src="anim.js?v=10de6406"></script>
-<script src="even.js?v=10de6406"></script>
+<script src="rbdata.js?v=61886c52"></script>
+<script src="site.js?v=61886c52"></script>
+<script src="anim.js?v=61886c52"></script>
+<script src="even.js?v=61886c52"></script>
 </body>
 </html>

@@ -1033,50 +1033,22 @@ html{overflow-anchor:none}
 .dates{z-index:2}
 /* the site's set on the first screen and in the answers (2026-12-16): text 17 phone / 20 computer, labels and buttons
    12 / 13 — the lead, the line of free dates, the answers in «вопросы», the badge and the New Year card */
-.hero .lead,.hero .cta-d,.faq details p{font-size:17px}
-.pc i,.pc-btn{font-size:12px}
+@media (max-width:899px){ .hero .lead,.hero .cta-d{font-size:17px} }
+.faq details p{font-size:17px}
 /* the «Хорошее место» badge copies Yandex's own plate and works as a picture: on a phone it keeps its small type,
    otherwise it grows and «выбрать даты» beside it no longer fits (2026-12-16) */
 /* narrow phones (360): «выбрать даты» keeps its arrow inside the button — a little less air around them */
 @media (max-width:374px){ .hero .cta{gap:6px;padding:0 10px 0 12px;letter-spacing:.03em} }
 @media (min-width:900px){
-  .hero .lead,.hero .cta-d,.faq details p,.pc b{font-size:20px}
-  .rb-t b,.rb-r,.pc i,.pc-btn{font-size:13px}
-  /* one column on the first screen (2026-12-16): the badge with «написать» and the New Year card are exactly as wide
-     as the text above them, and the same air stands before each of the two */
+  .faq details p{font-size:20px}
+  /* first screen on a computer keeps its own type, as it was before the site's set (the user, 2026-12-16);
+     only the air between the badge and the New Year card, so they do not touch */
   .hero{padding-bottom:32px}
-  .hero .ybs{margin-top:min(36px,3svh);gap:12px}
-  .hero .rb{padding:0 14px}
-  .hero .rb-i{width:44px}
-  .hero .hc{flex:1;width:auto;min-width:0;padding:0 18px}
-  .hero .hc .arrow{flex:0 1 36px;min-width:18px}
-  .hero .pc{margin-top:min(36px,3svh);gap:14px}
-  .hero .pc img{width:80px}
+  .hero .ybs{margin-top:22px}
+  .hero .pc{margin-top:16px}
 }
-@media (min-width:900px) and (max-height:760px){
-  .hero{padding-bottom:20px}
-  .hero .lead{font-size:17px;max-width:24.5em;padding-top:12px}
-  .hero .ybs{--k:1.15;margin-top:14px}
-  .hero .pc{margin-top:14px;padding:8px}
-  .hero .pc b{font-size:17px}
-  .hero .pc>span{gap:4px;padding-top:0}
-  .hero .pc-btn{height:34px}
-}
-/* a narrow laptop: the column is about 350, so the badge and the card get smaller to stay left of the photo */
-@media (min-width:900px) and (max-width:1150px){
-  .hero .ybs{gap:8px}
-  .hero .rb{padding:0 8px;gap:8px}
-  .hero .rb-i{width:32px}
-  .hero .rb-t b{font-size:12px}
-  .hero .hc{padding:0 10px;gap:6px}
-  .hero .hc .arrow{display:none}
-  .hero .hc{justify-content:center}
-  .hero .pc{gap:10px;padding:8px}
-  .hero .pc img{width:60px}
-  .hero .pc b{font-size:17px}
-  .hero .pc-btn{white-space:nowrap;padding:0 10px;justify-content:center}
-  .hero .pc-btn .arrow{display:none}
-}
+/* no thin line between photos and the blocks next to them in «о нас» (2026-12-16) */
+.about .sheet{gap:0;background:var(--cream)}
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -1281,18 +1253,24 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
    inside its own wrapper .ft-stage; its height is measured once on load and when it changes size (questions open),
    never while scrolling. Sizes are the site's own set: 12/13 labels, 17/20 text */
 .ft-stage{position:relative}
-/* the whole page is .ft-last: it stops when its end reaches the bottom of the screen and the footer slides over its
-   last screen. Pure CSS; the height is measured on load and when it changes, never while scrolling. Phone and computer.
-   translateZ(0) gives the footer its own drawing layer: without it the iPhone painted the held page over the footer
-   («подвал уходит за сайт») (2026-12-16) */
-.ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
-footer.ft{transform:translateZ(0)}
+/* computer only: the whole page is .ft-last; it stops when its end reaches the bottom of the screen and the footer
+   slides over its last screen. Pure CSS; the height is measured on load and when it changes, never while scrolling.
+   A phone has plain scrolling, the footer follows the page (the user, 2026-12-16: the overlap got in the way of
+   the questions) */
+@media (min-width:900px){
+  .ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
+  footer.ft{transform:translateZ(0)}
+}
 /* phone: the footer fills the whole screen under the menu; the spare room goes above the bottom lines. lvh is the
    screen with the browser's bars folded away (as it is at the end of a scroll) and it does not change while scrolling,
    unlike dvh; svh is the fallback for old phones */
 @media (max-width:899px){
   footer.ft{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,72px) + 12px);min-height:calc(100lvh - var(--bar,72px) + 12px)}
-  .ft-mid{margin-top:auto}
+  /* the spare room is split: above the line and above the big logo, which stands at the very bottom. «footer.ft» in
+     front: the plain .ft-mid / .ft-name rules further down would win otherwise, and all the room fell under the logo */
+  footer.ft .ft-mid,footer.ft .ft-name{margin-top:auto}
+  footer.ft .ft-mid{padding-top:28px}
+  footer.ft .ft-name{padding-top:32px}
   .ft-cols{margin-bottom:40px}
 }
 footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflow:hidden;background:var(--navy);color:var(--cream);
@@ -1349,10 +1327,23 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
   .ft-soc a{width:40px;height:40px}
   .ft-soc svg{width:20px;height:20px}
   .ft-name{margin-top:24px;margin-bottom:-5%}
+  /* the footer is one screen under the menu, never taller: the big logo takes only the room that is left and is cut
+     at the bottom when there is little of it (2026-12-16) */
+  .ft-name{flex:1 1 0;min-height:0;overflow:hidden;align-items:safe flex-end;margin:16px 0 0}
+  .ft-name img{margin-bottom:0}
 }
 /* a touch screen wide as a computer (a tablet): a swipe over the map scrolls the page until one tap unlocks the map */
 @media (min-width:900px) and (hover:none){
   .ft-lock{display:block}
+}
+/* a laptop screen: less air and a lower map, so everything stands in one screen */
+@media (min-width:900px) and (max-height:900px){
+  footer.ft{padding-top:30px;font-size:17px}
+  .ft-cols{row-gap:18px;margin-bottom:12px}
+  .ft-cols>.ft-way{row-gap:14px}
+  .ft-go{height:46px}
+  .ft-cols>.ft-map{min-height:260px}
+  .ft-mid{padding-top:14px}
 }
 </style>
 
@@ -1683,7 +1674,7 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
     /* near the end of the page the footer lies over the last block, which is held in place (.ft-last). Changing its
        height there shifted the questions. «over» is how far the footer has come onto it */
     const last = document.querySelector('.ft-last'), sec = d.closest('.faq-s');
-    if (last) {
+    if (last && getComputedStyle(last).position === 'sticky') {
       const svh = parseFloat(getComputedStyle(last).top) + last.offsetHeight;
       const over = svh - document.querySelector('footer.ft').getBoundingClientRect().top;   // the footer stands where the page would end
       if (shut) {
@@ -1710,27 +1701,20 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
 <script>
 </script>
 <script>
-/* computer: the badge with «написать» and the New Year card end where the text above them ends — at the word
-   «каждого» while it is the end of the longest line, else at the longest line itself (2026-12-16) */
+/* computer: «написать» ends exactly where the word «каждого» above it ends (2026-12-16) */
 (() => {
-  const lead = document.querySelector('.hero .lead'), card = document.getElementById('pc');
-  const row = document.getElementById('contact').parentElement;
+  const btn = document.getElementById('contact'), lead = document.querySelector('.hero .lead');
   const fit = () => {
-    row.style.width = card.style.width = '';
+    btn.style.width = '';
     if (innerWidth < 900) return;
-    const all = document.createRange(); all.selectNodeContents(lead);
-    let edge = Math.max(...[...all.getClientRects()].map(r => r.right));
     const walk = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode());) {
       const i = n.data.indexOf('каждого');
       if (i < 0) continue;
       const r = document.createRange(); r.setStart(n, i + 6); r.setEnd(n, i + 7);
-      const end = r.getBoundingClientRect().right;
-      if (edge - end <= 16) edge = end;
+      const w = r.getBoundingClientRect().right - btn.getBoundingClientRect().left;
+      if (w >= 170 && w <= 320) btn.style.width = w + 'px';
     }
-    const left = lead.getBoundingClientRect().left;
-    const room = document.querySelector('.hero .shot').getBoundingClientRect().left - 24 - left;   // up to the photo
-    row.style.width = card.style.width = Math.min(room, Math.max(innerWidth > 1150 ? 390 : 310, edge - left)) + 'px';
   };
   document.fonts.ready.then(fit);
   addEventListener('load', fit);
