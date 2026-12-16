@@ -695,6 +695,35 @@ body{overflow-x:clip}
 @media (min-width:900px) and (max-width:1199px){ .about .i-bath p{font-size:20px} }
 /* at 20px the green band would run as one line across the whole screen: keep it to a readable length, two lines */
 @media (min-width:900px){ .about .i-meet p{max-width:64ch;text-wrap:pretty} }
+
+/* «о нас», phone: the coral card is the house page's tub card — full width, the big 38°, a short text, price rows
+   and «выбрать даты»; under it the banya photo instead of the fire (the sauna close-up and the fire are computer only).
+   «ждём в гости» is a heading like «о нас», its text under it like the lead (2026-12-16) */
+.ph-only{display:none}
+.i-meet h2{font-family:Bounded,sans-serif;font-weight:800;text-transform:uppercase;line-height:1;color:var(--navy);font-size:34px;margin:0}
+.i-meet h2 em{font-style:normal;color:var(--cream)}
+@media (max-width:899px){
+  .about .ph-only{display:block}
+  .i-bath{grid-column:1/-1;grid-row:5;padding:28px var(--pad) 30px}
+  .i-sauna,.i-bank{display:none}
+  .i-banya{grid-column:1/-1;grid-row:6;height:min(110vw,56svh)}
+  .i-banya img{object-position:50% 55%}
+  .about .i-bath .big{display:block;margin:10px 0 18px;font-size:56px;line-height:.9;color:var(--cream)}
+  .i-bath .note{display:none}
+  .i-bath .rows{margin-top:18px}
+  .i-bath .rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dotted rgba(29,57,120,.5);font-size:17px;line-height:1.3}
+  .i-bath .rows dd{font-family:Bounded,sans-serif;font-weight:700;white-space:nowrap}
+  .i-bath .more{display:inline-block;margin-top:22px;font-family:Bounded,sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
+  .i-meet{padding:40px var(--pad) 36px}
+  .about .i-meet p{margin-top:16px}
+}
+@media (min-width:900px){
+  .i-meet h2{font-size:40px}
+  .i-meet{padding:40px 32px 44px}
+  .about .i-meet p{margin-top:20px;max-width:none;text-wrap:wrap}
+  /* the kitchen photo: the top strip of ceiling cut off, the bottom stays where it was */
+  .i-inside{height:min(55.3vw,950px)} .i-inside img{object-position:40% 68%}
+}
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -804,6 +833,8 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <p class="big">38°</p>
       <p>Чан топим дровами и&nbsp;держим около&nbsp;38°, если&nbsp;нужно, подкинем ещё&nbsp;дров. У&nbsp;первого дома русская баня с&nbsp;комнатой отдыха и&nbsp;душем</p>
       <p class="note"><b>цены</b>Чан 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час, минимум три часа, чан и&nbsp;баня вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё&nbsp;2&nbsp;000&nbsp;₽</p>
+      <dl class="rows ph-only"><div><dt>чан</dt><dd>5&nbsp;000&nbsp;₽</dd></div><div><dt>баня, час, от&nbsp;3&nbsp;часов</dt><dd>2&nbsp;000&nbsp;₽</dd></div><div><dt>чан и&nbsp;баня</dt><dd>10&nbsp;000&nbsp;₽</dd></div><div><dt>розы, свечи и&nbsp;цитрус</dt><dd>2&nbsp;000&nbsp;₽</dd></div></dl>
+      <a class="more ph-only" href="#dates">выбрать даты →</a>
     </div>
     <figure class="i-steam pic"><img src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy"></figure>
     <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
@@ -815,8 +846,9 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <p class="note"><b>весной</b>Поют птицы, на&nbsp;реку прилетают утки</p>
     </div>
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
+    <figure class="i-banya pic ph-only"><img src="web/h/sauna-out.jpg" alt="Баня барнхауса 1 зимним вечером: гирлянда под навесом, за стеклом комната отдыха" loading="lazy"></figure>
     <div class="i-meet">
-      <h3>ждём в&nbsp;гости</h3>
+      <h2>ждём <em>в&nbsp;гости</em></h2>
       <p><em>Стараемся, чтобы&nbsp;вы чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></em> Встретим, всё покажем, а&nbsp;на&nbsp;кухне уже&nbsp;ждут чай, кофе, специи и&nbsp;5&nbsp;литров воды</p>
     </div>
   </div>
