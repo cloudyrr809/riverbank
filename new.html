@@ -670,6 +670,31 @@ body{overflow-x:clip}
 /* New Year card: no «свободно …» line; «новый год в RiverBank» in the same letters as «открыть календарь» (2026-12-16) */
 .pc i{font-family:Bounded,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em}
 
+
+/* «о нас», phone: three sizes only (2026-12-16) — the heading, one text size for everything you read (the size of
+   the lead «RiverBank находится…»: cell texts, prices, the green band, the lines under the buttons) and one small
+   size for every label (cell labels, «ждём в гости», button names, like «открыть календарь» on the first screen).
+   Less air between the lead and the kitchen photo: the photo belongs to the text above it */
+@media (max-width:899px){
+  .about{--t:17px}
+  .about .i-head{padding-bottom:20px}
+  .about .txt p:not(.big),.about .txt .note,.about .i-meet p,.about .i-meet p.occ,.about .to small{font-size:var(--t);line-height:1.45}
+  .about .txt h3,.about .txt .note b,.about .i-meet h3,.about .to a{font-size:12px}
+  .about .to small{opacity:.8}
+}
+
+/* «о нас», computer: the kitchen photo is taller — the windows, the tree and the table, not a thin strip (2026-12-16) */
+@media (min-width:900px){ .i-inside{height:min(58vw,1000px)} .i-inside img{object-position:40% 62%} }
+
+/* «о нас», computer: four sizes (2026-12-16) — the heading «о нас», the big bright words, one text size (20px) for
+   everything you read including the lead and the green band, one small size (13px) for labels and button names */
+@media (min-width:900px){
+  .about .i-head .lead2,.about .txt p:not(.big),.about .txt .note,.about .i-meet p,.about .i-meet p.occ,.about .to small{font-size:20px;line-height:1.45}
+  .about .txt h3,.about .txt .note b,.about .i-meet h3,.about .to a{font-size:13px}
+}
+@media (min-width:900px) and (max-width:1199px){ .about .i-bath p{font-size:20px} }
+/* at 20px the green band would run as one line across the whole screen: keep it to a readable length, two lines */
+@media (min-width:900px){ .about .i-meet p{max-width:64ch;text-wrap:pretty} }
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -763,7 +788,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
   <div class="sheet">
     <div class="head i-head">
       <h2>о <em>нас</em></h2>
-      <p class="lead2">RiverBank стоит в&nbsp;посёлке «Сады на&nbsp;реке», Щёлковский округ. С&nbsp;террас <mark>видно Ворю и&nbsp;лес</mark>. Между&nbsp;домами высокий забор, у&nbsp;каждого свой&nbsp;двор</p>
+      <p class="lead2">RiverBank находится в&nbsp;посёлке «Сады на&nbsp;реке», Щёлковский округ. С&nbsp;террас <mark>видно реку и&nbsp;лес</mark>. У&nbsp;каждого домика свой&nbsp;двор</p>
     </div>
     <figure class="i-inside pic"><img src="web/v2/inside.jpg" alt="Кухня-гостиная: стол у окон в пол, за стеклом закат и ёлка на террасе" loading="lazy"></figure>
     <div class="i-house txt">
