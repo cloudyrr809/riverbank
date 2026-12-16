@@ -758,6 +758,43 @@ body{overflow-x:clip}
   .faq p,.faq summary,.faq summary span,.f-l p{font-size:20px}
   #dates .c-price h3,#dates .week,#dates .week span,#dates .act a{font-size:13px}
 }
+
+/* «как добраться»: heading, short facts, the Yandex map and the route row under it — same sizes, labels and rows
+   as «о нас». On a touch screen an invisible cover keeps a swipe scrolling the page; one tap unlocks the map */
+.way{position:relative;z-index:1;background:var(--cream)}
+.way-box{border-block:1px solid var(--line)}
+.way-head,.way-info{padding:36px var(--pad) 0}
+.way-head h2{font-family:Bounded,sans-serif;font-weight:800;text-transform:uppercase;line-height:1;font-size:34px;color:var(--navy)}
+.way-head h2 em{font-style:normal;color:var(--coral)}
+.way-head p,.way-info p{font-size:17px;line-height:1.45;text-wrap:pretty}
+.way-head p{margin-top:16px}
+.way-info{padding-top:0}
+.way-info h3{font-family:Bounded,sans-serif;font-weight:700;font-size:12px;letter-spacing:.02em;text-transform:uppercase;line-height:1;margin:32px 0 var(--gl,4.5px)}
+.way-info a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.way-map{margin-top:32px}
+.way-frame{position:relative;height:min(110vw,56svh);border-block:1px solid var(--line)}
+.way-frame iframe{display:block;width:100%;height:100%;border:0}
+.way-lock{display:none;position:absolute;inset:0;width:100%;background:transparent;border:0}
+@media (hover:none){ .way-lock{display:block} }
+@media (min-width:900px){
+  .way{padding:0 0 96px}
+  .way-box{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;margin:0 var(--pad);border:1px solid var(--line)}
+  .way-head,.way-info{grid-column:1/5;padding:40px 32px 0}
+  .way-info{padding-bottom:40px}
+  .way-head h2{font-size:40px}
+  .way-head p,.way-info p{font-size:20px}
+  .way-head p{margin-top:20px}
+  .way-info h3{font-size:13px;--gl:3.7px}
+  .way-map{grid-column:5/13;grid-row:1/3;margin:0;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+  .way-frame{flex:1;height:auto;min-height:520px;border-top:0}
+}
+/* «построить маршрут» is the coral «выбрать даты» button of the house pages: coral, navy words, navy arrow (2026-12-16) */
+.way-go{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;margin-top:24px;padding:0 18px 0 20px;background:var(--navy);color:var(--cream);font-family:Bounded,sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .2s}
+.way-go:hover{background:var(--coral);color:var(--navy)}
+.way-go:hover .arrow{stroke:var(--navy)}
+.way-go small{display:none}
+.way-go .arrow{width:34px;height:11px;flex:none;stroke:var(--cream)}
+@media (min-width:900px){ .way-go{min-height:64px;margin-top:28px;font-size:15px} .way-go .arrow{width:46px;height:14px} }
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -780,7 +817,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <li class="sub" id="sub"><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-list">домики</button><ul class="sub-list" id="sub-list"><li><a href="house-1.html">барнхаус 1 · баня и&nbsp;чан</a></li><li><a href="house-2.html">барнхаус 2 · чан</a></li></ul></li>
       <li><a href="#dates">свободные даты</a></li>
       <li><a href="#about">о&nbsp;нас</a></li>
-      <li><a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">как&nbsp;добраться</a></li>
+      <li><a href="#way">как&nbsp;добраться</a></li>
       <li class="m-only"><a href="https://t.me/riverrbank" target="_blank" rel="noopener">telegram-канал</a></li>
       <li class="m-only"><a href="https://wa.me/79160700107" target="_blank" rel="noopener">whatsapp</a></li>
       <li class="d-only"><button class="contact" id="contact-m" type="button" aria-haspopup="dialog">связаться</button></li>
@@ -887,6 +924,30 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
   </div>
 </section>
 <!-- частые вопросы: what people ask before booking, short answers that open in place -->
+<section class="way" id="way" aria-labelledby="way-h">
+  <div class="way-box">
+    <div class="way-head">
+      <h2 id="way-h">как <em>добраться</em></h2>
+      <p>35&nbsp;км от&nbsp;МКАД по&nbsp;Ярославскому шоссе</p>
+      <a class="way-go" href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener"><span>построить маршрут<small>от&nbsp;вас до&nbsp;домиков в&nbsp;Яндекс Картах</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a>
+    </div>
+    <div class="way-info">
+      <h3>адрес</h3>
+      <p>Московская область, Щёлковский округ, посёлок «Сады на&nbsp;реке», 1143</p>
+      <h3>заезд и&nbsp;выезд</h3>
+      <p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00</p>
+      <h3>не&nbsp;нашли дорогу</h3>
+      <p><a href="tel:+79160700107">+7&nbsp;916&nbsp;070-01-07</a>, позвоните, подскажем</p>
+    </div>
+    <div class="way-map">
+      <div class="way-frame">
+        <iframe src="https://yandex.ru/map-widget/v1/org/river_houses/205876874361/?ll=38.186871%2C56.008771&amp;z=15" title="RiverBank на Яндекс Картах" loading="lazy"></iframe>
+        <button class="way-lock" type="button" aria-label="Включить карту" onclick="this.remove()"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="faq-s" id="faq" aria-labelledby="faq-h">
   <div class="f-l">
     <h2 id="faq-h">частые <em>вопросы</em></h2>
@@ -902,7 +963,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, у&nbsp;нас отмечают дни рождения, годовщины и <span class="nw">гендер-пати</span>. Украшаем чан розами и&nbsp;свечами за&nbsp;2&nbsp;000 ₽. После 23:00 шуметь нельзя</p></details>
       <details><summary><span>Что&nbsp;с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите с&nbsp;собой или&nbsp;закажите: сюда возят СберМаркет, Додо Пицца, Delivery и&nbsp;Яндекс Еда</p></details>
       <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря прямо у&nbsp;домов, летом можно взять байдарку за&nbsp;2&nbsp;000 ₽. Вечером костёр в&nbsp;своём дворе, зимой горячий чан под&nbsp;открытым небом</p></details>
-      <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ, 35&nbsp;км от&nbsp;МКАД по&nbsp;Ярославскому шоссе. Машину оставите прямо у&nbsp;дома. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
+      <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ, 35&nbsp;км от&nbsp;МКАД по&nbsp;Ярославскому шоссе. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
       <details><summary><span>А&nbsp;если&nbsp;планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите как&nbsp;можно раньше, постараюсь перенести даты. Про&nbsp;возврат предоплаты расскажу при&nbsp;брони</p></details>
   </div>
 </section>

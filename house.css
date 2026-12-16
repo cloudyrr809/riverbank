@@ -621,3 +621,7 @@ body{overflow-x:clip}
   .g-lists li:first-child{padding-top:0}
 }
 @media (max-width:899px){ .fire h3+.lead{margin-top:1px} }
+
+/* «уже в доме», phone: «бельё» and «специи» both go to the second line, so the two columns stay level (2026-12-16) */
+.ph-br{display:none}
+@media (max-width:899px){ .ph-br{display:inline} }
