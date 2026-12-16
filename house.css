@@ -375,7 +375,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 /* house pages, first screen: the key words of the lead get the same sage marker as on the main page; the lead
    wraps «pretty», not «balance», so «как дома 😊» stays on the line while there is room */
 @media (min-width:900px){.h-hero .lead{text-wrap:pretty}}
-.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--sage) 38%,var(--sage) 86%,transparent 86%);padding:0 .1em;margin:0 -.04em}
+.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--sage) 38%,var(--sage) 86%,transparent 86%);padding:0 .1em;margin:0 -.1em}
 /* «в доме» slides right up to the first screen: no empty strip above it, and no frame round the whole block */
 .over>section.blk:first-child{margin-top:0}
 .over>section.blk:first-child .sheet{border:0}
@@ -665,3 +665,7 @@ body{overflow-x:clip}
    leads to the block on a phone and to the footer on a computer */
 .menu .d-way{display:none}
 @media (min-width:900px){ .menu .m-way{display:none}.menu .d-way{display:flex} }
+
+/* the first screen's lead is body text of the site's set (2026-12-16): 17 phone / 20 computer */
+.h-hero .lead{font-size:17px}
+@media (min-width:900px){ .h-hero .lead{font-size:20px} }

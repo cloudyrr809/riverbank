@@ -4,7 +4,78 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RiverBank — домики у&nbsp;реки</title>
+<title>RiverBank — домики у&nbsp;реки Воря с&nbsp;баней и&nbsp;чаном, Щёлково</title>
+<meta name="description" content="Два барнхауса на берегу реки Воря в 35 км от МКАД: чан на дровах, русская баня, свой двор с мангалом. От 9 000 ₽ за ночь, свободные даты на сайте.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="RiverBank">
+<meta property="og:title" content="RiverBank — домики у реки Воря с баней и чаном">
+<meta property="og:description" content="Два барнхауса на берегу реки Воря в 35 км от МКАД: чан на дровах, русская баня, свой двор с мангалом.">
+<meta property="og:image" content="web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="web/logo-mark.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LodgingBusiness",
+ "name": "RiverBank",
+ "description": "Два барнхауса на берегу реки Воря в 35 км от МКАД. Чан на дровах у каждого дома, русская баня у первого, свой двор с беседкой, мангалом и костровой зоной.",
+ "telephone": "+79160700107",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "посёлок «Сады на реке», 1143",
+  "addressLocality": "Щёлковский округ",
+  "addressRegion": "Московская область",
+  "addressCountry": "RU"
+ },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 56.008771,
+  "longitude": 38.186871
+ },
+ "priceRange": "от 9000 RUB за ночь",
+ "checkinTime": "15:00",
+ "checkoutTime": "12:00",
+ "amenityFeature": [
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Чан на дровах",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Русская баня",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Мангал",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Костровая зона",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Wi-Fi",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Парковка",
+   "value": true
+  }
+ ],
+ "sameAs": [
+  "https://vk.ru/riverbank2",
+  "https://t.me/riverrbank",
+  "https://yandex.ru/maps/org/river_houses/205876874361/"
+ ]
+}
+</script>
 <style>
 @font-face{font-family:Bounded;src:url(fonts/web/bounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Stetica;src:url(fonts/web/stetica-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -470,7 +541,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 @media (max-width:899px){.cta-d{visibility:hidden;padding-top:36px}}
 @media (max-width:379px){.rb{gap:6px;padding:0 8px}.rb-i{width:29px}.rb-t b{font-size:9.5px}.rb-r{font-size:12px}}
 
-.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 86%,transparent 86%);padding:0 .1em;margin:0 -.04em}
+.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 86%,transparent 86%);padding:0 .1em;margin:0 -.1em}
 .fx i{font-style:normal;padding:0 .07em;margin:0 .02em;background:linear-gradient(transparent var(--xt),var(--sq) var(--xt),var(--sq) var(--xb),transparent var(--xb));color:var(--sqc)}
 .fx{--xt:27%;--xb:84%}
 .fx b{font-weight:inherit;color:var(--lc)}
@@ -621,7 +692,7 @@ html{scroll-padding-top:calc(var(--bar,72px) + 8px)}
 }
 /* «костёр» is all small letters: they start .15em lower than the tall digits of «4 гостя» and «38°», so the gap
    under the label looked bigger. Lift it by that difference, so the visible gap is the same in all three cells */
-.about .i-river p.big{margin-top:calc(6px - .15em)}
+.about .i-river p.big{margin-top:calc(5px - .15em)}
 @media (min-width:900px){
   .menu{position:relative;top:auto;left:auto;right:auto}
   /* the drop-down starts right under the menu strip's line, not across it, and stands apart: a line around and the
@@ -760,7 +831,7 @@ body{overflow-x:clip}
 }
 @media (min-width:900px){
   .about .i-house p.big,.about .i-bath p.big{margin-top:-.1em}
-  .about .i-river p.big{margin-top:calc(4px - .15em)}
+  .about .i-river p.big{margin-top:calc(3px - .15em)}
 }
 
 /* calendar and questions use the same sizes as «о нас»: text 17 / 20, labels 12 / 13; only the calendar's own
@@ -947,6 +1018,21 @@ body{overflow-x:clip}
 .rev-total:hover{text-decoration-color:currentColor}
 @media (max-width:899px){.rev-foot{display:none}}
 @media (min-width:900px){.rev-foot{justify-content:flex-end}}
+
+/* «байдарка» is the longest big word of «о нас»: on a computer it shrinks to the width of its cell (2026-12-16) */
+@media (min-width:900px){ .about .i-river p.big{font-size:min(80px, calc((100vw - 96px) / 3 * .124))} }
+/* the site's set on the first screen and in the answers (2026-12-16): text 17 phone / 20 computer, labels and buttons
+   12 / 13 — the lead, the line of free dates, the answers in «вопросы», the badge and the New Year card */
+.hero .lead,.hero .cta-d,.faq details p{font-size:17px}
+.pc i,.pc-btn{font-size:12px}
+/* the «Хорошее место» badge copies Yandex's own plate and works as a picture: on a phone it keeps its small type,
+   otherwise it grows and «выбрать даты» beside it no longer fits (2026-12-16) */
+/* narrow phones (360): «выбрать даты» keeps its arrow inside the button — a little less air around them */
+@media (max-width:374px){ .hero .cta{gap:6px;padding:0 10px 0 12px;letter-spacing:.03em} }
+@media (min-width:900px){
+  .hero .lead,.hero .cta-d,.faq details p,.pc b{font-size:20px}
+  .rb-t b,.rb-r,.pc i,.pc-btn{font-size:13px}
+}
 </style>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -956,7 +1042,10 @@ body{overflow-x:clip}
    laid out for it, and when the real font arrives everything re-wraps and jumps */
 (()=>{const h=document.documentElement;h.classList.add('fl');let done=0;const show=()=>{if(done++)return;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('fl')))};
 if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f))).then(show,show);setTimeout(show,2500)})()</script>
-<script src="rbdata.js?v=de763620"></script>
+<script src="rbdata.js?v=6c1161c5"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем отличаются дома?", "acceptedAnswer": {"@type": "Answer", "text": "Баня и сетка-гамак в настиле террасы есть только у первого дома, у второго гамак под берёзой. Остальное одинаково: 50 м², до четырёх гостей, свой чан, беседка и костёр"}}, {"@type": "Question", "name": "Как забронировать?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите свободные даты в календаре и напишите мне. Пришлю реквизиты для предоплаты домика"}}, {"@type": "Question", "name": "Сколько стоит ночь?", "acceptedAnswer": {"@type": "Answer", "text": "Вс–чт 9 000 ₽, пятница 10 000 ₽, суббота 12 000 ₽ за весь дом на двоих. Каждый следующий гость +1500 ₽ за ночь. Чан и баня оплачиваются отдельно"}}, {"@type": "Question", "name": "Во сколько заезд и выезд?", "acceptedAnswer": {"@type": "Answer", "text": "Заезд с 15:00, выезд до 12:00. Если дом свободен, можно приехать раньше или уехать позже, уточните заранее"}}, {"@type": "Question", "name": "Дети живут бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если ребёнку не нужно отдельное спальное место"}}, {"@type": "Question", "name": "Можно с питомцем?", "acceptedAnswer": {"@type": "Answer", "text": "Да, только предупредите заранее"}}, {"@type": "Question", "name": "Можно отметить праздник?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у нас отмечают дни рождения, годовщины и гендер-пати. Украшаем чан розами и свечами за 2 000 ₽. После 23:00 шуметь нельзя"}}, {"@type": "Question", "name": "Что с едой?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом доме кухня с посудой и большим холодильником, у дома мангал с решёткой и шампурами. Продукты привезите с собой или закажите: сюда возят СберМаркет, Додо Пицца, Delivery и Яндекс Еда"}}, {"@type": "Question", "name": "Чем заняться рядом?", "acceptedAnswer": {"@type": "Answer", "text": "Река Воря прямо у домов, летом можно взять байдарку за 2 000 ₽. Вечером костёр в своём дворе или горячий чан под открытым небом"}}, {"@type": "Question", "name": "Как добраться?", "acceptedAnswer": {"@type": "Answer", "text": "Посёлок «Сады на реке», Щёлковский округ, 35 км от МКАД по Ярославскому шоссе. Маршрут в Яндекс Картах"}}, {"@type": "Question", "name": "А если планы изменятся?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите как можно раньше, постараюсь перенести даты. Про возврат предоплаты расскажу при брони"}}]}
+</script>
 </head>
 <body>
 <header class="top">
@@ -991,11 +1080,11 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
 <main>
 <!-- the first screen sticks only while the calendar slides over it, then both scroll away together: a hero stuck
      under the whole page showed through on iPhone wherever the next block was not drawn yet -->
-<div class="stage">
+<div class="ft-stage"><div class="ft-last"><div class="stage">
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
   <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
-  <p class="lead fx f10">Два барнхауса на&nbsp;берегу <mark>Вори</mark> в&nbsp;35&nbsp;км от&nbsp;Москвы. <span class="nw"><mark>Чан</mark> и&nbsp;баня</span> на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдво<b>ё</b>м на&nbsp;годовщину, семь<b>ё</b>й на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
+  <p class="lead fx f10">Два барнхауса на&nbsp;берегу <mark>Вори</mark> в&nbsp;35&nbsp;км от&nbsp;МКАД. <span class="nw"><mark>Чан</mark> и&nbsp;баня</span> на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдво<b>ё</b>м на&nbsp;годовщину, семь<b>ё</b>й на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
   <div class="ybs"><a class="rb" href="https://yandex.ru/maps/org/205876874361/reviews/" target="_blank" rel="noopener" aria-label="Хорошее место 2026 на Яндекс Картах, рейтинг 5,0"><img class="rb-i" src="web/ya-good.png" alt=""><span class="rb-t"><b>хорошее место</b><span class="rb-r"><svg class="rb-s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.15 4.5 4.95.7-3.6 3.45.88 4.9L10 14l-4.38 2.35.88-4.9L2.9 8l4.95-.7z"/></svg><em>5,0</em><span>на&nbsp;Яндексе</span></span></span></a><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
   <small class="cta-d" id="cta-d"></small>
   <a class="pc" id="pc" href="#dates"><img src="web/v2/ny-tree-s.jpg" alt="Ёлка с подарками на террасе барнхауса, снег и гирлянда" width="300" height="400"><span><i>новый год в&nbsp;RiverBank</i><b>Готовы сбежать в&nbsp;зимнюю сказку?</b><span class="pc-btn">открыть календарь<svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></span></span></a>
@@ -1018,7 +1107,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       </div>
     </div>
     <div class="c-book">
-      <div class="guests"><span id="g-l">гостей</span><div class="gsel"><button type="button" id="gbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="g-l gbtn"><span id="gval">2</span><svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><ul class="glist" id="glist" role="listbox" aria-labelledby="g-l" tabindex="-1" hidden><li role="option" data-g="1" aria-selected="false"><b>1</b></li><li role="option" data-g="2" aria-selected="true"><b>2</b></li><li role="option" data-g="3" aria-selected="false"><b>3</b><span>+<span data-p="guest">1&nbsp;500</span>&nbsp;₽ за&nbsp;ночь</span></li><li role="option" data-g="4" aria-selected="false"><b>4</b><span>+<span data-p="guest*2">3&nbsp;000</span>&nbsp;₽ за&nbsp;ночь</span></li></ul></div></div>
+      <div class="guests"><span id="g-l">гостей</span><div class="gsel"><button type="button" id="gbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="g-l gbtn"><span id="gval">2</span><svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><ul class="glist" id="glist" role="listbox" aria-labelledby="g-l" tabindex="-1" hidden><li role="option" data-g="1" aria-selected="false"><b>1</b></li><li role="option" data-g="2" aria-selected="true"><b>2</b></li><li role="option" data-g="3" aria-selected="false"><b>3</b><span>+<span data-p="guest" data-plain>1500</span>&nbsp;₽ за&nbsp;ночь</span></li><li role="option" data-g="4" aria-selected="false"><b>4</b><span>+<span data-p="guest*2" data-plain>3000</span>&nbsp;₽ за&nbsp;ночь</span></li></ul></div></div>
       <div class="sum" id="sum" aria-live="polite"></div>
       <div class="act"><a class="main" id="tg" href="https://t.me/+79160700107" target="_blank" rel="noopener">написать в&nbsp;Telegram</a><a href="tel:+79160700107">позвонить</a></div>
       <p class="tg-note" id="tg-note" aria-live="polite"></p>
@@ -1051,7 +1140,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <p class="on-pc">50&nbsp;м², до&nbsp;четырёх гостей. Кухня-гостиная с&nbsp;плитой, микроволновкой, большим холодильником и&nbsp;посудой, раскладной диван, смарт-ТВ. В&nbsp;спальне двуспальная кровать с&nbsp;ортопедическим матрасом. Душ, фен, полотенца, тапочки и&nbsp;зубные наборы на&nbsp;месте</p>
       <p class="on-ph">До&nbsp;четырёх гостей. Двуспальная кровать с&nbsp;ортопедическим матрасом, кухня с&nbsp;посудой, полотенца, тапочки и&nbsp;зубные наборы уже&nbsp;на&nbsp;месте</p>
       <nav class="to" aria-label="Дома"><a href="house-1.html"><span>барнхаус 1<small>с&nbsp;баней и&nbsp;чаном</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a><a href="house-2.html"><span>барнхаус 2<small>с&nbsp;чаном и&nbsp;гамаком</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
-      <p class="note"><b>терраса</b>Подвесное кресло и&nbsp;сетка-гамак прямо в&nbsp;настиле</p>
+      <p class="note"><b>терраса</b>Подвесное кресло, а&nbsp;у&nbsp;первого дома ещё сетка-гамак прямо в&nbsp;настиле</p>
     </div>
     <div class="i-bath txt">
       <h3>чан и&nbsp;баня</h3>
@@ -1064,10 +1153,10 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
     <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
     <div class="i-river txt">
       <h3>у&nbsp;реки</h3>
-      <p class="big">костёр</p>
+      <p class="big">байдарка</p>
       <p>Летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽. У&nbsp;каждого дома своя костровая зона и&nbsp;беседка с&nbsp;мангалом</p>
       <nav class="to" aria-label="Даты"><a href="#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
-      <p class="note"><b>весной</b>Поют птицы, на&nbsp;реку прилетают утки</p>
+      <p class="note"><b>вокруг</b>Лес и&nbsp;река рядом, по&nbsp;утрам поют птицы</p>
     </div>
     <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
     <figure class="i-banya pic ph-only"><img src="web/h/sauna-out.jpg" alt="Баня барнхауса 1 зимним вечером: гирлянда под навесом, за стеклом комната отдыха" loading="lazy"></figure>
@@ -1121,15 +1210,15 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
   </div>
 </section>
 
-<div class="ft-stage"><div class="ft-last"><section class="faq-s" id="faq" aria-labelledby="faq-h">
+<section class="faq-s" id="faq" aria-labelledby="faq-h">
   <div class="f-l">
     <h2 id="faq-h">частые <em>вопросы</em></h2>
     <p>Не&nbsp;нашли ответ? Напишите или&nbsp;позвоните, отвечу</p>
   </div>
   <div class="faq">
-      <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Баня есть только у&nbsp;<a href="house-1.html">первого дома</a>. Остальное одинаково: 50&nbsp;м², до&nbsp;четырёх гостей, свой&nbsp;чан, беседка и&nbsp;костёр</p></details>
+      <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Баня и&nbsp;сетка-гамак в&nbsp;настиле террасы есть только у&nbsp;<a href="house-1.html">первого дома</a>, у&nbsp;второго гамак под&nbsp;берёзой. Остальное одинаково: 50&nbsp;м², до&nbsp;четырёх гостей, свой&nbsp;чан, беседка и&nbsp;костёр</p></details>
       <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите мне. Пришлю реквизиты для&nbsp;предоплаты домика</p></details>
-      <details><summary><span>Сколько стоят сутки?</span><i aria-hidden="true"></i></summary><p>Вс–чт <span data-p="wd">9&nbsp;000</span> ₽, пятница <span data-p="fri">10&nbsp;000</span> ₽, суббота <span data-p="sat">12&nbsp;000</span> ₽ за&nbsp;весь домик. Чан и&nbsp;баня оплачиваются отдельно</p></details>
+      <details><summary><span>Сколько стоит ночь?</span><i aria-hidden="true"></i></summary><p>Вс–чт <span data-p="wd">9&nbsp;000</span> ₽, пятница <span data-p="fri">10&nbsp;000</span> ₽, суббота <span data-p="sat">12&nbsp;000</span> ₽ за&nbsp;весь дом на&nbsp;двоих. Каждый следующий гость +<span data-p="guest" data-plain>1500</span>&nbsp;₽ за&nbsp;ночь. Чан и&nbsp;баня оплачиваются отдельно</p></details>
       <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом свободен, можно приехать раньше или&nbsp;уехать позже, уточните заранее</p></details>
       <details><summary><span>Дети живут бесплатно?</span><i aria-hidden="true"></i></summary><p>Да, если&nbsp;ребёнку не&nbsp;нужно отдельное спальное место</p></details>
       <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, только предупредите заранее</p></details>
@@ -1148,9 +1237,10 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
    inside its own wrapper .ft-stage; its height is measured once on load and when it changes size (questions open),
    never while scrolling. Sizes are the site's own set: 12/13 labels, 17/20 text */
 .ft-stage{position:relative}
-/* computer only. On a phone the footer is an ordinary block after the page: the sticky stop slipped on iPhone (the last
-   block was drawn over the footer, «the footer went behind the site»), and on a phone nothing moves while you scroll (2026-12-16) */
-@media (min-width:900px){ .ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000vh))} }
+/* the whole page is .ft-last (2026-12-16, second try): it stops when its end reaches the bottom of the screen, so nothing
+   above it is left behind, and the footer slides over its last screen. Pure CSS; the height is measured on load and when
+   it changes (questions open, photos load), never while scrolling. Phone and computer alike, as the user asked */
+.ft-last{position:sticky;z-index:0;top:calc(100svh - var(--lh,1000000px))}
 footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflow:hidden;background:var(--navy);color:var(--cream);
   --ln:rgba(245,241,232,.25);font-size:17px;line-height:1.45}
 .ft :where(p,ul){margin:0}
@@ -1244,7 +1334,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 (() => {
   /* the last block's height, for its sticky stop: measured on load and when its size changes, not while scrolling */
   const last = document.querySelector('.ft-last');
-  if (!last || !matchMedia('(min-width:900px)').matches) return;
+  if (!last) return;
   const set = () => last.style.setProperty('--lh', last.offsetHeight + 'px');
   set(); new ResizeObserver(set).observe(last);
 })();
@@ -1514,7 +1604,7 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
   }));
 })();
 </script>
-<script src="anim.js?v=99bb602d"></script>
+<script src="anim.js?v=4ce6f716"></script>
 <script src="even.js?v=c203fc49"></script>
 <script>
 </script>
@@ -1603,7 +1693,7 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); count(); } });
   render(JSON.parse(document.getElementById('rev-data').textContent));
   document.fonts.ready.then(fit);
-  fetch('reviews.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
+  (window.rbFile ? rbFile('reviews.json') : fetch('reviews.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null)).catch(() => null).then(d => {
     if (d && d.items && d.items.length >= 10 && JSON.stringify(d) !== JSON.stringify(data) && strip.scrollLeft < 4 && !dlg.open) render(d);
   }).catch(() => {});
 })();

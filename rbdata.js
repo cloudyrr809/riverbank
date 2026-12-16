@@ -7,9 +7,11 @@
 window.rbData = (() => {
   const REPO = 'cloudyrr809/riverbank';
   const text = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
-  const fresh = () => fetch(`https://api.github.com/repos/${REPO}/contents/data.json`, {cache: 'no-store'})
-    .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => JSON.parse(text(j.content)));
-  const copy = () => fetch('data.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  /* any file the site's robots or the admin page write (data.json, reviews.json): fresh from GitHub, so the site shows
+     them on any hosting, not only on GitHub Pages; the copy next to the page if GitHub cannot be reached */
+  window.rbFile = name => fetch(`https://api.github.com/repos/${REPO}/contents/${name}`, {cache: 'no-store'})
+    .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => JSON.parse(text(j.content)))
+    .catch(() => fetch(name, {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status)));
   const sp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const fill = d => document.querySelectorAll('[data-p]').forEach(el => {
     const [k, mul] = el.dataset.p.split('*'), v = d && d.price && d.price[k];
@@ -17,5 +19,5 @@ window.rbData = (() => {
     const n = v * (+mul || 1);
     el.textContent = el.hasAttribute('data-plain') ? String(n) : sp(n);
   });
-  return fresh().catch(copy).then(d => { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => fill(d)); else fill(d); return d; });
+  return rbFile('data.json').then(d => { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => fill(d)); else fill(d); return d; });
 })();

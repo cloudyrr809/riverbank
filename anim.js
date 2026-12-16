@@ -65,12 +65,30 @@
     const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const y = Math.max(0, Math.min(max(), Math.round(el.getBoundingClientRect().top + scrollY - pad)));
     history.pushState(null, '', '#' + id);
-    if (fine) {
-      if (!running) { target = animated = scrollY; }
-      target = y;
-      if (!running) { running = true; requestAnimationFrame(frame); }
-    } else window.scrollTo({ top: y, behavior: 'smooth' });
+    go(y);
   });
+  /* the trip itself (2026-12-16, softer): it speeds up gently and slows down gently, and takes longer the further it goes
+     (0.8 s next door, up to 1.6 s across the whole page) — the wheel's glide started at full speed and felt like a jerk.
+     A touch, the wheel or a key stops it where it is, so the page is never pulled away from the person */
+  let trip = 0;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function go(y) {
+    cancelAnimationFrame(trip); running = false; last = 0;
+    const from = scrollY, dist = y - from;
+    if (Math.abs(dist) < 2) return;
+    const dur = Math.min(1600, 800 + Math.abs(dist) * 0.12);
+    let t0 = 0;
+    const step = t => {
+      if (!t0) t0 = t;
+      const k = Math.min(1, (t - t0) / dur), now = from + dist * ease(k);
+      target = animated = now;
+      window.scrollTo(0, now);
+      if (k < 1) trip = requestAnimationFrame(step); else trip = 0;
+    };
+    trip = requestAnimationFrame(step);
+  }
+  const stop = () => { if (trip) { cancelAnimationFrame(trip); trip = 0; target = animated = scrollY; } };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true, capture: true }));
 
   /* 2. photos drift inside their frames, as on domekwbrzozach.pl: the photo is taller than its frame
      (there 116%) and slides down through it while the frame goes up, so the photo lags behind the page.
