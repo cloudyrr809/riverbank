@@ -161,7 +161,7 @@ h1,h2,h3{font-family:Bounded,sans-serif;text-transform:uppercase;font-weight:800
 .hero h1 .l1,.hero h1 .l2{display:block;width:max-content;white-space:nowrap}
 .hero h1 .l2{margin-left:auto}
 .shot{position:relative;margin:calc(var(--h1,calc(15 * var(--vw))) * -.5) 6px 0 var(--pad);display:flex;flex-direction:column}
-.shot img{height:max(280px,calc(100 * var(--svh) - 72px - var(--h1,calc(15 * var(--vw))) * 1.46 - var(--below,254px)));object-position:50% 42%}
+.shot img{height:max(280px,calc(100 * var(--svh) - 72px - var(--h1,calc(15 * var(--vw))) * 1.46 - var(--below,254px)));object-position:50% 50%}
 
 /* countdown to sunset (or sunrise): digits roll up out of their slot when they change;
    the last digit sits in a coral square and rolls up behind its edge */
@@ -321,7 +321,7 @@ mark{--mk:color-mix(in srgb,var(--coral) 55%,var(--cream));color:inherit;backgro
   /* the photo runs almost to the right edge: only a thin blue strip is left, for a slight asymmetry */
   .shot{grid-column:2;grid-row:1/6;width:min(calc(calc(100 * var(--vw)) - var(--pad) - var(--edge) - 330px), calc(var(--ph) * 1.3 + var(--pad) - var(--edge)));margin:calc(28px + var(--h1) * .7) calc(var(--edge) - var(--pad)) 0 0;min-height:0}
   .shot picture{flex:1;min-height:0;display:block}
-  .shot img{height:100%;object-position:50% 42%}
+  .shot img{height:100%;object-position:50% 50%}
   .shot::after{content:none}
   /* on a computer the countdown sits large in the text column, above the dates link */
   .sun{grid-column:1;grid-row:4;align-self:end;align-items:flex-start;gap:14px;margin:0 0 30px;text-shadow:none}
@@ -682,7 +682,7 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
   .to a{font-size:16px;min-height:64px}
   .to small{font-size:15px}
   .i-bank{aspect-ratio:1.65}
-  .i-bank img{object-position:50% 62%}
+  .i-bank img{object-position:50% 50%}
 }
 /* the header stays on screen, so «связаться» and the menu are always at hand. Pure CSS (sticky): the browser keeps
    it in place, no script runs while you scroll. Computer: the logo line scrolls away, the menu line stays (--hide =
@@ -1071,8 +1071,8 @@ html{overflow-anchor:none}
    (the user, 2026-12-16) */
 @media (min-width:900px){ .hero .lead{max-width:21.4em} }
 </style>
-<link rel="preload" as="image" href="web/v2/dusk-desk.webp" type="image/webp" media="(min-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="web/v2/dusk.webp" type="image/webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="web/v2/ho-desk.webp" type="image/webp" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="web/v2/ho.webp" type="image/webp" media="(max-width:899px)" fetchpriority="high">
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -1088,9 +1088,9 @@ if(!document.fonts){show();return}Promise.all([photo].concat(['700 20px Bounded'
 const go=()=>{window.rbHero=1;window.rbRelease()};
 const find=()=>{const i=document.querySelector('.shot img');if(!i||i.complete)return go();i.addEventListener('load',go);i.addEventListener('error',go)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',find):find();setTimeout(go,4000)})()</script>
-<script src="rbdata.js?v=d13ff331"></script>
+<script src="rbdata.js?v=8ee75756"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем отличаются дома?", "acceptedAnswer": {"@type": "Answer", "text": "Баня и сетка-гамак в настиле террасы есть только у первого дома, у второго гамак под берёзой. Остальное одинаково: 50 м², до четырёх гостей, свой чан, беседка и костёр"}}, {"@type": "Question", "name": "Как забронировать?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите свободные даты в календаре и напишите мне. Пришлю реквизиты для предоплаты домика"}}, {"@type": "Question", "name": "Сколько стоит домик?", "acceptedAnswer": {"@type": "Answer", "text": "Вс–чт 9 000 ₽, пятница 10 000 ₽, суббота 12 000 ₽ за весь дом на двоих. Каждый следующий гость +1 500 ₽ за ночь. Чан и баня оплачиваются отдельно"}}, {"@type": "Question", "name": "Во сколько заезд и выезд?", "acceptedAnswer": {"@type": "Answer", "text": "Заезд с 15:00, выезд до 12:00. Если дом свободен, можно приехать раньше или уехать позже, уточните заранее"}}, {"@type": "Question", "name": "Дети живут бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если ребёнку не нужно отдельное спальное место"}}, {"@type": "Question", "name": "Можно с питомцем?", "acceptedAnswer": {"@type": "Answer", "text": "Да, только предупредите заранее"}}, {"@type": "Question", "name": "Можно отметить праздник?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у нас отмечают дни рождения, годовщины и гендер-пати. Украшаем чан розами и свечами за 2 000 ₽. После 23:00 шуметь нельзя"}}, {"@type": "Question", "name": "Что с едой?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом доме кухня с посудой и большим холодильником, у дома мангал с решёткой и шампурами. Продукты привезите с собой или закажите: сюда возят СберМаркет, Додо Пицца, Delivery и Яндекс Еда"}}, {"@type": "Question", "name": "Чем заняться рядом?", "acceptedAnswer": {"@type": "Answer", "text": "Река Воря прямо у домов, летом можно взять байдарку за 2 000 ₽. Вечером костёр в своём дворе или горячий чан под открытым небом"}}, {"@type": "Question", "name": "Как добраться?", "acceptedAnswer": {"@type": "Answer", "text": "Посёлок «Сады на реке», Щёлковский округ, 35 км от МКАД по Ярославскому шоссе. Маршрут в Яндекс Картах"}}, {"@type": "Question", "name": "А если планы изменятся?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите как можно раньше, постараюсь перенести даты. Про возврат предоплаты расскажу при брони"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем отличаются дома?", "acceptedAnswer": {"@type": "Answer", "text": "Баня и сетка-гамак в настиле террасы есть только у первого дома, у второго гамак под берёзой. Ещё разная планировка: во втором доме окна спальни смотрят на реку, в первом во двор. Остальное одинаково: 50 м², до четырёх гостей, свой чан, беседка и костёр"}}, {"@type": "Question", "name": "Как забронировать?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите свободные даты в календаре и напишите мне. Пришлю реквизиты для предоплаты домика"}}, {"@type": "Question", "name": "Сколько стоит домик?", "acceptedAnswer": {"@type": "Answer", "text": "Вс–чт 9 000 ₽, пятница 10 000 ₽, суббота 12 000 ₽ за весь дом на двоих. Каждый следующий гость +1 500 ₽ за ночь. Чан и баня оплачиваются отдельно"}}, {"@type": "Question", "name": "Во сколько заезд и выезд?", "acceptedAnswer": {"@type": "Answer", "text": "Заезд с 15:00, выезд до 12:00. Если дом свободен, можно приехать раньше или уехать позже, уточните заранее"}}, {"@type": "Question", "name": "Дети живут бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если ребёнку не нужно отдельное спальное место"}}, {"@type": "Question", "name": "Можно с питомцем?", "acceptedAnswer": {"@type": "Answer", "text": "Да, с доплатой +1 000 ₽, только предупредите заранее"}}, {"@type": "Question", "name": "Можно отметить праздник?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у нас отмечают дни рождения, годовщины и гендер-пати. Украшаем чан еловыми ветками и цитрусом за 2 000 ₽. После 23:00 шуметь нельзя"}}, {"@type": "Question", "name": "Что с едой?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом доме кухня с посудой и большим холодильником, у дома мангал с решёткой и шампурами. Продукты привезите с собой или закажите: сюда возят СберМаркет, Додо Пицца, Delivery и Яндекс Еда"}}, {"@type": "Question", "name": "Чем заняться рядом?", "acceptedAnswer": {"@type": "Answer", "text": "Река Воря прямо у домов, летом можно взять байдарку за 2 000 ₽. Вечером костёр в своём дворе или горячий чан под открытым небом"}}, {"@type": "Question", "name": "Как добраться?", "acceptedAnswer": {"@type": "Answer", "text": "Посёлок «Сады на реке», Щёлковский округ, 35 км от МКАД по Ярославскому шоссе. Маршрут в Яндекс Картах"}}, {"@type": "Question", "name": "А если планы изменятся?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите как можно раньше, постараюсь перенести даты. Про возврат предоплаты расскажу при брони"}}]}
 </script>
 <link rel="canonical" href="https://riverbankhouse.ru/">
 <meta property="og:url" content="https://riverbankhouse.ru/">
@@ -1131,7 +1131,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fin
 <div class="ft-stage"><div class="ft-last"><div class="stage">
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
-  <figure class="shot"><picture><source media="(min-width:900px)" type="image/webp" srcset="web/v2/dusk-desk.webp"><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><source type="image/webp" srcset="web/v2/dusk.webp"><img fetchpriority="high" src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
+  <figure class="shot"><picture><source media="(min-width:900px)" type="image/webp" srcset="web/v2/ho-desk.webp"><source media="(min-width:900px)" srcset="web/v2/ho-desk.jpg"><source type="image/webp" srcset="web/v2/ho.webp"><img fetchpriority="high" src="web/v2/ho.jpg" alt="Барнхаус вечером: гирлянда по краю крыши, подвесное кресло на террасе, гамак под берёзой и чан во дворе"></picture></figure>
   <p class="lead fx f10">Два барнхауса на&nbsp;берегу <mark>Вори</mark> в&nbsp;35&nbsp;км от&nbsp;МКАД. <span class="nw"><mark>Чан</mark> и&nbsp;баня</span> на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдво<b>ё</b>м на&nbsp;годовщину, семь<b>ё</b>й на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
   <div class="ybs"><a class="rb" href="https://yandex.ru/maps/org/205876874361/reviews/" target="_blank" rel="noopener" aria-label="Хорошее место 2026 на Яндекс Картах, рейтинг 5,0"><img class="rb-i" src="web/ya-good.png" alt=""><span class="rb-t"><b>хорошее место</b><span class="rb-r"><svg class="rb-s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.15 4.5 4.95.7-3.6 3.45.88 4.9L10 14l-4.38 2.35.88-4.9L2.9 8l4.95-.7z"/></svg><em>5,0</em><span>на&nbsp;Яндексе</span></span></span></a><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
   <small class="cta-d" id="cta-d"></small>
@@ -1194,7 +1194,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fin
       <h3>чан и&nbsp;баня</h3>
       <p class="big">38°</p>
       <p>Чан топим дровами и&nbsp;держим около&nbsp;38°, если&nbsp;нужно, подкинем ещё&nbsp;дров. У&nbsp;первого дома русская баня с&nbsp;комнатой отдыха и&nbsp;душем</p>
-      <p class="note"><b>цены</b>Чан 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час, минимум три часа, чан и&nbsp;баня вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё&nbsp;2&nbsp;000&nbsp;₽</p>
+      <p class="note"><b>цены</b>Чан <span data-p="chan">5&nbsp;000</span>&nbsp;₽, баня <span data-p="sauna">6&nbsp;000</span>&nbsp;₽, чан и&nbsp;баня вместе <span data-p="both">10&nbsp;000</span>&nbsp;₽. Еловые ветки и&nbsp;цитрус в&nbsp;чан ещё&nbsp;<span data-p="deco">2&nbsp;000</span>&nbsp;₽</p>
       <nav class="to ph-only" aria-label="Даты"><a href="#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
     </div>
     <figure class="i-steam pic"><img data-src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy" fetchpriority="low"></figure>
@@ -1202,7 +1202,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fin
     <div class="i-river txt">
       <h3>у&nbsp;реки</h3>
       <p class="big">байдарка</p>
-      <p>Летом можно взять байдарку за&nbsp;2&nbsp;000&nbsp;₽. У&nbsp;каждого дома своя костровая зона и&nbsp;беседка с&nbsp;мангалом</p>
+      <p>Летом можно взять байдарку за&nbsp;<span data-p="kayak">2&nbsp;000</span>&nbsp;₽. У&nbsp;каждого дома своя костровая зона и&nbsp;беседка с&nbsp;мангалом</p>
       <nav class="to" aria-label="Даты"><a href="#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
       <p class="note"><b>рядом</b>Река и&nbsp;лес, по&nbsp;утрам поют птицы</p>
     </div>
@@ -1264,15 +1264,15 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fin
     <p>Не&nbsp;нашли ответ? Напишите или&nbsp;позвоните, отвечу</p>
   </div>
   <div class="faq">
-      <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Баня и&nbsp;сетка-гамак в&nbsp;настиле террасы есть только у&nbsp;<a href="house-1.html">первого дома</a>, у&nbsp;второго гамак под&nbsp;берёзой. Остальное одинаково: 50&nbsp;м², до&nbsp;четырёх гостей, свой&nbsp;чан, беседка и&nbsp;костёр</p></details>
+      <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Баня и&nbsp;сетка-гамак в&nbsp;настиле террасы есть только у&nbsp;<a href="house-1.html">первого дома</a>, у&nbsp;второго гамак под&nbsp;берёзой. Ещё разная планировка: во&nbsp;втором доме окна спальни смотрят на&nbsp;реку, в&nbsp;первом во&nbsp;двор. Остальное одинаково: 50&nbsp;м², до&nbsp;четырёх гостей, свой&nbsp;чан, беседка и&nbsp;костёр</p></details>
       <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите мне. Пришлю реквизиты для&nbsp;предоплаты домика</p></details>
       <details><summary><span>Сколько стоит домик?</span><i aria-hidden="true"></i></summary><p>Вс–чт <span data-p="wd">9&nbsp;000</span> ₽, пятница <span data-p="fri">10&nbsp;000</span> ₽, суббота <span data-p="sat">12&nbsp;000</span> ₽ за&nbsp;весь дом на&nbsp;двоих. Каждый следующий гость +<span data-p="guest">1&nbsp;500</span>&nbsp;₽ за&nbsp;ночь. Чан и&nbsp;баня оплачиваются отдельно</p></details>
       <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом свободен, можно приехать раньше или&nbsp;уехать позже, уточните заранее</p></details>
       <details><summary><span>Дети живут бесплатно?</span><i aria-hidden="true"></i></summary><p>Да, если&nbsp;ребёнку не&nbsp;нужно отдельное спальное место</p></details>
-      <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, только предупредите заранее</p></details>
-      <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, у&nbsp;нас отмечают дни рождения, годовщины и <span class="nw">гендер-пати</span>. Украшаем чан розами и&nbsp;свечами за&nbsp;2&nbsp;000 ₽. После 23:00 шуметь нельзя</p></details>
+      <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, с&nbsp;доплатой +<span data-p="pet">1&nbsp;000</span>&nbsp;₽, только предупредите заранее</p></details>
+      <details><summary><span>Можно отметить праздник?</span><i aria-hidden="true"></i></summary><p>Да, у&nbsp;нас отмечают дни рождения, годовщины и <span class="nw">гендер-пати</span>. Украшаем чан еловыми ветками и&nbsp;цитрусом за&nbsp;<span data-p="deco">2&nbsp;000</span>&nbsp;₽. После 23:00 шуметь нельзя</p></details>
       <details><summary><span>Что&nbsp;с&nbsp;едой?</span><i aria-hidden="true"></i></summary><p>В&nbsp;каждом доме кухня с&nbsp;посудой и&nbsp;большим холодильником, у&nbsp;дома мангал с&nbsp;решёткой и&nbsp;шампурами. Продукты привезите с&nbsp;собой или&nbsp;закажите: сюда возят СберМаркет, Додо Пицца, Delivery и&nbsp;Яндекс Еда</p></details>
-      <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря прямо у&nbsp;домов, летом можно взять байдарку за&nbsp;2&nbsp;000 ₽. Вечером костёр в&nbsp;своём дворе или&nbsp;горячий чан под&nbsp;открытым небом</p></details>
+      <details><summary><span>Чем заняться рядом?</span><i aria-hidden="true"></i></summary><p>Река Воря прямо у&nbsp;домов, летом можно взять байдарку за&nbsp;<span data-p="kayak">2&nbsp;000</span>&nbsp;₽. Вечером костёр в&nbsp;своём дворе или&nbsp;горячий чан под&nbsp;открытым небом</p></details>
       <details><summary><span>Как&nbsp;добраться?</span><i aria-hidden="true"></i></summary><p>Посёлок «Сады на&nbsp;реке», Щёлковский округ, 35&nbsp;км от&nbsp;МКАД по&nbsp;Ярославскому шоссе. <a href="https://yandex.ru/maps/?rtext=~56.008771%2C38.186871&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a></p></details>
       <details><summary><span>А&nbsp;если&nbsp;планы изменятся?</span><i aria-hidden="true"></i></summary><p>Напишите как&nbsp;можно раньше, постараюсь перенести даты. Про&nbsp;возврат предоплаты расскажу при&nbsp;брони</p></details>
   </div>

@@ -57,11 +57,12 @@ main{padding-bottom:calc(400px + env(safe-area-inset-bottom))}
 .month h2 small{font-family:Stetica,sans-serif;font-weight:400;font-size:13px;text-transform:none;letter-spacing:0;opacity:.6}
 .wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wk span{font-size:12px;opacity:.5;padding-bottom:6px}
-.grid button{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:52px;padding:6px 5px 5px;border:1px solid var(--line);text-align:left;transition:background .15s,color .15s}
+.grid button{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:52px;padding:6px 4px 5px;border:1px solid var(--line);text-align:left;transition:background .15s,color .15s}
 .grid button b{font-weight:500;font-size:16px;line-height:1}
 .grid button small{font-size:10px;line-height:1;opacity:.6;white-space:nowrap}
 .grid button small.own{opacity:1;font-weight:500;color:var(--navy)}
-.grid button small.own::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:3px;vertical-align:1px}
+/* the orange dot of an own price sits in the cell's top right corner, so it takes no room from the number */
+.grid button small.own::before{content:"";position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
 .grid button.we b{color:var(--navy)}
 .grid button.busy{background:var(--navy);border-color:var(--navy);color:var(--cream)}
 .grid button.busy small{opacity:.55}
@@ -140,9 +141,10 @@ main{padding-bottom:calc(400px + env(safe-area-inset-bottom))}
 
 @media (min-width:900px){
   :root{--pad:32px}
-  .head2{display:flex;gap:40px;align-items:center;padding-bottom:2px}
+  .head2{display:flex;gap:40px;align-items:stretch;padding-bottom:0}
   .head2 .seg{width:460px}
-  .tabs{margin-top:0}
+  .tabs{margin-top:0;height:auto}
+  .months{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:8px 56px}
   .sheet{left:auto;right:24px;bottom:24px;width:440px;border:1px solid var(--navy);box-shadow:0 20px 50px rgba(29,57,120,.18)}
   .toast{left:auto;right:24px;width:440px}
   .grid button:not(:disabled):hover{border-color:var(--navy)}
@@ -181,12 +183,22 @@ main{padding-bottom:calc(400px + env(safe-area-inset-bottom))}
     <section id="t-list" hidden></section>
     <section id="t-price" class="prices" hidden>
       <h2>Цена за ночь</h2>
-      <p class="note">Для обоих домов, за весь дом на двоих. На сайте меняется сразу везде: в календаре, в таблице цен и в ответе «сколько стоит ночь»</p>
+      <p class="note">Для обоих домов, за весь дом на двоих. На сайте меняется сразу везде: в календаре, в таблице цен и в ответе «сколько стоит домик»</p>
       <div class="pgrid">
         <label class="field"><span class="lab">вс–чт</span><input data-k="wd" inputmode="numeric"></label>
         <label class="field"><span class="lab">пятница</span><input data-k="fri" inputmode="numeric"></label>
         <label class="field"><span class="lab">суббота</span><input data-k="sat" inputmode="numeric"></label>
         <label class="field"><span class="lab">ещё один гость</span><input data-k="guest" inputmode="numeric"></label>
+      </div>
+      <h2>Баня, чан и добавки</h2>
+      <p class="note">Баня есть только у барнхауса 1, чан у обоих. На сайте цены меняются сразу везде: в карточках домов, на главной и в ответах на вопросы</p>
+      <div class="pgrid">
+        <label class="field"><span class="lab">баня</span><input data-k="sauna" inputmode="numeric"></label>
+        <label class="field"><span class="lab">топка чана</span><input data-k="chan" inputmode="numeric"></label>
+        <label class="field"><span class="lab">баня и чан вместе</span><input data-k="both" inputmode="numeric"></label>
+        <label class="field"><span class="lab">оформление чана</span><input data-k="deco" inputmode="numeric"></label>
+        <label class="field"><span class="lab">питомец</span><input data-k="pet" inputmode="numeric"></label>
+        <label class="field"><span class="lab">байдарка</span><input data-k="kayak" inputmode="numeric"></label>
       </div>
       <h2>Свои цены на даты</h2>
       <p class="note">Праздники, скидки. Ставятся в календаре: выберите ночи и впишите цену</p>
@@ -219,7 +231,7 @@ const REPO = 'cloudyrr809/riverbank', FILE = 'data.json', API = `https://api.git
 const $ = id => document.getElementById(id);
 const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const DEF = {wd: 9000, fri: 10000, sat: 12000, guest: 1500};
+const DEF = {wd: 9000, fri: 10000, sat: 12000, guest: 1500, sauna: 6000, chan: 5000, both: 10000, deco: 2000, pet: 1000, kayak: 2000};
 const pad2 = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 const day = s => new Date(s + 'T00:00');

@@ -2,7 +2,7 @@
    written by the admin page (admin.html, 2026-12-16). The page reads it fresh from GitHub: the file is there a few
    seconds after the owner saves, while the published copy of the site can lag by ten minutes. If GitHub cannot be
    reached, the published copy is read; if that fails too, the page keeps what it was built with.
-   Every element with data-p="wd|fri|sat|guest" (optionally "guest*2") gets its price; data-plain writes it without
+   Every element with data-p="wd|fri|sat|guest|sauna|chan|both|deco|pet|kayak" (optionally "guest*2") gets its price; data-plain writes it without
    the thousands space (unused now: the site writes «+1 500 ₽», 2026-12-16). window.rbData is a promise of the data */
 window.rbData = (() => {
   const REPO = 'cloudyrr809/riverbank';
