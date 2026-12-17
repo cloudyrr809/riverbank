@@ -89,7 +89,7 @@
 @font-face{font-family:Bounded;src:url(fonts/web/bounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Stetica;src:url(fonts/web/stetica-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Stetica;src:url(fonts/web/stetica-500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--sage:#668F80;--deep:#14295A;--line:rgba(29,57,120,.2);--bg:var(--cream);--pad:18px}
+:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#E8982E;--sage:#668F80;--deep:#14295A;--line:rgba(29,57,120,.2);--bg:var(--cream);--pad:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--navy);font:16px/1.55 Stetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
@@ -550,7 +550,8 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 @media (max-width:899px){.cta-d{visibility:hidden;padding-top:36px}}
 @media (max-width:379px){.rb{gap:6px;padding:0 8px}.rb-i{width:29px}.rb-t b{font-size:9.5px}.rb-r{font-size:12px}}
 
-.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 86%,transparent 86%);padding:0 .1em;margin:0 -.1em}
+/* the marker is exactly as tall as the lowercase letters: from the baseline up to the x-height of Stetica (2026-12-17) */
+.fx mark{color:inherit;background:linear-gradient(transparent 33.2%,var(--hl) 33.2%,var(--hl) 78.6%,transparent 78.6%);padding:0 .1em;margin:0 -.1em}
 .fx i{font-style:normal;padding:0 .07em;margin:0 .02em;background:linear-gradient(transparent var(--xt),var(--sq) var(--xt),var(--sq) var(--xb),transparent var(--xb));color:var(--sqc)}
 .fx{--xt:27%;--xb:84%}
 .fx b{font-weight:inherit;color:var(--lc)}
@@ -1725,7 +1726,7 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
   }));
 })();
 </script>
-<script src="anim.js?v=5976759f"></script>
+<script src="anim.js?v=8b301806"></script>
 <script src="even.js?v=c203fc49"></script>
 <script>
 </script>

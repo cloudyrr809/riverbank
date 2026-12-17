@@ -177,6 +177,20 @@
   let dw = innerWidth;
   addEventListener('resize', () => { if (fine || innerWidth !== dw) { dw = innerWidth; drift(); } });
 
+  /* 3. «позвонить» on a computer: a tel: link does nothing there, so the click shows the number in place of the word
+     (the user, 2026-12-17). On a phone the same link dials. The number stays selectable */
+  if (fine) {
+    for (const a of document.querySelectorAll('.act a[href^="tel:"]')) {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        if (a.dataset.shown) return;
+        a.dataset.shown = '1';
+        a.textContent = '+7\u00a0916\u00a0070-01-07';
+        a.style.userSelect = 'text';
+      });
+    }
+  }
+
   /* 4. page zoom (Ctrl + wheel, pinch on a touchpad, Ctrl +/−) keeps the place under the pointer under the pointer
      (2026-12-17). The browser zooms around the top of the screen, so what you pointed at slid away. We remember what
      is under the pointer when the zoom starts and after the size changes put it back under the same spot of the

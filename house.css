@@ -1,7 +1,7 @@
 @font-face{font-family:Bounded;src:url(fonts/web/bounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Stetica;src:url(fonts/web/stetica-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Stetica;src:url(fonts/web/stetica-500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#FF8360;--sage:#668F80;--deep:#14295A;--line:rgba(29,57,120,.2);--bg:var(--cream);--pad:18px}
+:root{--navy:#1D3978;--cream:#F5F1E8;--coral:#E8982E;--sage:#668F80;--deep:#14295A;--line:rgba(29,57,120,.2);--bg:var(--cream);--pad:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--navy);font:16px/1.55 Stetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
@@ -375,7 +375,8 @@ p,li,dd,figcaption,summary span{text-wrap:balance}
 /* house pages, first screen: the key words of the lead get the same sage marker as on the main page; the lead
    wraps «pretty», not «balance», so «как дома 😊» stays on the line while there is room */
 @media (min-width:900px){.h-hero .lead{text-wrap:pretty}}
-.fx mark{color:inherit;background:linear-gradient(transparent 38%,var(--sage) 38%,var(--sage) 86%,transparent 86%);padding:0 .1em;margin:0 -.1em}
+/* the marker is exactly as tall as the lowercase letters: from the baseline up to the x-height of Stetica (2026-12-17) */
+.fx mark{color:inherit;background:linear-gradient(transparent 33.2%,var(--sage) 33.2%,var(--sage) 78.6%,transparent 78.6%);padding:0 .1em;margin:0 -.1em}
 /* «в доме» slides right up to the first screen: no empty strip above it, and no frame round the whole block */
 .over>section.blk:first-child{margin-top:0}
 .over>section.blk:first-child .sheet{border:0}
