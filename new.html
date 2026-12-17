@@ -1070,14 +1070,23 @@ html{overflow-anchor:none}
    (the user, 2026-12-16) */
 @media (min-width:900px){ .hero .lead{max-width:21.4em} }
 </style>
+<link rel="preload" as="image" href="web/v2/dusk-desk.webp" type="image/webp" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="web/v2/dusk.webp" type="image/webp" media="(max-width:899px)" fetchpriority="high">
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>html.fl body{opacity:0}body{transition:opacity .2s}</style>
-<script>/* the page waits for its fonts (at most 2.5 s): otherwise it first shows a stand-in font, the titles and lines are
+<script>/* the page waits for its fonts (at most 3 s): otherwise it first shows a stand-in font, the titles and lines are
    laid out for it, and when the real font arrives everything re-wraps and jumps */
 (()=>{const h=document.documentElement;h.classList.add('fl');let done=0;const show=()=>{if(done++)return;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('fl')))};
-if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f))).then(show,show);setTimeout(show,2500)})()</script>
+const photo=new Promise(ok=>{const go=()=>{const i=document.querySelector('.h-hero img,.shot img');if(!i||i.complete)return ok();i.addEventListener('load',ok);i.addEventListener('error',ok)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()});
+if(!document.fonts){show();return}Promise.all([photo].concat(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f)))).then(show,show);setTimeout(show,3000)})()</script>
+<script>/* photos below the first screen start loading when the first photo has arrived (or after 4 s), so it gets the whole connection
+   (the user, 2026-12-17). Their address waits in data-src */
+(()=>{window.rbRelease=()=>{if(!window.rbHero)return;document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})};
+const go=()=>{window.rbHero=1;window.rbRelease()};
+const find=()=>{const i=document.querySelector('.shot img');if(!i||i.complete)return go();i.addEventListener('load',go);i.addEventListener('error',go)};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',find):find();setTimeout(go,4000)})()</script>
 <script src="rbdata.js?v=d13ff331"></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем отличаются дома?", "acceptedAnswer": {"@type": "Answer", "text": "Баня и сетка-гамак в настиле террасы есть только у первого дома, у второго гамак под берёзой. Остальное одинаково: 50 м², до четырёх гостей, свой чан, беседка и костёр"}}, {"@type": "Question", "name": "Как забронировать?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите свободные даты в календаре и напишите мне. Пришлю реквизиты для предоплаты домика"}}, {"@type": "Question", "name": "Сколько стоит ночь?", "acceptedAnswer": {"@type": "Answer", "text": "Вс–чт 9 000 ₽, пятница 10 000 ₽, суббота 12 000 ₽ за весь дом на двоих. Каждый следующий гость +1 500 ₽ за ночь. Чан и баня оплачиваются отдельно"}}, {"@type": "Question", "name": "Во сколько заезд и выезд?", "acceptedAnswer": {"@type": "Answer", "text": "Заезд с 15:00, выезд до 12:00. Если дом свободен, можно приехать раньше или уехать позже, уточните заранее"}}, {"@type": "Question", "name": "Дети живут бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если ребёнку не нужно отдельное спальное место"}}, {"@type": "Question", "name": "Можно с питомцем?", "acceptedAnswer": {"@type": "Answer", "text": "Да, только предупредите заранее"}}, {"@type": "Question", "name": "Можно отметить праздник?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у нас отмечают дни рождения, годовщины и гендер-пати. Украшаем чан розами и свечами за 2 000 ₽. После 23:00 шуметь нельзя"}}, {"@type": "Question", "name": "Что с едой?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом доме кухня с посудой и большим холодильником, у дома мангал с решёткой и шампурами. Продукты привезите с собой или закажите: сюда возят СберМаркет, Додо Пицца, Delivery и Яндекс Еда"}}, {"@type": "Question", "name": "Чем заняться рядом?", "acceptedAnswer": {"@type": "Answer", "text": "Река Воря прямо у домов, летом можно взять байдарку за 2 000 ₽. Вечером костёр в своём дворе или горячий чан под открытым небом"}}, {"@type": "Question", "name": "Как добраться?", "acceptedAnswer": {"@type": "Answer", "text": "Посёлок «Сады на реке», Щёлковский округ, 35 км от МКАД по Ярославскому шоссе. Маршрут в Яндекс Картах"}}, {"@type": "Question", "name": "А если планы изменятся?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите как можно раньше, постараюсь перенести даты. Про возврат предоплаты расскажу при брони"}}]}
@@ -1119,7 +1128,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
 <div class="ft-stage"><div class="ft-last"><div class="stage">
 <section class="hero" id="hero">
   <h1 id="h1"><span class="l1">домики</span> <span class="l2">у&nbsp;реки</span></h1>
-  <figure class="shot"><picture><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><img src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
+  <figure class="shot"><picture><source media="(min-width:900px)" type="image/webp" srcset="web/v2/dusk-desk.webp"><source media="(min-width:900px)" srcset="web/v2/dusk-desk.jpg"><source type="image/webp" srcset="web/v2/dusk.webp"><img fetchpriority="high" src="web/v2/dusk.jpg" alt="Барнхаус в сумерках: гирлянда по краю крыши, ёлка на террасе"></picture></figure>
   <p class="lead fx f10">Два барнхауса на&nbsp;берегу <mark>Вори</mark> в&nbsp;35&nbsp;км от&nbsp;МКАД. <span class="nw"><mark>Чан</mark> и&nbsp;баня</span> на&nbsp;дровах, у&nbsp;каждого дома свой&nbsp;двор и&nbsp;беседка с&nbsp;мангалом. К&nbsp;нам едут вдво<b>ё</b>м на&nbsp;годовщину, семь<b>ё</b>й на&nbsp;выходные и&nbsp;друзьями на&nbsp;день рождения</p>
   <div class="ybs"><a class="rb" href="https://yandex.ru/maps/org/205876874361/reviews/" target="_blank" rel="noopener" aria-label="Хорошее место 2026 на Яндекс Картах, рейтинг 5,0"><img class="rb-i" src="web/ya-good.png" alt=""><span class="rb-t"><b>хорошее место</b><span class="rb-r"><svg class="rb-s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.15 4.5 4.95.7-3.6 3.45.88 4.9L10 14l-4.38 2.35.88-4.9L2.9 8l4.95-.7z"/></svg><em>5,0</em><span>на&nbsp;Яндексе</span></span></span></a><button class="hc" id="contact" type="button" aria-haspopup="dialog"><span>написать</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></button><a class="cta" id="cta" href="#dates"><span>выбрать даты</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></div>
   <small class="cta-d" id="cta-d"></small>
@@ -1158,7 +1167,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       </dl>
       <p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00</p>
     </div>
-    <figure class="c-pic pic"><img src="web/v2/yard.jpg" alt="Костровая чаша на снегу, за берёзами оба дома с гирляндами" loading="lazy"></figure>
+    <figure class="c-pic pic"><img data-src="web/v2/yard.jpg" alt="Костровая чаша на снегу, за берёзами оба дома с гирляндами" loading="lazy" fetchpriority="low"></figure>
   </div>
 </section>
 </div>
@@ -1169,7 +1178,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <h2>о <em>нас</em></h2>
       <p class="lead2">RiverBank находится в&nbsp;посёлке «Сады на&nbsp;реке», Щёлковский округ. С&nbsp;террас <mark>видно реку и&nbsp;лес</mark>. У&nbsp;каждого домика свой&nbsp;двор</p>
     </div>
-    <figure class="i-inside pic"><img src="web/v2/inside.jpg" alt="Кухня-гостиная: стол у окон в пол, за стеклом закат и ёлка на террасе" loading="lazy"></figure>
+    <figure class="i-inside pic"><img data-src="web/v2/inside.jpg" alt="Кухня-гостиная: стол у окон в пол, за стеклом закат и ёлка на террасе" loading="lazy" fetchpriority="low"></figure>
     <div class="i-house txt">
       <h3>в&nbsp;доме</h3>
       <p class="big">4&nbsp;гостя</p>
@@ -1185,8 +1194,8 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <p class="note"><b>цены</b>Чан 5&nbsp;000&nbsp;₽, баня 2&nbsp;000&nbsp;₽ в&nbsp;час, минимум три часа, чан и&nbsp;баня вместе 10&nbsp;000&nbsp;₽. Розы, свечи и&nbsp;цитрус в&nbsp;чан ещё&nbsp;2&nbsp;000&nbsp;₽</p>
       <nav class="to ph-only" aria-label="Даты"><a href="#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
     </div>
-    <figure class="i-steam pic"><img src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy"></figure>
-    <figure class="i-sauna pic"><img src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy"></figure>
+    <figure class="i-steam pic"><img data-src="web/v2/steam.jpg" alt="Чан на снегу, над водой пар" loading="lazy" fetchpriority="low"></figure>
+    <figure class="i-sauna pic"><img data-src="web/v2/sauna.jpg" alt="Парилка: печь с камнями, деревянный ковш и полки" loading="lazy" fetchpriority="low"></figure>
     <div class="i-river txt">
       <h3>у&nbsp;реки</h3>
       <p class="big">байдарка</p>
@@ -1194,8 +1203,8 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <nav class="to" aria-label="Даты"><a href="#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
       <p class="note"><b>рядом</b>Река и&nbsp;лес, по&nbsp;утрам поют птицы</p>
     </div>
-    <figure class="i-bank pic"><img src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy"></figure>
-    <figure class="i-banya pic ph-only"><img src="web/h/sauna-out.jpg" alt="Баня барнхауса 1 зимним вечером: гирлянда под навесом, за стеклом комната отдыха" loading="lazy"></figure>
+    <figure class="i-bank pic"><img data-src="web/v2/bank.jpg" alt="Костёр в снегу на берегу, за ним река и лес" loading="lazy" fetchpriority="low"></figure>
+    <figure class="i-banya pic ph-only"><img data-src="web/h/sauna-out.jpg" alt="Баня барнхауса 1 зимним вечером: гирлянда под навесом, за стеклом комната отдыха" loading="lazy" fetchpriority="low"></figure>
     <div class="i-meet">
       <h2>ждём <em>в&nbsp;гости</em></h2>
       <p><em>Стараемся, чтобы&nbsp;вы чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></em> Встретим, всё покажем, на&nbsp;кухне ждут чай, кофе и&nbsp;5&nbsp;литров&nbsp;воды</p>
@@ -1716,7 +1725,7 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
   }));
 })();
 </script>
-<script src="anim.js?v=9942d6fc"></script>
+<script src="anim.js?v=5976759f"></script>
 <script src="even.js?v=c203fc49"></script>
 <script>
 </script>
@@ -1781,11 +1790,12 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
     strip.innerHTML = d.items.map((x, i) => {
       const n = x.photos.length;
       return `<article class="rc${n ? '' : ' np'}" data-i="${i}">` +
-        (n ? `<figure class="rc-ph"><img src="${pic(x.photos[0], 'L')}" alt="Фото гостя ${esc(x.name)}"${i > 3 ? ' loading="lazy"' : ''} decoding="async"></figure>` : '') +
+        (n ? `<figure class="rc-ph"><img data-src="${pic(x.photos[0], 'L')}" alt="Фото гостя ${esc(x.name)}"${i > 3 ? ' loading="lazy"' : ''} decoding="async"></figure>` : '') +
         `<h3>${esc(x.name)}<small>${esc(x.date)}</small></h3><div class="rc-t"><p>${esc(tie(x.text.replace(/\s*\n+\s*/g, ' ')))}</p></div>` +
         `<button class="rc-more" type="button"><span>${n > 1 ? 'читать · ' + n + '\u00a0фото' : 'читать полностью'}</span>${arrow}</button></article>`;
     }).join('');
     fit(); count();
+    if (window.rbRelease) rbRelease();   // card photos wait for the first photo, then load
   };
   const open = x => {
     dlg.querySelector('.rd-top h3').innerHTML = esc(x.name) + '<small>' + esc(x.date) + '</small>';

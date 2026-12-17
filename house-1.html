@@ -17,16 +17,18 @@
 <link rel="apple-touch-icon" href="web/apple-touch-icon.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="house.css?v=b663d269">
+<link rel="preload" as="image" href="web/h/h1-hero.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="house.css?v=2ee48eca">
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" href="fonts/web/bounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/web/stetica-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>html.fl body{opacity:0}body{transition:opacity .2s}</style>
-<script>/* the page waits for its fonts (at most 2.5 s): otherwise it first shows a stand-in font, the titles and lines are
+<script>/* the page waits for its fonts (at most 3 s): otherwise it first shows a stand-in font, the titles and lines are
    laid out for it, and when the real font arrives everything re-wraps and jumps */
 (()=>{const h=document.documentElement;h.classList.add('fl');let done=0;const show=()=>{if(done++)return;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('fl')))};
-if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f))).then(show,show);setTimeout(show,2500)})()</script>
+const photo=new Promise(ok=>{const go=()=>{const i=document.querySelector('.h-hero img,.shot img');if(!i||i.complete)return ok();i.addEventListener('load',ok);i.addEventListener('error',ok)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()});
+if(!document.fonts){show();return}Promise.all([photo].concat(['700 20px Bounded','400 16px Stetica','500 16px Stetica'].map(f=>document.fonts.load(f)))).then(show,show);setTimeout(show,3000)})()</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -112,7 +114,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
 <div class="ft-stage"><div class="ft-last"><div class="stage">
 <header class="h-hero">
   <h1 class="ttl a"><span class="kick">барнхаус 1</span><span class="main"><span class="l">с&nbsp;баней</span> <span class="l">и&nbsp;чаном</span></span></h1>
-  <figure><img width="1531" height="1600" src="web/h/h1-hero.jpg" alt="Барнхаус 1 вечером: гирлянда по краю крыши, подвесное кресло и стулья на террасе" style="object-position:50% 75%"></figure>
+  <figure><picture><source type="image/webp" srcset="web/h/h1-hero.webp"><img width="1531" height="1600" src="web/h/h1-hero.jpg" alt="Барнхаус 1 вечером: гирлянда по краю крыши, подвесное кресло и стулья на террасе" fetchpriority="high" decoding="async" style="object-position:50% 75%"></picture></figure>
   <p class="lead fx">Дом 50&nbsp;м² на&nbsp;берегу <mark>Вори</mark>. Русская <mark>баня</mark> на&nbsp;дровах у&nbsp;дома, чан под&nbsp;открытым небом и&nbsp;своя беседка с&nbsp;мангалом. Стараемся, чтобы&nbsp;вы чувствовали себя <span class="nw">как&nbsp;дома&nbsp;<img class="emo" src="web/emoji/smile.png" alt="😊" width="128" height="128"></span></p>
   <div class="deal">
     <a class="more" href="#in-h"><span>что&nbsp;в&nbsp;доме</span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a>
@@ -124,10 +126,10 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
   <div class="sheet in" style="--n:4">
     <div class="head"><h2 id="in-h">в <em>доме</em></h2><p class="hook">Спальня, кухня-гостиная с&nbsp;раскладным диваном и&nbsp;окна в&nbsp;пол на&nbsp;террасу</p></div>
     <ul class="acc">
-      <li class="open"><img width="1154" height="1540" src="web/h/h1-kitchen.jpg" alt="Кухня-гостиная: белая кухня, круглый стол и стулья, деревянные стены" loading="lazy" style="object-position:50% 55%"></li>
-      <li><img width="1178" height="1570" src="web/h/h1-living.jpg" alt="Гостиная: серый диван, телевизор и картина на деревянной стене" loading="lazy" style="object-position:45% 65%"></li>
-      <li><img width="1152" height="1536" src="web/h/h1-bed.jpg" alt="Спальня: двуспальная кровать у окна в пол" loading="lazy" style="object-position:50% 70%"></li>
-      <li><img width="1090" height="1452" src="web/h/h1-bath.jpg" alt="Ванная: раковина, зеркало с подсветкой и душевая кабина" loading="lazy" style="object-position:50% 55%"></li>
+      <li class="open"><img width="1154" height="1540" data-src="web/h/h1-kitchen.jpg" alt="Кухня-гостиная: белая кухня, круглый стол и стулья, деревянные стены" loading="lazy" fetchpriority="low" style="object-position:50% 55%"></li>
+      <li><img width="1178" height="1570" data-src="web/h/h1-living.jpg" alt="Гостиная: серый диван, телевизор и картина на деревянной стене" loading="lazy" fetchpriority="low" style="object-position:45% 65%"></li>
+      <li><img width="1152" height="1536" data-src="web/h/h1-bed.jpg" alt="Спальня: двуспальная кровать у окна в пол" loading="lazy" fetchpriority="low" style="object-position:50% 70%"></li>
+      <li><img width="1090" height="1452" data-src="web/h/h1-bath.jpg" alt="Ванная: раковина, зеркало с подсветкой и душевая кабина" loading="lazy" fetchpriority="low" style="object-position:50% 55%"></li>
     </ul>
     <div class="rooms">
     <ol class="tabs">
@@ -156,7 +158,7 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
 <section class="blk" aria-labelledby="sauna-h">
   <div class="sheet lay">
     <div class="head"><h2 id="sauna-h">баня <em>и&nbsp;чан</em></h2></div>
-    <figure class="ph w" style="--c:1/4;--r:2/6;--m:1/-1"><img width="960" height="1280" src="web/h/sauna-out.jpg" alt="Баня зимой: терраса под навесом с гирляндой, за стеклом комната отдыха" loading="lazy" style="object-position:50% 55%"></figure>
+    <figure class="ph w" style="--c:1/4;--r:2/6;--m:1/-1"><img width="960" height="1280" data-src="web/h/sauna-out.jpg" alt="Баня зимой: терраса под навесом с гирляндой, за стеклом комната отдыха" loading="lazy" fetchpriority="low" style="object-position:50% 55%"></figure>
     <div class="txt cell " style="--c:4/7;--r:2/6;--m:1/-1">
       <h3>баня, минимум</h3>
       <p class="big">3&nbsp;часа</p>
@@ -165,8 +167,8 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <dl class="rows"><div><dt>час бани</dt><dd>2&nbsp;000&nbsp;₽</dd></div><div><dt>баня и&nbsp;чан вместе</dt><dd>10&nbsp;000&nbsp;₽</dd></div></dl>
       <nav class="to" aria-label="Даты"><a href="new.html?house=1#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
     </div>
-    <figure class="ph" style="--c:7/10;--r:2/6;--m:span 1"><img width="1200" height="1600" src="web/h/sauna-steam.jpg" alt="Парилка: деревянные полки, ведро и ковш, подсветка" loading="lazy" style="object-position:50% 50%"></figure>
-    <figure class="ph" style="--c:10/13;--r:2/6;--m:span 1"><img width="960" height="1280" src="web/h/chan-top.jpg" alt="Чан сверху: на воде розы, цитрусы и пихта, поднос с фруктами" loading="lazy" style="object-position:50% 50%"></figure>
+    <figure class="ph" style="--c:7/10;--r:2/6;--m:span 1"><img width="1200" height="1600" data-src="web/h/sauna-steam.jpg" alt="Парилка: деревянные полки, ведро и ковш, подсветка" loading="lazy" fetchpriority="low" style="object-position:50% 50%"></figure>
+    <figure class="ph" style="--c:10/13;--r:2/6;--m:span 1"><img width="960" height="1280" data-src="web/h/chan-top.jpg" alt="Чан сверху: на воде розы, цитрусы и пихта, поднос с фруктами" loading="lazy" fetchpriority="low" style="object-position:50% 50%"></figure>
     <div class="txt cell coral" style="--c:1/4;--r:6/10;--m:1/-1">
       <h3>чан</h3>
       <p class="big">38°</p>
@@ -174,8 +176,8 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <dl class="rows"><div><dt>топка чана</dt><dd>5&nbsp;000&nbsp;₽</dd></div><div><dt>розы, свечи, цитрус и&nbsp;пихта</dt><dd>2&nbsp;000&nbsp;₽</dd></div></dl>
       <nav class="to" aria-label="Даты"><a href="new.html?house=1#dates"><span>выбрать даты<small>свободные ночи в&nbsp;календаре</small></span><svg class="arrow" viewBox="0 0 46 14" aria-hidden="true"><path d="M1 7h43M38 1l6 6-6 6"/></svg></a></nav>
     </div>
-    <figure class="ph ph-off" style="--c:4/7;--r:6/10;--m:1/-1"><img width="1488" height="1564" src="web/h/h1-chan.jpg" alt="Чан во дворе у барнхауса 1, вокруг берёзы" loading="lazy" style="object-position:50% 60%"></figure>
-    <figure class="ph w" style="--c:7/10;--r:6/10;--m:1/-1"><img width="960" height="1280" src="web/h/sauna-rest.jpg" alt="Комната отдыха бани: диван, деревянный стол и окна в пол во двор" loading="lazy" style="object-position:50% 60%"></figure>
+    <figure class="ph ph-off" style="--c:4/7;--r:6/10;--m:1/-1"><img width="1488" height="1564" data-src="web/h/h1-chan.jpg" alt="Чан во дворе у барнхауса 1, вокруг берёзы" loading="lazy" fetchpriority="low" style="object-position:50% 60%"></figure>
+    <figure class="ph w" style="--c:7/10;--r:6/10;--m:1/-1"><img width="960" height="1280" data-src="web/h/sauna-rest.jpg" alt="Комната отдыха бани: диван, деревянный стол и окна в пол во двор" loading="lazy" fetchpriority="low" style="object-position:50% 60%"></figure>
     <div class="txt cell  sm" style="--c:10/13;--r:6/10;--m:1/-1">
       <h3>из&nbsp;окна</h3>
       <p class="big">река</p>
@@ -203,23 +205,23 @@ if(!document.fonts){show();return}Promise.all(['700 20px Bounded','400 16px Stet
       <p class="big">мангал</p>
       <p class="lead">Своя беседка под&nbsp;навесом с&nbsp;мангалом, решёткой, шампурами, столом, лавками и&nbsp;раковиной. Уголь и&nbsp;розжиг можно купить у&nbsp;нас</p>
     </div>
-    <figure class="ph w" style="--c:4/7;--r:2/6;--m:1/-1"><img width="1200" height="1600" src="web/h/h1-gazebo2.jpg" alt="Беседка под навесом с гирляндой: лавка и стол, за ними берёзы и двор" loading="lazy" style="object-position:50% 55%"></figure>
-    <figure class="ph ph-off" style="--c:7/10;--r:2/6;--m:1/-1"><img width="1200" height="1600" src="web/h/h1-fire.jpg" alt="Костровая зона осенью: огонь в чаше, берёзы и дом с гирляндой" loading="lazy" style="object-position:50% 60%"></figure>
+    <figure class="ph w" style="--c:4/7;--r:2/6;--m:1/-1"><img width="1200" height="1600" data-src="web/h/h1-gazebo2.jpg" alt="Беседка под навесом с гирляндой: лавка и стол, за ними берёзы и двор" loading="lazy" fetchpriority="low" style="object-position:50% 55%"></figure>
+    <figure class="ph ph-off" style="--c:7/10;--r:2/6;--m:1/-1"><img width="1200" height="1600" data-src="web/h/h1-fire.jpg" alt="Костровая зона осенью: огонь в чаше, берёзы и дом с гирляндой" loading="lazy" fetchpriority="low" style="object-position:50% 60%"></figure>
     <div class="txt cell fire sm" style="--c:10/13;--r:2/6;--m:1/-1">
       <h3>во&nbsp;дворе</h3>
       <p class="big">костёр</p>
       <p class="lead">Своя костровая зона<span class="pc-only"> в&nbsp;двух шагах от&nbsp;дома: чаша для&nbsp;огня и&nbsp;деревянные лавки</span></p>
       <p class="note"><b>на&nbsp;террасе</b>Подвесные качели и&nbsp;сетка-гамак прямо в&nbsp;настиле, видно реку и&nbsp;лес</p>
     </div>
-    <figure class="ph" style="--c:1/4;--r:6/10;--m:span 1"><img width="1090" height="1452" src="web/h/h1-view.jpg" alt="Вид с террасы на закате: сетка-гамак в настиле, за ней деревья у реки" loading="lazy" style="object-position:50% 50%"></figure>
+    <figure class="ph" style="--c:1/4;--r:6/10;--m:span 1"><img width="1090" height="1452" data-src="web/h/h1-view.jpg" alt="Вид с террасы на закате: сетка-гамак в настиле, за ней деревья у реки" loading="lazy" fetchpriority="low" style="object-position:50% 50%"></figure>
     <div class="txt cell sage sm" style="--c:4/7;--r:6/10;--m:1/-1">
       <h3>вечером</h3>
       <p class="big">самовар</p>
       <p class="lead">Закажите самовар к&nbsp;чаю на&nbsp;террасе</p>
       <p class="note"><b>доставка еды</b>СберМаркет, Додо Пицца, Delivery, Яндекс Еда</p>
     </div>
-    <figure class="ph" style="--c:7/10;--r:6/10;--m:span 1"><img width="960" height="1280" src="web/h/h1-treats.jpg" alt="Бокалы, клубника и сухоцветы на столе у сетки-гамака, за ней деревья у реки" loading="lazy" style="object-position:50% 50%"></figure>
-    <figure class="ph w" style="--c:10/13;--r:6/10;--m:1/-1"><img width="1200" height="1600" src="web/h/h1-cocoon.jpg" alt="Терраса барнхауса 1: подвесное кресло, шезлонги и гирлянда" loading="lazy" style="object-position:50% 60%"></figure>
+    <figure class="ph" style="--c:7/10;--r:6/10;--m:span 1"><img width="960" height="1280" data-src="web/h/h1-treats.jpg" alt="Бокалы, клубника и сухоцветы на столе у сетки-гамака, за ней деревья у реки" loading="lazy" fetchpriority="low" style="object-position:50% 50%"></figure>
+    <figure class="ph w" style="--c:10/13;--r:6/10;--m:1/-1"><img width="1200" height="1600" data-src="web/h/h1-cocoon.jpg" alt="Терраса барнхауса 1: подвесное кресло, шезлонги и гирлянда" loading="lazy" fetchpriority="low" style="object-position:50% 60%"></figure>
   </div>
 </section>
 <section class="book" aria-labelledby="book-h">
@@ -416,9 +418,9 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 </article>
 </main>
 
-<script src="rbdata.js?v=b663d269"></script>
-<script src="site.js?v=b663d269"></script>
-<script src="anim.js?v=b663d269"></script>
-<script src="even.js?v=b663d269"></script>
+<script src="rbdata.js?v=2ee48eca"></script>
+<script src="site.js?v=2ee48eca"></script>
+<script src="anim.js?v=2ee48eca"></script>
+<script src="even.js?v=2ee48eca"></script>
 </body>
 </html>

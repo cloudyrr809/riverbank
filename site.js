@@ -87,3 +87,14 @@ const setBar = () => {
 setBar(); addEventListener('resize', setBar); addEventListener('load', setBar);
 document.fonts && document.fonts.ready.then(setBar);
 
+/* photos below the first screen start loading only when the first photo has arrived (or after 4 s at the latest), so the
+   first photo never shares the connection with a dozen others (2026-12-17). The build writes their address to data-src */
+(() => {
+  const rest = [...document.querySelectorAll('img[data-src]')];
+  if (!rest.length) return;
+  let done = false;
+  const go = () => { if (done) return; done = true; rest.forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
+  const first = document.querySelector('.h-hero img');
+  if (!first || first.complete) go();
+  else { first.addEventListener('load', go); first.addEventListener('error', go); setTimeout(go, 4000); }
+})();

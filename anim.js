@@ -115,7 +115,8 @@
       hh.style.setProperty('--p', Math.min(1, Math.max(0, (top + h - over.getBoundingClientRect().top) / h)).toFixed(3));
     }
     for (const img of pics) {
-      const r = img.parentElement.getBoundingClientRect();
+      // the frame is the figure; with a <picture> around the photo (WebP) the frame is one level up
+      const r = (img.parentElement.tagName === 'PICTURE' ? img.parentElement.parentElement : img.parentElement).getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50 || !r.height) continue;
       const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));   // 1 entering … -1 leaving
       const a = +img.dataset.a;
