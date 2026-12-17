@@ -190,14 +190,24 @@
       anchor = null; until = now + 1500;
       const el = document.elementFromPoint(x, y);
       if (!el || pinned(el)) return;
-      const b = el.getBoundingClientRect();
-      anchor = { el, fy: b.height ? (y - b.top) / b.height : 0, y, ih: innerHeight };
+      // the element and its parents: if the zoom hides it (the phone layout takes over), its nearest visible parent holds
+      const chain = [];
+      for (let e = el; e && e !== document.body && chain.length < 8; e = e.parentElement) {
+        const b = e.getBoundingClientRect();
+        if (b.height) chain.push({ e, fy: (y - b.top) / b.height });
+      }
+      if (!chain.length) return;
+      anchor = { chain, y, ih: innerHeight, r: devicePixelRatio };
     };
     const put = () => {
-      if (!anchor || !anchor.el.isConnected) return;
-      const b = anchor.el.getBoundingClientRect();
-      // the pointer stays on the same pixel of the screen; in page units that number changes with the zoom
-      const dy = b.top + anchor.fy * b.height - anchor.y * anchor.ih / innerHeight;
+      if (!anchor) return;
+      const a = anchor.chain.find(c => c.e.isConnected && c.e.getBoundingClientRect().height);
+      if (!a) return;
+      const b = a.e.getBoundingClientRect();
+      // the pointer stays on the same pixel of the screen; in page units that number shrinks when the page is zoomed
+      // in (110%: 400 -> 364). The share comes from the pixel ratio; the window height is the fallback
+      const k = devicePixelRatio !== anchor.r ? anchor.r / devicePixelRatio : innerHeight / anchor.ih;
+      const dy = b.top + a.fy * b.height - anchor.y * k;
       if (Math.abs(dy) > 1) window.scrollTo(0, scrollY + dy);
     };
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
@@ -226,9 +236,16 @@
       };
       requestAnimationFrame(tick);
     };
-    addEventListener('wheel', e => { if (e.ctrlKey) { take(e.clientX, e.clientY); say('ctrl+wheel anchor=' + (anchor ? anchor.el.tagName : 'none')); watch(); } }, { passive: true, capture: true });
+    // no zooming out below 100% (the user, 2026-12-17: «пусть экран не отдаляется больше чем он сейчас есть»).
+    // The browser zoom is the window's outer width over its inner one: about 1 at 100%, 0.9 at 90%, 1.1 at 110%
+    const atLeast100 = () => !outerWidth || outerWidth / innerWidth < 1.05;
+    addEventListener('wheel', e => { if (e.ctrlKey && e.deltaY > 0 && atLeast100()) { e.preventDefault(); say('zoom out stopped'); } }, { passive: false, capture: true });
     addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && /^(Equal|Minus|Digit0|NumpadAdd|NumpadSubtract|Numpad0)$/.test(e.code)) { take(mx, my); say('key zoom anchor=' + (anchor ? anchor.el.tagName : 'none')); watch(); }
+      if ((e.ctrlKey || e.metaKey) && /^(Minus|NumpadSubtract)$/.test(e.code) && atLeast100()) { e.preventDefault(); say('zoom out stopped'); }
+    }, { capture: true });
+    addEventListener('wheel', e => { if (e.ctrlKey && !e.defaultPrevented) { take(e.clientX, e.clientY); say('ctrl+wheel anchor=' + (anchor ? anchor.chain[0].e.tagName : 'none')); watch(); } }, { passive: true, capture: true });
+    addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && !e.defaultPrevented && /^(Equal|Minus|Digit0|NumpadAdd|NumpadSubtract|Numpad0)$/.test(e.code)) { take(mx, my); say('key zoom anchor=' + (anchor ? anchor.chain[0].e.tagName : 'none')); watch(); }
     }, { capture: true });
     addEventListener('resize', () => {
       if (!anchor || performance.now() > until) { anchor = null; return; }
