@@ -201,14 +201,39 @@
       if (Math.abs(dy) > 1) window.scrollTo(0, scrollY + dy);
     };
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    addEventListener('wheel', e => { if (e.ctrlKey) take(e.clientX, e.clientY); }, { passive: true, capture: true });
+    // after the zoom starts we watch the window size and the pixel ratio every frame (the browser may send the
+    // resize event late or not at all for a zoom) and put the anchor back as soon as either changes
+    let watching = false;
+    const dbg = /[?&]zdebug\b/.test(location.search);
+    let box = null;
+    const say = txt => {
+      if (!dbg) return;
+      if (!box) { box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px;background:#000;color:#0f0;font:12px/1.3 monospace;max-width:90vw;white-space:pre-wrap;pointer-events:none'; document.body.append(box); }
+      box.textContent = (box.textContent + '\n' + txt).split('\n').slice(-8).join('\n');
+    };
+    const watch = () => {
+      if (watching) return;
+      watching = true;
+      let w0 = innerWidth, h0 = innerHeight, r0 = devicePixelRatio, settle = 0;
+      const tick = () => {
+        if (!anchor || performance.now() > until) { watching = false; anchor = null; say('end'); return; }
+        if (innerWidth !== w0 || innerHeight !== h0 || devicePixelRatio !== r0) {
+          w0 = innerWidth; h0 = innerHeight; r0 = devicePixelRatio; settle = 4;
+          until = performance.now() + 1500;
+        }
+        if (settle > 0) { settle--; put(); }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    addEventListener('wheel', e => { if (e.ctrlKey) { take(e.clientX, e.clientY); say('ctrl+wheel anchor=' + (anchor ? anchor.el.tagName : 'none')); watch(); } }, { passive: true, capture: true });
     addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && /^(Equal|Minus|Digit0|NumpadAdd|NumpadSubtract|Numpad0)$/.test(e.code)) take(mx, my);
+      if ((e.ctrlKey || e.metaKey) && /^(Equal|Minus|Digit0|NumpadAdd|NumpadSubtract|Numpad0)$/.test(e.code)) { take(mx, my); say('key zoom anchor=' + (anchor ? anchor.el.tagName : 'none')); watch(); }
     }, { capture: true });
     addEventListener('resize', () => {
       if (!anchor || performance.now() > until) { anchor = null; return; }
+      say('resize ' + innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio);
       put();
-      // the browser may still adjust its own scroll right after: once more when it has settled
       requestAnimationFrame(() => requestAnimationFrame(put));
       setTimeout(put, 120);
     });
