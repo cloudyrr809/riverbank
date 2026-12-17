@@ -604,7 +604,10 @@ body{overflow-x:clip}
 .cell .to{display:flex;flex-direction:column;margin-top:32px;border-top:1px solid var(--line)}
 .cell .to a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:calc(8px + var(--sh,3.4px)) 0 calc(8px - var(--sh,3.4px));border-bottom:1px solid var(--line);text-decoration:none;font-family:Bounded,sans-serif;font-weight:700;font-size:var(--l);line-height:1.2;text-transform:uppercase}
 .cell .to small{display:block;margin-top:3px;font-family:Stetica,sans-serif;font-weight:400;font-size:var(--t);line-height:1.45;text-transform:none;opacity:.8}
-.cell .to .arrow{width:40px;height:12px}
+.cell .to .arrow{width:40px;height:12px;flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cell .to a:hover .arrow{transform:translateX(5px)}
+/* computer: «свободные ночи в календаре» in one line when the cell is wide enough for it (340px of text and arrow), so the row is two lines, not three */
+@media (min-width:900px){@container (min-width:340px){.cell .to small{white-space:nowrap}}}
 .cell.coral .to,.cell.coral .to a{border-color:rgba(29,57,120,.35)}
 .cell.coral .to .arrow{stroke:var(--navy)}
 .blk.dark .cell:not(.sage):not(.coral) .to,.blk.dark .cell:not(.sage):not(.coral) .to a{border-color:rgba(245,241,232,.25)}
