@@ -669,7 +669,5 @@ body{overflow-x:clip}
 /* the first screen's lead is body text of the site's set (2026-12-16): 17 phone / 20 computer */
 @media (max-width:899px){.h-hero .lead{font-size:17px}}
 
-/* no thin line between photos and the blocks next to them: photos stand edge to edge (2026-12-16) */
-.acc{gap:0;background:none}
-.lay{gap:0;background:var(--bg)}
-.sheet.in>.head,.rooms{border-top:0;border-bottom:0}
+/* computer: room under «другой дом», so the footer sliding over the page does not hide it at once (the user, 2026-12-17) */
+@media (min-width:900px){ .ft-last{display:flow-root} .other{margin-bottom:32svh} }
