@@ -1,3 +1,4 @@
-# draft: closed until the domain is ready (publish.py, LIVE)
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://riverbankhouse.ru/sitemap.xml
