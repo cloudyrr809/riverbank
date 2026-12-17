@@ -292,6 +292,8 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 .ft-soc{display:flex;gap:12px}
 .ft-soc a{width:44px;height:44px;border-radius:50%;background:var(--cream);display:grid;place-items:center;transition:background .2s}
 .ft-soc a:hover{background:var(--coral)}
+.ft-soc a:nth-child(1) svg{transform:translate(0,.2px)}
+.ft-soc a:nth-child(2) svg{transform:translate(1px,0)}
 .ft-soc svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* the logo across the whole width, cut by the bottom edge and fading out downwards */
 .ft-name{display:flex;align-items:flex-end;gap:3%;margin:40px 0 -2.6%;pointer-events:none;opacity:.5;
@@ -320,7 +322,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
   .ft-lock{display:none;position:absolute;inset:0;width:100%;background:transparent;border:0}
   .ft-note{font-size:13px}
   .ft-cols{margin-bottom:24px}
-  .ft-mid{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:24px}
+  .ft-mid{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:24px;border-top:0}
   .ft-soc a{width:40px;height:40px}
   .ft-soc svg{width:20px;height:20px}
   .ft-name{margin-top:24px;margin-bottom:-5%}
@@ -362,7 +364,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
     </div>
   </div>
   <div class="ft-mid">
-    <div><p>RiverBank, домики у&nbsp;реки Воря</p><p class="ft-copy">© 2026 RiverBank</p><p class="ft-note">Информация на&nbsp;сайте не&nbsp;является публичной офертой. Цены и&nbsp;свободные даты уточняйте при&nbsp;бронировании</p></div>
+    <div><p>RiverBank, домики у&nbsp;реки Воря</p><p class="ft-copy">© 2027 RiverBank</p><p class="ft-note">Информация на&nbsp;сайте не&nbsp;является публичной офертой. Цены и&nbsp;свободные даты уточняйте при&nbsp;бронировании</p></div>
     <nav class="ft-soc" aria-label="Мы в соцсетях">
       <a href="https://t.me/riverrbank" target="_blank" rel="noopener" aria-label="Telegram-канал"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.5 11 9 13.5l10-7-8 8.5v5l3.5-3.5 5 3.5z"/></svg></a>
       <a href="https://vk.ru/riverbank2" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 7h3.2c.6 3.3 2.2 5.4 3.6 5.8V7h3v3.4c1.4-.2 2.9-1.8 3.4-3.4h3c-.5 2.4-2.3 4.3-3.6 5.1 1.3.6 3.4 2.3 4.2 4.9h-3.3c-.7-1.6-2.2-3-3.7-3.2V17h-.5C7 17 3 13.8 2.5 7Z"/></svg></a>

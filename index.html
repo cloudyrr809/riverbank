@@ -858,6 +858,7 @@ body{overflow-x:clip}
   #dates .houses button,#dates .legend,#dates .days button small{font-size:13px}
   #dates .days button b,#dates .month b{font-size:20px}
   #dates .days button{padding-inline:9px}
+  #dates .legend{justify-content:center}
 }
 /* computer: «заезд с 15:00» is a new group after the price rows, so it stands three times further than the rows */
 @media (min-width:900px){ #dates .c-price p{margin-top:32px} }
@@ -1089,7 +1090,7 @@ const find=()=>{const i=document.querySelector('.shot img');if(!i||i.complete)re
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',find):find();setTimeout(go,4000)})()</script>
 <script src="rbdata.js?v=d13ff331"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем отличаются дома?", "acceptedAnswer": {"@type": "Answer", "text": "Баня и сетка-гамак в настиле террасы есть только у первого дома, у второго гамак под берёзой. Остальное одинаково: 50 м², до четырёх гостей, свой чан, беседка и костёр"}}, {"@type": "Question", "name": "Как забронировать?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите свободные даты в календаре и напишите мне. Пришлю реквизиты для предоплаты домика"}}, {"@type": "Question", "name": "Сколько стоит ночь?", "acceptedAnswer": {"@type": "Answer", "text": "Вс–чт 9 000 ₽, пятница 10 000 ₽, суббота 12 000 ₽ за весь дом на двоих. Каждый следующий гость +1 500 ₽ за ночь. Чан и баня оплачиваются отдельно"}}, {"@type": "Question", "name": "Во сколько заезд и выезд?", "acceptedAnswer": {"@type": "Answer", "text": "Заезд с 15:00, выезд до 12:00. Если дом свободен, можно приехать раньше или уехать позже, уточните заранее"}}, {"@type": "Question", "name": "Дети живут бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если ребёнку не нужно отдельное спальное место"}}, {"@type": "Question", "name": "Можно с питомцем?", "acceptedAnswer": {"@type": "Answer", "text": "Да, только предупредите заранее"}}, {"@type": "Question", "name": "Можно отметить праздник?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у нас отмечают дни рождения, годовщины и гендер-пати. Украшаем чан розами и свечами за 2 000 ₽. После 23:00 шуметь нельзя"}}, {"@type": "Question", "name": "Что с едой?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом доме кухня с посудой и большим холодильником, у дома мангал с решёткой и шампурами. Продукты привезите с собой или закажите: сюда возят СберМаркет, Додо Пицца, Delivery и Яндекс Еда"}}, {"@type": "Question", "name": "Чем заняться рядом?", "acceptedAnswer": {"@type": "Answer", "text": "Река Воря прямо у домов, летом можно взять байдарку за 2 000 ₽. Вечером костёр в своём дворе или горячий чан под открытым небом"}}, {"@type": "Question", "name": "Как добраться?", "acceptedAnswer": {"@type": "Answer", "text": "Посёлок «Сады на реке», Щёлковский округ, 35 км от МКАД по Ярославскому шоссе. Маршрут в Яндекс Картах"}}, {"@type": "Question", "name": "А если планы изменятся?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите как можно раньше, постараюсь перенести даты. Про возврат предоплаты расскажу при брони"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чем отличаются дома?", "acceptedAnswer": {"@type": "Answer", "text": "Баня и сетка-гамак в настиле террасы есть только у первого дома, у второго гамак под берёзой. Остальное одинаково: 50 м², до четырёх гостей, свой чан, беседка и костёр"}}, {"@type": "Question", "name": "Как забронировать?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите свободные даты в календаре и напишите мне. Пришлю реквизиты для предоплаты домика"}}, {"@type": "Question", "name": "Сколько стоит домик?", "acceptedAnswer": {"@type": "Answer", "text": "Вс–чт 9 000 ₽, пятница 10 000 ₽, суббота 12 000 ₽ за весь дом на двоих. Каждый следующий гость +1 500 ₽ за ночь. Чан и баня оплачиваются отдельно"}}, {"@type": "Question", "name": "Во сколько заезд и выезд?", "acceptedAnswer": {"@type": "Answer", "text": "Заезд с 15:00, выезд до 12:00. Если дом свободен, можно приехать раньше или уехать позже, уточните заранее"}}, {"@type": "Question", "name": "Дети живут бесплатно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если ребёнку не нужно отдельное спальное место"}}, {"@type": "Question", "name": "Можно с питомцем?", "acceptedAnswer": {"@type": "Answer", "text": "Да, только предупредите заранее"}}, {"@type": "Question", "name": "Можно отметить праздник?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у нас отмечают дни рождения, годовщины и гендер-пати. Украшаем чан розами и свечами за 2 000 ₽. После 23:00 шуметь нельзя"}}, {"@type": "Question", "name": "Что с едой?", "acceptedAnswer": {"@type": "Answer", "text": "В каждом доме кухня с посудой и большим холодильником, у дома мангал с решёткой и шампурами. Продукты привезите с собой или закажите: сюда возят СберМаркет, Додо Пицца, Delivery и Яндекс Еда"}}, {"@type": "Question", "name": "Чем заняться рядом?", "acceptedAnswer": {"@type": "Answer", "text": "Река Воря прямо у домов, летом можно взять байдарку за 2 000 ₽. Вечером костёр в своём дворе или горячий чан под открытым небом"}}, {"@type": "Question", "name": "Как добраться?", "acceptedAnswer": {"@type": "Answer", "text": "Посёлок «Сады на реке», Щёлковский округ, 35 км от МКАД по Ярославскому шоссе. Маршрут в Яндекс Картах"}}, {"@type": "Question", "name": "А если планы изменятся?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите как можно раньше, постараюсь перенести даты. Про возврат предоплаты расскажу при брони"}}]}
 </script>
 <link rel="canonical" href="https://riverbankhouse.ru/">
 <meta property="og:url" content="https://riverbankhouse.ru/">
@@ -1265,7 +1266,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fin
   <div class="faq">
       <details><summary><span>Чем отличаются дома?</span><i aria-hidden="true"></i></summary><p>Баня и&nbsp;сетка-гамак в&nbsp;настиле террасы есть только у&nbsp;<a href="house-1.html">первого дома</a>, у&nbsp;второго гамак под&nbsp;берёзой. Остальное одинаково: 50&nbsp;м², до&nbsp;четырёх гостей, свой&nbsp;чан, беседка и&nbsp;костёр</p></details>
       <details><summary><span>Как&nbsp;забронировать?</span><i aria-hidden="true"></i></summary><p>Выберите свободные даты в&nbsp;<a href="#dates">календаре</a> и&nbsp;напишите мне. Пришлю реквизиты для&nbsp;предоплаты домика</p></details>
-      <details><summary><span>Сколько стоит ночь?</span><i aria-hidden="true"></i></summary><p>Вс–чт <span data-p="wd">9&nbsp;000</span> ₽, пятница <span data-p="fri">10&nbsp;000</span> ₽, суббота <span data-p="sat">12&nbsp;000</span> ₽ за&nbsp;весь дом на&nbsp;двоих. Каждый следующий гость +<span data-p="guest">1&nbsp;500</span>&nbsp;₽ за&nbsp;ночь. Чан и&nbsp;баня оплачиваются отдельно</p></details>
+      <details><summary><span>Сколько стоит домик?</span><i aria-hidden="true"></i></summary><p>Вс–чт <span data-p="wd">9&nbsp;000</span> ₽, пятница <span data-p="fri">10&nbsp;000</span> ₽, суббота <span data-p="sat">12&nbsp;000</span> ₽ за&nbsp;весь дом на&nbsp;двоих. Каждый следующий гость +<span data-p="guest">1&nbsp;500</span>&nbsp;₽ за&nbsp;ночь. Чан и&nbsp;баня оплачиваются отдельно</p></details>
       <details><summary><span>Во&nbsp;сколько заезд и&nbsp;выезд?</span><i aria-hidden="true"></i></summary><p>Заезд с&nbsp;15:00, выезд до&nbsp;12:00. Если&nbsp;дом свободен, можно приехать раньше или&nbsp;уехать позже, уточните заранее</p></details>
       <details><summary><span>Дети живут бесплатно?</span><i aria-hidden="true"></i></summary><p>Да, если&nbsp;ребёнку не&nbsp;нужно отдельное спальное место</p></details>
       <details><summary><span>Можно с&nbsp;питомцем?</span><i aria-hidden="true"></i></summary><p>Да, только предупредите заранее</p></details>
@@ -1326,6 +1327,8 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
 .ft-soc{display:flex;gap:12px}
 .ft-soc a{width:44px;height:44px;border-radius:50%;background:var(--cream);display:grid;place-items:center;transition:background .2s}
 .ft-soc a:hover{background:var(--coral)}
+.ft-soc a:nth-child(1) svg{transform:translate(0,.2px)}
+.ft-soc a:nth-child(2) svg{transform:translate(1px,0)}
 .ft-soc svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* the logo across the whole width, cut by the bottom edge and fading out downwards */
 .ft-name{display:flex;align-items:flex-end;gap:3%;margin:40px 0 -2.6%;pointer-events:none;opacity:.5;
@@ -1354,7 +1357,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
   .ft-lock{display:none;position:absolute;inset:0;width:100%;background:transparent;border:0}
   .ft-note{font-size:13px}
   .ft-cols{margin-bottom:24px}
-  .ft-mid{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:24px}
+  .ft-mid{flex-direction:row;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:24px;border-top:0}
   .ft-soc a{width:40px;height:40px}
   .ft-soc svg{width:20px;height:20px}
   .ft-name{margin-top:24px;margin-bottom:-5%}
@@ -1396,7 +1399,7 @@ footer.ft{position:relative;z-index:1;margin:0;padding:40px var(--pad) 0;overflo
     </div>
   </div>
   <div class="ft-mid">
-    <div><p>RiverBank, домики у&nbsp;реки Воря</p><p class="ft-copy">© 2026 RiverBank</p><p class="ft-note">Информация на&nbsp;сайте не&nbsp;является публичной офертой. Цены и&nbsp;свободные даты уточняйте при&nbsp;бронировании</p></div>
+    <div><p>RiverBank, домики у&nbsp;реки Воря</p><p class="ft-copy">© 2027 RiverBank</p><p class="ft-note">Информация на&nbsp;сайте не&nbsp;является публичной офертой. Цены и&nbsp;свободные даты уточняйте при&nbsp;бронировании</p></div>
     <nav class="ft-soc" aria-label="Мы в соцсетях">
       <a href="https://t.me/riverrbank" target="_blank" rel="noopener" aria-label="Telegram-канал"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.5 11 9 13.5l10-7-8 8.5v5l3.5-3.5 5 3.5z"/></svg></a>
       <a href="https://vk.ru/riverbank2" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 7h3.2c.6 3.3 2.2 5.4 3.6 5.8V7h3v3.4c1.4-.2 2.9-1.8 3.4-3.4h3c-.5 2.4-2.3 4.3-3.6 5.1 1.3.6 3.4 2.3 4.2 4.9h-3.3c-.7-1.6-2.2-3-3.7-3.2V17h-.5C7 17 3 13.8 2.5 7Z"/></svg></a>
