@@ -805,7 +805,8 @@ body{overflow-x:clip}
   .i-meet{padding:40px 32px 44px}
   .about .i-meet p{margin-top:20px;max-width:none;text-wrap:wrap}
   /* the kitchen photo: the top strip of ceiling cut off, the bottom stays where it was */
-  .i-inside{height:min(46.4vw,800px)} .i-inside img{object-position:40% 79%}
+  /* the photo is at least that tall and grows with the text column, so a narrow window never leaves an empty grey gap under it */
+  .i-inside{height:auto;min-height:min(46.4vw,800px)} .i-inside img{object-position:40% 79%}
 }
 
 /* «чан и баня» on a phone: the same two paragraphs as on a computer (text, then «цены»), and under them our
@@ -1708,7 +1709,7 @@ if(window.rbData) rbData.then(d => { useData(d); offer(); render(); }).catch(() 
   }));
 })();
 </script>
-<script src="anim.js?v=4ce6f716"></script>
+<script src="anim.js?v=449edfe7"></script>
 <script src="even.js?v=c203fc49"></script>
 <script>
 </script>

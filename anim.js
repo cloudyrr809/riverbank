@@ -175,5 +175,43 @@
   }, { passive: true });
   let dw = innerWidth;
   addEventListener('resize', () => { if (fine || innerWidth !== dw) { dw = innerWidth; drift(); } });
+
+  /* 4. page zoom (Ctrl + wheel, pinch on a touchpad, Ctrl +/−) keeps the place under the pointer under the pointer
+     (2026-12-17). The browser zooms around the top of the screen, so what you pointed at slid away. We remember what
+     is under the pointer when the zoom starts and after the size changes put it back under the same spot of the
+     screen. Only scrolls the page, changes nothing in the layout; a pinned element (the menu) is not an anchor */
+  if (fine) {
+    let mx = innerWidth / 2, my = innerHeight / 2, anchor = null, until = 0;
+    // pinned = the menu or the like; the big sticky page wrapper is not an anchor
+    const pinned = el => { for (; el && el.nodeType === 1; el = el.parentElement) { const p = getComputedStyle(el).position; if ((p === 'fixed' || p === 'sticky') && el.offsetHeight < innerHeight * 0.6) return true; } return false; };
+    const take = (x, y) => {
+      const now = performance.now();
+      if (anchor && now < until) { until = now + 1500; return; }   // one gesture, one anchor: the first point
+      anchor = null; until = now + 1500;
+      const el = document.elementFromPoint(x, y);
+      if (!el || pinned(el)) return;
+      const b = el.getBoundingClientRect();
+      anchor = { el, fy: b.height ? (y - b.top) / b.height : 0, y, ih: innerHeight };
+    };
+    const put = () => {
+      if (!anchor || !anchor.el.isConnected) return;
+      const b = anchor.el.getBoundingClientRect();
+      // the pointer stays on the same pixel of the screen; in page units that number changes with the zoom
+      const dy = b.top + anchor.fy * b.height - anchor.y * anchor.ih / innerHeight;
+      if (Math.abs(dy) > 1) window.scrollTo(0, scrollY + dy);
+    };
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    addEventListener('wheel', e => { if (e.ctrlKey) take(e.clientX, e.clientY); }, { passive: true, capture: true });
+    addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && /^(Equal|Minus|Digit0|NumpadAdd|NumpadSubtract|Numpad0)$/.test(e.code)) take(mx, my);
+    }, { capture: true });
+    addEventListener('resize', () => {
+      if (!anchor || performance.now() > until) { anchor = null; return; }
+      put();
+      // the browser may still adjust its own scroll right after: once more when it has settled
+      requestAnimationFrame(() => requestAnimationFrame(put));
+      setTimeout(put, 120);
+    });
+  }
   drift();
 })();
